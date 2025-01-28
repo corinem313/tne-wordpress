@@ -121,6 +121,11 @@ h2.wp-block-heading:not(.no-lodash).dash-white::after {
   opacity: 0;
 }
 
+@media (max-width: 721px) {
+  .hero {
+    background-attachment: scroll !important;
+  }
+}
 .hero h2 {
   font-size: 40px;
 }
@@ -234,6 +239,12 @@ h2.wp-block-heading:not(.no-lodash).dash-white::after {
 }
 .wp-block-button .wp-block-button__link:hover {
   background-color: #333 !important;
+}
+
+@media (max-width: 721px) {
+  .trainings-section {
+    background-attachment: scroll !important;
+  }
 }
 
 @media (max-width: 1100px) {

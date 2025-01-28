@@ -145,6 +145,9 @@ h2.wp-block-heading:not(.no-lodash) {
 
 
 .hero {
+  @media (max-width: 721px) {
+    background-attachment: scroll !important;
+  }
   h2 {
     font-size: 40px;
 
@@ -271,6 +274,12 @@ h2.wp-block-heading:not(.no-lodash) {
     &:hover {
     background-color: $text !important;
     }
+  }
+}
+
+.trainings-section {
+  @media (max-width: 721px) {
+    background-attachment: scroll !important;
   }
 }
 
