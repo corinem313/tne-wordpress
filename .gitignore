@@ -1,0 +1,7 @@
+node_modules
+*.zip
+.DS_Store
+# Example themes
+/themes/twenty*/
+wp-cache-config.php
+/index.php

@@ -1,0 +1,64 @@
+.bg-pattern-overlay::before {
+  content: "";
+  display: block;
+  background: url(/wp-content/themes/team-no-excuses/assets/images/pattern-01-free-img.png) repeat left top fixed;
+  opacity: 0.2;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.about-floating {
+  margin-left: -140px;
+}
+.mask-video figure {
+  overflow: hidden;
+  border-top-left-radius: 60px;
+}
+.crnm-gallery-carousel .slick-slide {
+  height: 50vh;
+  position: relative;
+}
+.crnm-gallery-carousel .slick-slide a {
+  display: block;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  pointer-events: none;
+}
+.crnm-gallery-carousel .slick-slide a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  pointer-events: none;
+  transition: filter 0.5s ease-in-out;
+}
+.crnm-gallery-carousel .slick-slide a::after {
+  content: "";
+  display: block;
+  background: linear-gradient(to bottom, #333, #e63946);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in-out;
+}
+.crnm-gallery-carousel .slick-slide a:hover img {
+  filter: grayscale(0);
+}
+.crnm-gallery-carousel .slick-slide a:hover::after {
+  opacity: 0;
+}
+.contact a {
+  text-decoration: none !important;
+}
+.about-section .about-read-more a {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}

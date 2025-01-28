@@ -1,0 +1,16 @@
+{
+  "name": "team-no-excuses",
+  "version": "1.0.0",
+  "description": "=== Team No Excuses === Contributors: CORINEM LLC Tested up to: 6.4 Requires at least: 6.4 Requires PHP: 7.4 Version: 100.0 License: GPLv2 or later License URI: http://www.gnu.org/licenses/gpl-2.0.html Copyright: CORINEM LLC",
+  "main": "index.js",
+  "scripts": {
+    "build-css": "sass assets/scss/theme.scss assets/css/theme.css",
+    "watch-scss": "npx sass --watch assets/scss:assets/css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.83.1"
+  }
+}
