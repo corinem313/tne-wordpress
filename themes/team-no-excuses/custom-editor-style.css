@@ -62,3 +62,22 @@
   border: 0 !important;
   background: none !important;
 }
+.bg-layer-fixed {
+  width: 100% !important;
+  height: 100% !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+.bg-layer-fixed figure {
+  height: 100% !important;
+  width: 100% !important;
+  position: relative;
+  overflow: hidden;
+}
+.bg-layer-fixed figure img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}

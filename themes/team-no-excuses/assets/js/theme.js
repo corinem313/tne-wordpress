@@ -1,11 +1,16 @@
 jQuery(document).ready(function($) {
+
+  function isElementInViewport(el) {
+    let rect = el.getBoundingClientRect();
+    return (
+        rect.top < window.innerHeight && rect.bottom > 0
+    );
+  }
+
   $('.bg-parallax').each(function() {
-    let initialBgPosition = $(this).css('background-position-y'); // Get initial value
-    let initialBgPositionPx = parseFloat(initialBgPosition) || 0; // Convert to number (default 0 if NaN)
+    let initialBgPosition = $(this).css('background-position-y');
+    let initialBgPositionPx = parseFloat(initialBgPosition) || 0;
 
-    console.log('initialBgPosition', initialBgPosition);
-
-    // Store initial position in data attribute
     $(this).data('initialBgPosition', initialBgPositionPx);
   });
 
@@ -20,10 +25,16 @@ jQuery(document).ready(function($) {
     let scrollPosition = $(window).scrollTop();
 
     $('.bg-parallax').each(function() {
-      let initialBgPosition = $(this).data('initialBgPosition'); // Retrieve stored value
-      let newBgPosition = initialBgPosition + (scrollPosition * 0.5); // Adjust with scroll effect
+
       
-      this.style.setProperty('background-position-y', `${newBgPosition}px`, 'important');
+
+      if (isElementInViewport(this)) {
+        console.log('this', this);
+        let initialBgPosition = $(this).data('initialBgPosition');
+        let newBgPosition = initialBgPosition + (scrollPosition * 0.5);
+        
+        this.style.setProperty('background-position-y', `${newBgPosition}px`, 'important');
+      }
     });
   });
 

@@ -127,12 +127,14 @@ h2.wp-block-heading:not(.no-lodash).dash-white::after {
 }
 @media (max-width: 600px) {
   .hero {
-    background-position-y: -11px !important;
+    background-position-y: -5px !important;
     background-position-x: -80% !important;
   }
 }
-.hero .layer-bg-fixed {
-  height: 70vh !important;
+@media (max-height: 1200px) and (max-width: 820px) {
+  .hero {
+    background-position-y: 0px !important;
+  }
 }
 .hero h2 {
   font-size: 40px;
@@ -247,6 +249,26 @@ h2.wp-block-heading:not(.no-lodash).dash-white::after {
 }
 .wp-block-button .wp-block-button__link:hover {
   background-color: #333 !important;
+}
+
+.bg-layer-fixed {
+  width: 100% !important;
+  height: 100% !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+.bg-layer-fixed figure {
+  height: 100% !important;
+  width: 100% !important;
+  position: relative;
+  overflow: hidden;
+}
+.bg-layer-fixed figure img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
 }
 
 @media (max-width: 721px) {
