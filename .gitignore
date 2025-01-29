@@ -5,3 +5,4 @@ node_modules
 /themes/twenty*/
 wp-cache-config.php
 /index.php
+/uploads

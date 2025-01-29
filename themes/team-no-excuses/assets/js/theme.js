@@ -5,6 +5,13 @@ jQuery(document).ready(function($) {
     } else {
         $('body').removeClass('scrolled');
     }
+
+    let scrollPosition = $(window).scrollTop();
+    
+    $('.bg-parallax').each(function() {
+        $(this).css('background-position-y', `${scrollPosition * 0.5}px`);
+    });
+
   });
 
   new VenoBox({
