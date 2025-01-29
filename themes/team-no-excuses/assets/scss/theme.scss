@@ -142,38 +142,19 @@ h2.wp-block-heading:not(.no-lodash) {
   }
 }
 
-.layer-bg-fixed {
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  width: 100% !important;
-  z-index: -1;
-  overflow: hidden;
-
-  figure {
-    line-height: 0;
-    font-size: 0;
-    margin: 0;
-    padding: 0;
-
-    img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover;
-    }
-  }
-}
-
 .hero {
   position: relative;
+  background-position-y: -80px !important;
+
+  @media (max-width: 600px) {
+    background-position-y: -11px !important;
+    background-position-x: -80% !important;
+  }
 
   .layer-bg-fixed {
     height: 70vh !important;
   }
 
-  @media (max-width: 721px) {
-    background-attachment: scroll !important;
-  }
   h2 {
     font-size: 40px;
 

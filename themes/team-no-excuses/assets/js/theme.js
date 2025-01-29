@@ -1,39 +1,29 @@
 jQuery(document).ready(function($) {
   $('.bg-parallax').each(function() {
-    let $this = $(this);
-    let bgPosition = $this.css('background-position-y'); // Get initial background position
-    let initialBgPositionPercentage;
+    let initialBgPosition = $(this).css('background-position-y'); // Get initial value
+    let initialBgPositionPx = parseFloat(initialBgPosition) || 0; // Convert to number (default 0 if NaN)
 
-    if (bgPosition.includes('%')) {
-      // Extract numerical percentage
-      initialBgPositionPercentage = parseFloat(bgPosition);
-    } else {
-      // If it's in px, approximate a percentage based on the element's height
-      let elementHeight = $this.outerHeight();
-      let pixelValue = parseFloat(bgPosition) || 0;
-      initialBgPositionPercentage = (pixelValue / elementHeight) * 100;
-    }
+    console.log('initialBgPosition', initialBgPosition);
 
-    // Store converted initial percentage in a data attribute
-    $this.data('initialBgPosition', initialBgPositionPercentage);
+    // Store initial position in data attribute
+    $(this).data('initialBgPosition', initialBgPositionPx);
   });
-
 
   $(window).on('scroll', function () {
     if ($(this).scrollTop() > 0) {
-        $('body').addClass('scrolled');
+      $('body').addClass('scrolled');
     } else {
         $('body').removeClass('scrolled');
     }
 
+
     let scrollPosition = $(window).scrollTop();
 
     $('.bg-parallax').each(function() {
-      let $this = $(this);
-      let initialBgPosition = $this.data('initialBgPosition'); // Retrieve stored percentage
-      let newBgPosition = initialBgPosition + (scrollPosition * 0.05); // Adjust with scroll effect (smaller factor for smoother effect)
-
-      $this.css('background-position-y', `${newBgPosition}%`);
+      let initialBgPosition = $(this).data('initialBgPosition'); // Retrieve stored value
+      let newBgPosition = initialBgPosition + (scrollPosition * 0.5); // Adjust with scroll effect
+      
+      this.style.setProperty('background-position-y', `${newBgPosition}px`, 'important');
     });
   });
 
