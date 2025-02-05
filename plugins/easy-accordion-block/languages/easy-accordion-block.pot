@@ -1,0 +1,620 @@
+# Copyright (C) 2025 Zakaria Binsaifullah
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Easy Accordion Gutenberg Block 1.3.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-accordion-block\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-01-20T11:10:38+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.10.0\n"
+"X-Domain: easy-accordion-block\n"
+
+#. Plugin Name of the plugin
+#: plugin.php
+msgid "Easy Accordion Gutenberg Block"
+msgstr ""
+
+#. Description of the plugin
+#: plugin.php
+msgid "A custom Gutenberg Block developed with Gutenberg Native Components."
+msgstr ""
+
+#. Author of the plugin
+#: plugin.php
+msgid "Zakaria Binsaifullah"
+msgstr ""
+
+#. Author URI of the plugin
+#: plugin.php
+msgid "https://makegutenblock.com"
+msgstr ""
+
+#: inc/Admin/Admin.php:49
+#: inc/Admin/Admin.php:50
+msgid "Easy Accordion"
+msgstr ""
+
+#: inc/Admin/Admin.php:67
+msgid "Easy Accordion Block"
+msgstr ""
+
+#: inc/Admin/Admin.php:70
+msgid "Easy Accordion Block is a Gutenberg block plugin that allows you to create accordion blocks with ease in Gutenberg Editor without any coding knowledge"
+msgstr ""
+
+#: inc/Admin/Admin.php:74
+msgid "See Demos"
+msgstr ""
+
+#: inc/Admin/Admin.php:84
+msgid "Help and Support"
+msgstr ""
+
+#: inc/Admin/Admin.php:93
+msgid "Video Tutorial"
+msgstr ""
+
+#: inc/Admin/Admin.php:96
+msgid "Watch the video tutorial to learn how to use the plugin. It will help you start your own design quickly."
+msgstr ""
+
+#: inc/Admin/Admin.php:105
+msgid "Get Support"
+msgstr ""
+
+#: inc/Admin/Admin.php:108
+msgid "If you find any issue or have any suggestion, please let me know."
+msgstr ""
+
+#: inc/Admin/Admin.php:111
+msgid "Support"
+msgstr ""
+
+#: inc/Admin/Admin.php:116
+msgid "Spread Your Love"
+msgstr ""
+
+#: inc/Admin/Admin.php:119
+msgid "If you like this plugin, please share your opinion"
+msgstr ""
+
+#: inc/Admin/Admin.php:122
+msgid "Rate the Plugin"
+msgstr ""
+
+#: inc/Admin/Admin.php:127
+msgid "Similar Blocks"
+msgstr ""
+
+#: inc/Admin/Admin.php:130
+msgid "Want to get more similar blocks, please visit my website"
+msgstr ""
+
+#: inc/Admin/Admin.php:133
+msgid "Visit Our Website"
+msgstr ""
+
+#: inc/Admin/Admin.php:140
+msgid "Need to Hire Us?"
+msgstr ""
+
+#: inc/Admin/Admin.php:143
+msgid "Available for any freelance projects. Please feel free to share your project detail with us."
+msgstr ""
+
+#: inc/Admin/Admin.php:147
+msgid "Send Email"
+msgstr ""
+
+#: inc/Admin/Admin.php:150
+msgid "Send Message"
+msgstr ""
+
+#: inc/Plugin/Category.php:35
+#: src/blocks/accordion/accordion.js:121
+msgid "Accordion"
+msgstr ""
+
+#: src/blocks/accordion/accordion.js:59
+msgid "Accordion Status"
+msgstr ""
+
+#: src/blocks/accordion/accordion.js:61
+msgid "Active on Load"
+msgstr ""
+
+#: src/blocks/accordion/accordion.js:64
+msgid "You have made it Active on Load"
+msgstr ""
+
+#: src/blocks/accordion/accordion.js:87
+msgid "heading…."
+msgstr ""
+
+#: src/blocks/accordion/accordion.js:106
+msgid "type content or press / to add block.."
+msgstr ""
+
+#: src/blocks/accordion/accordion.js:122
+msgid "Acts as Child Block for Easy Accordion Block"
+msgstr ""
+
+#: src/blocks/accordion/constants/index.js:5
+msgid "Pallete 1"
+msgstr ""
+
+#: src/blocks/accordion/constants/index.js:9
+msgid "Pallete 2"
+msgstr ""
+
+#: src/blocks/accordion/constants/index.js:13
+msgid "Pallete 3"
+msgstr ""
+
+#: src/blocks/accordion/edit.js:64
+msgid "Add Accordion"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:72
+msgid "Allow mulitple items open"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:81
+msgid "Mulitple accordions can be open at a time."
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:82
+msgid "Open only one accordion at a time."
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:87
+msgid "Allow all items to be closed"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:96
+msgid "All accordions can be closed."
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:97
+msgid "At least one accordion should be open."
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:102
+msgid "Treated as Nested Accordion"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:109
+msgid "It is a nested accordion."
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:112
+#: src/blocks/accordion/inspector.js:287
+msgid "Head"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:115
+msgid "Select Tag"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:126
+#: src/blocks/accordion/inspector.js:413
+msgid "Icons"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:128
+msgid "Change Icon Position"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:131
+msgid "Icon is on the Left Side"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:132
+msgid "Icon is on the Right Side"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:142
+msgid "Accordion Icons"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:147
+#: src/components/switcher-control/index.js:15
+msgid "Active"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:151
+msgid "Inactive"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:158
+msgid "Select Active Icon"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:164
+msgid "Select Inactive Icon"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:174
+msgid "Container"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:176
+msgid "Items Gap"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:184
+#: src/blocks/accordion/inspector.js:511
+msgid "Margin"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:196
+msgid "Item"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:214
+#: src/blocks/accordion/inspector.js:303
+#: src/blocks/accordion/inspector.js:487
+msgid "Border Radius"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:227
+msgid "Enable Box Shadow"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:239
+msgid "Palette"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:250
+msgid "Custom Shadow"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:261
+#: src/blocks/accordion/inspector.js:274
+#: src/blocks/accordion/inspector.js:361
+#: src/blocks/accordion/inspector.js:392
+#: src/blocks/accordion/inspector.js:539
+msgid "Border Color"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:288
+msgid "Typography"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:315
+#: src/blocks/accordion/inspector.js:499
+msgid "Padding"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:330
+#: src/blocks/accordion/inspector.js:352
+#: src/blocks/accordion/inspector.js:383
+#: src/blocks/accordion/inspector.js:434
+#: src/blocks/accordion/inspector.js:447
+#: src/blocks/accordion/inspector.js:460
+#: src/components/boxshadow-control/index.js:134
+msgid "Color"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:339
+#: src/blocks/accordion/inspector.js:370
+#: src/blocks/accordion/inspector.js:401
+#: src/blocks/accordion/inspector.js:526
+#: src/blocks/accordion/inspector.js:548
+msgid "Background"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:415
+msgid "Size"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:423
+msgid "Gap"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:472
+msgid "Body"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:565
+msgid "Z-Index"
+msgstr ""
+
+#: src/blocks/accordion/inspector.js:576
+msgid "Z-index property specifies the stack order of an element. An element with greater stack order is always in front of an element with a lower stack order."
+msgstr ""
+
+#: src/components/border-control/dimension.js:72
+#: src/constants/index.js:153
+msgid "Top"
+msgstr ""
+
+#: src/components/border-control/dimension.js:84
+#: src/constants/index.js:130
+msgid "Right"
+msgstr ""
+
+#: src/components/border-control/dimension.js:96
+#: src/constants/index.js:196
+msgid "Bottom"
+msgstr ""
+
+#: src/components/border-control/dimension.js:108
+#: src/constants/index.js:87
+msgid "Left"
+msgstr ""
+
+#: src/components/border-control/index.js:88
+msgid "Border"
+msgstr ""
+
+#: src/components/border-control/index.js:182
+#: src/components/switcher-control/index.js:11
+#: src/components/typography/constants.js:77
+#: src/components/typography/constants.js:122
+msgid "Normal"
+msgstr ""
+
+#: src/components/border-control/index.js:195
+#: src/components/typography/index.js:381
+msgid "Style"
+msgstr ""
+
+#: src/components/boxshadow-control/index.js:54
+msgid "Reset"
+msgstr ""
+
+#: src/components/boxshadow-control/index.js:106
+msgid "Position"
+msgstr ""
+
+#: src/components/boxshadow-control/index.js:151
+msgid "Horizontal"
+msgstr ""
+
+#: src/components/boxshadow-control/index.js:190
+msgid "Vertical"
+msgstr ""
+
+#: src/components/boxshadow-control/index.js:229
+msgid "Blur"
+msgstr ""
+
+#: src/components/boxshadow-control/index.js:267
+msgid "Spread"
+msgstr ""
+
+#: src/components/icon-picker/index.js:47
+msgid "Easy Accordion Icons"
+msgstr ""
+
+#: src/components/icon-picker/index.js:54
+msgid "Search Icons"
+msgstr ""
+
+#: src/components/switcher-control/index.js:19
+msgid "Hover"
+msgstr ""
+
+#: src/components/typography/constants.js:4
+#: src/components/typography/fontpicker/index.js:18
+#: src/components/typography/index.js:321
+msgid "Default"
+msgstr ""
+
+#: src/components/typography/constants.js:5
+msgid "100"
+msgstr ""
+
+#: src/components/typography/constants.js:6
+msgid "200"
+msgstr ""
+
+#: src/components/typography/constants.js:7
+msgid "300"
+msgstr ""
+
+#: src/components/typography/constants.js:8
+msgid "400"
+msgstr ""
+
+#: src/components/typography/constants.js:9
+msgid "500"
+msgstr ""
+
+#: src/components/typography/constants.js:10
+msgid "600"
+msgstr ""
+
+#: src/components/typography/constants.js:11
+msgid "700"
+msgstr ""
+
+#: src/components/typography/constants.js:12
+msgid "800"
+msgstr ""
+
+#: src/components/typography/constants.js:13
+msgid "900"
+msgstr ""
+
+#: src/components/typography/constants.js:18
+msgid "None"
+msgstr ""
+
+#: src/components/typography/constants.js:32
+msgid "Aa"
+msgstr ""
+
+#: src/components/typography/constants.js:46
+msgid "AA"
+msgstr ""
+
+#: src/components/typography/constants.js:60
+msgid "aa"
+msgstr ""
+
+#: src/components/typography/constants.js:91
+msgid "Underline"
+msgstr ""
+
+#: src/components/typography/constants.js:105
+msgid "Line Through"
+msgstr ""
+
+#: src/components/typography/constants.js:136
+msgid "Italic"
+msgstr ""
+
+#: src/components/typography/constants.js:150
+msgid "Oblique"
+msgstr ""
+
+#: src/components/typography/fontpicker/index.js:64
+msgid "Family"
+msgstr ""
+
+#: src/components/typography/fontpicker/index.js:83
+#: src/components/typography/fontpicker/index.js:84
+msgid "Font Family"
+msgstr ""
+
+#: src/components/typography/index.js:106
+msgid "Font Size"
+msgstr ""
+
+#: src/components/typography/index.js:309
+msgid "Weight"
+msgstr ""
+
+#: src/components/typography/index.js:336
+msgid "Decoration"
+msgstr ""
+
+#: src/components/typography/index.js:425
+msgid "Transform"
+msgstr ""
+
+#: src/components/typography/index.js:463
+msgid "Line Height"
+msgstr ""
+
+#: src/components/typography/index.js:684
+msgid "Letter Spacing"
+msgstr ""
+
+#: src/constants/index.js:17
+msgid "Desktop"
+msgstr ""
+
+#: src/constants/index.js:32
+msgid "Tablet"
+msgstr ""
+
+#: src/constants/index.js:48
+msgid "Mobile"
+msgstr ""
+
+#: src/constants/index.js:108
+msgid "Center"
+msgstr ""
+
+#: src/constants/index.js:174
+msgid "Middle"
+msgstr ""
+
+#: src/constants/index.js:221
+msgid "Outset"
+msgstr ""
+
+#: src/constants/index.js:225
+msgid "Inset"
+msgstr ""
+
+#: src/constants/index.js:233
+msgid "Solid"
+msgstr ""
+
+#: src/constants/index.js:249
+msgid "Dashed"
+msgstr ""
+
+#: src/constants/index.js:269
+msgid "Dotted"
+msgstr ""
+
+#: src/constants/index.js:293
+#: src/constants/index.js:305
+msgid "Classic"
+msgstr ""
+
+#: src/constants/index.js:297
+#: src/constants/index.js:309
+msgid "Gradient"
+msgstr ""
+
+#: src/constants/index.js:352
+msgid "H1"
+msgstr ""
+
+#: src/constants/index.js:356
+msgid "H2"
+msgstr ""
+
+#: src/constants/index.js:360
+msgid "H3"
+msgstr ""
+
+#: src/constants/index.js:364
+msgid "H4"
+msgstr ""
+
+#: src/constants/index.js:368
+msgid "H5"
+msgstr ""
+
+#: src/constants/index.js:372
+msgid "H6"
+msgstr ""
+
+#: src/constants/index.js:376
+msgid "Div"
+msgstr ""
+
+#: src/constants/index.js:380
+msgid "P"
+msgstr ""
+
+#: src/constants/index.js:384
+msgid "Span"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block title"
+msgid "Accordion"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block description"
+msgid "Easy Accordion allows you to create an accordion or faqs section easily."
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "accordion"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "faq"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "accordion block"
+msgstr ""

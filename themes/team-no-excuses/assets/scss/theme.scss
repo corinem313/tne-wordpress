@@ -260,6 +260,32 @@ h2 {
   }
 }
 
+.faq-section {
+  @media (max-width: 1200px) {
+    .faq-columns {
+      flex-wrap: wrap !important;
+
+      .wp-block-column {
+        @media (max-width: 930px) {
+          flex-basis: 100% !important;
+        }
+      }
+
+      .faq-column-title {
+        flex-basis: 100% !important;
+
+        br {
+          display: none !important;
+        }
+      }
+    }
+  }
+}
+
+body:not(.wp-admin) .section-hidden {
+  display: none !important;
+}
+
 .contact {
   a {
     text-decoration: none !important;

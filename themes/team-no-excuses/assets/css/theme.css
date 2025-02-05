@@ -233,6 +233,29 @@ h2.wp-block-heading:not(.no-lodash).dash-white::after {
   }
 }
 
+@media (max-width: 1200px) {
+  .faq-section .faq-columns {
+    flex-wrap: wrap !important;
+  }
+}
+@media (max-width: 1200px) and (max-width: 930px) {
+  .faq-section .faq-columns .wp-block-column {
+    flex-basis: 100% !important;
+  }
+}
+@media (max-width: 1200px) {
+  .faq-section .faq-columns .faq-column-title {
+    flex-basis: 100% !important;
+  }
+  .faq-section .faq-columns .faq-column-title br {
+    display: none !important;
+  }
+}
+
+body:not(.wp-admin) .section-hidden {
+  display: none !important;
+}
+
 .contact a {
   text-decoration: none !important;
 }
