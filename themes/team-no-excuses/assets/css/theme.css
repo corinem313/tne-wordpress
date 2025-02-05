@@ -346,7 +346,7 @@ body:not(.wp-admin) .section-hidden {
   }
 }
 
-@media (max-width: 719px) {
+@media (max-width: 800px) {
   .wp-block-navigation__responsive-container-open:not(.always-shown) {
     display: flex !important;
   }
