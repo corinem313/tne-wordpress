@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: gpt-po v1.1.1\n"
+"Last-Translator: gpt-po v1.2.3\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -27,7 +27,7 @@ msgstr "Plantillas de inicio"
 #. Plugin URI of the plugin
 #: astra-sites.php
 msgid "https://wpastra.com/"
-msgstr ""
+msgstr "https://wpastra.com/"
 
 #. Description of the plugin
 #: astra-sites.php
@@ -42,7 +42,7 @@ msgstr "Fuerza de Lluvia de Ideas"
 #. Author URI of the plugin
 #: astra-sites.php
 msgid "https://www.brainstormforce.com"
-msgstr ""
+msgstr "https://www.brainstormforce.com"
 
 #: classes/class-astra-sites-admin.php:115
 msgid "Get unlimited access to all premium Starter Templates and more, at a single low cost!"
@@ -264,7 +264,7 @@ msgstr "El editor predeterminado de WordPress"
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:143
 msgid "Elementor"
-msgstr ""
+msgstr "Elementor"
 
 #: inc/classes/class-astra-sites-page.php:436
 #: inc/lib/ai-builder/inc/assets/build/main.js:190
@@ -2281,7 +2281,7 @@ msgstr "Instagram"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "LinkedIn"
-msgstr ""
+msgstr "LinkedIn"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "YouTube"
@@ -3617,7 +3617,7 @@ msgstr "Una plataforma de comercio electrónico simple pero poderosa diseñada p
 #: inc/lib/onboarding/assets/dist/main.js:73
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "WooCommerce"
-msgstr ""
+msgstr "WooCommerce"
 
 #: inc/lib/onboarding/assets/dist/main.js:73
 msgid "WooCommerce is an open-source e-commerce plugin for WordPress. It is designed for small to large-sized online merchants using WordPress."
@@ -4352,7 +4352,7 @@ msgstr "Azerbaiyano"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Bengali"
-msgstr ""
+msgstr "Bengalí"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Belarusian"
@@ -4420,7 +4420,7 @@ msgstr "Hebreo"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Hindi"
-msgstr ""
+msgstr "Hindi"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Hungarian"
@@ -4440,7 +4440,7 @@ msgstr "Japonés"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Kazakh"
-msgstr ""
+msgstr "Kazajo"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Korean"
@@ -4452,7 +4452,7 @@ msgstr "Letón"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Lithuanian"
-msgstr ""
+msgstr "Lituano"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Macedonian"
@@ -4460,7 +4460,7 @@ msgstr "Macedonio"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Malay"
-msgstr ""
+msgstr "Malayo"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Norwegian"
@@ -4500,7 +4500,7 @@ msgstr "Español"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Swahili"
-msgstr ""
+msgstr "Suajili"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Swedish"
@@ -4864,7 +4864,7 @@ msgstr "Bloque de Spectra AI"
 
 #: inc/lib/gutenberg-templates/inc/block/dist/index.js:1
 msgid "Eu lectus mauris vulputate et sem consequat ornare. Et consectetur sagittis faucibus eget."
-msgstr ""
+msgstr "Eu lectus mauris vulputate et sem consequat ornare. Et consectetur sagittis faucibus eget."
 
 #: inc/lib/gutenberg-templates/inc/block/dist/index.js:1
 msgid "Template Kits"
@@ -5088,7 +5088,7 @@ msgstr "Sincronizando la biblioteca de plantillas…"
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:73
 msgid "Updating the library to include all the latest templates."
-msgstr ""
+msgstr "Actualizando la biblioteca para incluir todas las plantillas más recientes."
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "Build website 10x faster!"
@@ -5156,7 +5156,7 @@ msgstr "para un encabezado atractivo sobre"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Give me an idea for "
-msgstr "Dame una idea para "
+msgstr "Dame una idea para"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Show me a code snippet"
@@ -5168,7 +5168,7 @@ msgstr "de desenfoque-al-pasar-el-ratón CSS"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Show me a code snippet of "
-msgstr ""
+msgstr "Muéstrame un fragmento de código de"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Write me a description"
@@ -5180,7 +5180,7 @@ msgstr "acerca de un producto para"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Write me a description about "
-msgstr ""
+msgstr "Escríbeme una descripción sobre"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "and chat from there"

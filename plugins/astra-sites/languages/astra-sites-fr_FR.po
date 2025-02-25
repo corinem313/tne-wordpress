@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: gpt-po v1.1.1\n"
+"Last-Translator: gpt-po v1.2.3\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -27,7 +27,7 @@ msgstr "Modèles de démarrage"
 #. Plugin URI of the plugin
 #: astra-sites.php
 msgid "https://wpastra.com/"
-msgstr ""
+msgstr "https://wpastra.com/"
 
 #. Description of the plugin
 #: astra-sites.php
@@ -42,7 +42,7 @@ msgstr "Brainstorm Force"
 #. Author URI of the plugin
 #: astra-sites.php
 msgid "https://www.brainstormforce.com"
-msgstr ""
+msgstr "https://www.brainstormforce.com"
 
 #: classes/class-astra-sites-admin.php:115
 msgid "Get unlimited access to all premium Starter Templates and more, at a single low cost!"
@@ -3615,7 +3615,7 @@ msgstr "Une plateforme de commerce électronique simple mais puissante conçue p
 #: inc/lib/onboarding/assets/dist/main.js:73
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "WooCommerce"
-msgstr ""
+msgstr "WooCommerce"
 
 #: inc/lib/onboarding/assets/dist/main.js:73
 msgid "WooCommerce is an open-source e-commerce plugin for WordPress. It is designed for small to large-sized online merchants using WordPress."
@@ -4866,7 +4866,7 @@ msgstr "Bloc Spectra AI"
 
 #: inc/lib/gutenberg-templates/inc/block/dist/index.js:1
 msgid "Eu lectus mauris vulputate et sem consequat ornare. Et consectetur sagittis faucibus eget."
-msgstr ""
+msgstr "Eu lectus mauris vulputate et sem consequat ornare. Et consectetur sagittis faucibus eget."
 
 #: inc/lib/gutenberg-templates/inc/block/dist/index.js:1
 msgid "Template Kits"
@@ -5158,7 +5158,7 @@ msgstr "pour un titre attrayant à propos de"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Give me an idea for "
-msgstr "Donnez-moi une idée pour "
+msgstr "Donnez-moi une idée pour"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Show me a code snippet"
@@ -5170,7 +5170,7 @@ msgstr "de flou-au-survol CSS"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Show me a code snippet of "
-msgstr ""
+msgstr "Montrez-moi un extrait de code de"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Write me a description"
@@ -5182,7 +5182,7 @@ msgstr "à propos d'un produit pour"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Write me a description about "
-msgstr ""
+msgstr "Écris-moi une description sur"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "and chat from there"

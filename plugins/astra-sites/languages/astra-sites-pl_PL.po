@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: gpt-po v1.1.1\n"
+"Last-Translator: gpt-po v1.2.3\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -27,7 +27,7 @@ msgstr "Szablony startowe"
 #. Plugin URI of the plugin
 #: astra-sites.php
 msgid "https://wpastra.com/"
-msgstr ""
+msgstr "https://wpastra.com/"
 
 #. Description of the plugin
 #: astra-sites.php
@@ -42,7 +42,7 @@ msgstr "Brainstorm Force"
 #. Author URI of the plugin
 #: astra-sites.php
 msgid "https://www.brainstormforce.com"
-msgstr ""
+msgstr "https://www.brainstormforce.com"
 
 #. translators: %s product name
 #: admin/bsf-analytics/class-bsf-analytics.php:216
@@ -3613,7 +3613,7 @@ msgstr "Blok Spectra AI"
 
 #: inc/lib/gutenberg-templates/inc/block/dist/index.js:1
 msgid "Eu lectus mauris vulputate et sem consequat ornare. Et consectetur sagittis faucibus eget."
-msgstr ""
+msgstr "Eu lectus mauris vulputate et sem consequat ornare. Et consectetur sagittis faucibus eget."
 
 #: inc/lib/gutenberg-templates/inc/block/dist/index.js:1
 msgid "Template Kits"
@@ -3670,7 +3670,7 @@ msgstr "Prosta, ale potężna platforma e-commerce zaprojektowana, aby rozwijać
 #: inc/lib/onboarding/assets/dist/main.js:73
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "WooCommerce"
-msgstr ""
+msgstr "WooCommerce"
 
 #: inc/lib/onboarding/assets/dist/main.js:73
 msgid "WooCommerce is an open-source e-commerce plugin for WordPress. It is designed for small to large-sized online merchants using WordPress."
@@ -4526,7 +4526,7 @@ msgstr "Azerbejdżański"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Bengali"
-msgstr ""
+msgstr "Bengalski"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:1
 msgid "Belarusian"
@@ -5158,7 +5158,7 @@ msgstr "dla atrakcyjnego nagłówka o"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Give me an idea for "
-msgstr "Daj mi pomysł na "
+msgstr "Daj mi pomysł na"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Show me a code snippet"
@@ -5170,7 +5170,7 @@ msgstr "rozmycie przy najechaniu CSS"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Show me a code snippet of "
-msgstr ""
+msgstr "Pokaż mi fragment kodu"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Write me a description"
@@ -5182,7 +5182,7 @@ msgstr "o produkcie dla"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "Write me a description about "
-msgstr ""
+msgstr "Napisz mi opis o"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
 msgid "and chat from there"
