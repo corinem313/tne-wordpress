@@ -172,6 +172,11 @@ h2.wp-block-heading:not(.no-lodash).dash-white::after {
     font-size: 50px !important;
   }
 }
+@media (min-width: 1520px) {
+  body.translatepress-es_US .hero-content h1 {
+    font-size: 7rem !important;
+  }
+}
 
 .about-popup .vbox-inline {
   padding: 30px;

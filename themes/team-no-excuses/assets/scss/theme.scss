@@ -191,6 +191,14 @@ h2 {
       }
     }
   }
+
+  body.translatepress-es_US & {
+    h1 {
+      @media (min-width: 1520px) {
+        font-size: 7rem !important;
+      }
+    }
+  }
 }
 
 .about-popup {
