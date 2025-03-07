@@ -10,6 +10,41 @@ body:not(.scrolled) {
   }
 }
 
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: dotted underline;
+
+  &::after {
+    content: attr(data-tooltip-text);
+    position: absolute;
+    bottom: 100%;         // positions the tooltip above the element
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 0.5em 0.75em;
+    border-radius: 4px;
+    white-space: normal;  // allows text to wrap
+    max-width: 200px;     // limits the width for long text cases
+    min-width: 150px;     // ensures a minimum width even for short text
+    text-align: center;   // centers the text inside the tooltip
+    font-size: 12px;
+    opacity: 0;           // initially hidden
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    margin-bottom: 5px;   // gap between the element and tooltip
+    z-index: 10;          // ensures tooltip appears above other elements
+  }
+
+  &:hover::after {
+    opacity: 1;           // show tooltip on hover
+  }
+}
+
+
+
 .content-wrapper {
   margin: 0 !important;
 }
