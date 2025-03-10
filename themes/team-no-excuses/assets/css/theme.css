@@ -7,10 +7,14 @@ body:not(.scrolled) .site-header .header-container {
   display: inline;
   cursor: pointer;
   text-decoration: dotted underline;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.08);
 }
-.tooltip.ontop {
-  -webkit-text-fill-color: white;
+@media (max-width: 1400px) {
+  .tooltip {
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.08);
+  }
+  .tooltip.ontop {
+    -webkit-text-fill-color: white;
+  }
 }
 .tooltip::after {
   content: attr(data-tooltip-text);

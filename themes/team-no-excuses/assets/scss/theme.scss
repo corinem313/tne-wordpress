@@ -17,10 +17,13 @@ body:not(.scrolled) {
   display: inline;
   cursor: pointer;
   text-decoration: dotted underline;
-  -webkit-text-fill-color: rgba(white, 0.08);
 
-  &.ontop {
-    -webkit-text-fill-color: white;
+  @media (max-width: 1400px) {
+    -webkit-text-fill-color: rgba(white, 0.08);
+
+    &.ontop {
+      -webkit-text-fill-color: white;
+    }
   }
 
   &::after {
