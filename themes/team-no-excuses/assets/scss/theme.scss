@@ -10,11 +10,18 @@ body:not(.scrolled) {
   }
 }
 
+
+
 .tooltip {
   position: relative;
-  display: inline-block;
+  display: inline;
   cursor: pointer;
   text-decoration: dotted underline;
+  -webkit-text-fill-color: rgba(white, 0.08);
+
+  &.ontop {
+    -webkit-text-fill-color: white;
+  }
 
   &::after {
     content: attr(data-tooltip-text);
@@ -239,6 +246,10 @@ h2 {
 .about-popup {
   .vbox-inline {
     padding: 30px;
+
+    .tooltip {
+      -webkit-text-fill-color: black;
+    }
   }
 }
 
@@ -262,6 +273,7 @@ h2 {
 
   .about-read-more {
     display: none;
+    margin-top: -50px;
 
     a{
       padding: 0 !important;
@@ -282,6 +294,10 @@ h2 {
     @media (max-width: 1400px) {
       height: 230px;
       overflow: hidden;
+      background-image: linear-gradient(180deg, #ffffff 50%, rgba(255,255,255,0) 100%); 
+      background-clip: text; 
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
     }
   }
 }
