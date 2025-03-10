@@ -8,14 +8,6 @@ body:not(.scrolled) .site-header .header-container {
   cursor: pointer;
   text-decoration: dotted underline;
 }
-@media (max-width: 1400px) {
-  .tooltip {
-    -webkit-text-fill-color: rgba(255, 255, 255, 0.08);
-  }
-  .tooltip.ontop {
-    -webkit-text-fill-color: white;
-  }
-}
 .tooltip::after {
   content: attr(data-tooltip-text);
   position: absolute;
@@ -265,6 +257,14 @@ h2.wp-block-heading:not(.no-lodash).dash-white::after {
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+}
+@media (max-width: 1400px) {
+  .about-section .tooltip {
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.08);
+  }
+  .about-section .tooltip.ontop {
+    -webkit-text-fill-color: white;
   }
 }
 
