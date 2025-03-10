@@ -46,6 +46,7 @@ body:not(.scrolled) {
     transition: opacity 0.3s ease;
     margin-bottom: 5px;   // gap between the element and tooltip
     z-index: 10;          // ensures tooltip appears above other elements
+    -webkit-text-fill-color: white;
   }
 
   &:hover::after {
