@@ -1,0 +1,348 @@
+<?php
+
+add_action('rest_api_init', 'crnm_register_api_endpoints');
+
+function crnm_register_api_endpoints() {
+    register_rest_route('crnm/v1', '/profile/(?P<id>\d+)', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_user_profile',
+        'permission_callback' => function() {
+            return current_user_can('read');
+        }
+    ]);
+
+    // New endpoint for getting all clients
+    register_rest_route('crnm/v1', '/clients', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_all_clients',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
+    // Endpoint for getting all muscles
+    register_rest_route('crnm/v1', '/muscles', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_all_muscles',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
+    // Endpoint for getting all routines
+    register_rest_route('crnm/v1', '/routines', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_all_routines',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
+    // Endpoint for getting workouts by client
+    register_rest_route('crnm/v1', '/workouts', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_workouts_by_client',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
+    // Endpoint for getting all trainers
+    register_rest_route('crnm/v1', '/trainers', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_all_trainers',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+}
+
+function crnm_get_user_profile($request) {
+    $user_id = $request['id'];
+    if (get_current_user_id() != $user_id && !current_user_can('administrator')) {
+        return new WP_Error('unauthorized', 'Unauthorized access', ['status' => 403]);
+    }
+
+    return [
+        'ID' => $user_id,
+        'email' => get_post_meta($user_id, 'email', true),
+        'name' => get_the_title($user_id),
+    ];
+}
+
+function crnm_get_all_clients() {
+    $args = [
+        'post_type' => 'crnm_user_profile',
+        'posts_per_page' => -1,
+        'post_status' => 'publish',
+        'orderby' => 'title',
+        'order' => 'ASC'
+    ];
+
+    $query = new WP_Query($args);
+    $clients = [];
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+            
+            // Get ACF fields
+            $acf_fields = get_fields($post_id);
+            
+            // Remove password field from ACF fields
+            if (isset($acf_fields['password'])) {
+                unset($acf_fields['password']);
+            }
+
+            // Get trainer information if assigned
+            $trainer_info = null;
+            if (isset($acf_fields['trainer']) && !empty($acf_fields['trainer'])) {
+                $trainer_id = $acf_fields['trainer'];
+                $trainer = get_post($trainer_id);
+                if ($trainer) {
+                    $trainer_info = [
+                        'id' => $trainer_id,
+                        'name' => $trainer->post_title,
+                        'email' => get_field('email', $trainer_id)
+                    ];
+                }
+            }
+            
+            // Create client array with specific fields
+            $clients[] = [
+                'id' => $post_id,
+                'title' => get_the_title(),
+                'date' => get_the_date(),
+                'type' => get_post_type(),
+                'acf' => $acf_fields,
+                'trainer' => $trainer_info
+            ];
+        }
+    }
+
+    wp_reset_postdata();
+    return $clients;
+}
+
+function crnm_get_all_muscles() {
+    $args = [
+        'taxonomy' => 'muscle',
+        'hide_empty' => false,
+        'orderby' => 'name',
+        'order' => 'ASC'
+    ];
+
+    $terms = get_terms($args);
+    $muscles = [];
+
+    if (!is_wp_error($terms)) {
+        foreach ($terms as $term) {
+            // Get ACF fields
+            $acf_fields = get_fields($term);
+            
+            // Create muscle array with specific fields
+            $muscles[] = [
+                'id' => $term->term_id,
+                'count' => $term->count,
+                'description' => $term->description,
+                'name' => $term->name,
+                'slug' => $term->slug,
+                'taxonomy' => $term->taxonomy,
+                'parent' => $term->parent,
+                'acf' => $acf_fields
+            ];
+        }
+    }
+
+    return $muscles;
+}
+
+function crnm_get_all_routines() {
+    $args = [
+        'post_type' => 'routine',
+        'posts_per_page' => -1,
+        'post_status' => 'publish',
+        'orderby' => 'title',
+        'order' => 'ASC'
+    ];
+
+    $query = new WP_Query($args);
+    $routines = [];
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+            
+            // Get ACF fields
+            $acf_fields = get_fields($post_id);
+            
+            // Get muscle term
+            $muscle_terms = wp_get_post_terms($post_id, 'muscle');
+            $muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
+            
+            // Create routine array with specific fields
+            $routines[] = [
+                'id' => $post_id,
+                'date' => get_the_date(),
+                'slug' => get_post_field('post_name'),
+                'type' => get_post_type(),
+                'title' => get_the_title(),
+                'muscle' => $muscle ? [
+                    'id' => $muscle->term_id,
+                    'name' => $muscle->name,
+                    'slug' => $muscle->slug
+                ] : null,
+                'acf' => $acf_fields
+            ];
+        }
+    }
+
+    wp_reset_postdata();
+    return $routines;
+}
+
+function crnm_get_workouts_by_client($request) {
+    // Get client_id from query parameters
+    $client_id = $request->get_param('client_id');
+    $latest = $request->get_param('latest') === 'true';
+    
+    if (!$client_id) {
+        return new WP_Error('missing_client_id', 'Client ID is required', ['status' => 400]);
+    }
+
+    $args = [
+        'post_type' => 'workout',
+        'posts_per_page' => $latest ? 7 : -1,
+        'post_status' => 'publish',
+        'meta_query' => [
+            [
+                'key' => 'client',
+                'value' => $client_id,
+                'compare' => '='
+            ]
+        ],
+        'orderby' => 'meta_value',
+        'meta_key' => 'date',
+        'order' => 'DESC'
+    ];
+
+    $query = new WP_Query($args);
+    $workouts = [];
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+            
+            // Get ACF fields
+            $acf_fields = get_fields($post_id);
+            
+            // Get client details
+            $client = get_post($acf_fields['client']);
+            if ($client) {
+                $acf_fields['client'] = [
+                    'id' => $client->ID,
+                    'email' => get_field('email', $client->ID),
+                    'name' => $client->post_title
+                ];
+            }
+
+            // Expand routine information in training data
+            if (isset($acf_fields['training']) && is_array($acf_fields['training'])) {
+                foreach ($acf_fields['training'] as &$training_item) {
+                    if (isset($training_item['routine']) && !empty($training_item['routine'])) {
+                        $routine_ids = $training_item['routine'];
+                        $expanded_routines = [];
+                        
+                        // Handle both single ID and array of IDs
+                        if (!is_array($routine_ids)) {
+                            $routine_ids = [$routine_ids];
+                        }
+                        
+                        foreach ($routine_ids as $routine_id) {
+                            error_log('Processing routine ID: ' . $routine_id);
+                            
+                            $routine = get_post($routine_id);
+                            if (!$routine) {
+                                error_log('Routine not found for ID: ' . $routine_id);
+                                continue;
+                            }
+                            
+                            // Get routine's muscle
+                            $muscle_terms = wp_get_post_terms($routine_id, 'muscle');
+                            error_log('Muscle terms for routine ' . $routine_id . ': ' . print_r($muscle_terms, true));
+                            
+                            $muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
+                            
+                            // Get routine's description
+                            $routine_description = get_field('description', $routine_id);
+                            error_log('Routine description for ' . $routine_id . ': ' . $routine_description);
+                            
+                            // Add expanded routine information
+                            $expanded_routines[] = [
+                                'id' => $routine_id,
+                                'title' => $routine->post_title,
+                                'description' => $routine_description,
+                                'muscle' => $muscle ? [
+                                    'id' => $muscle->term_id,
+                                    'name' => $muscle->name,
+                                    'slug' => $muscle->slug
+                                ] : null
+                            ];
+                        }
+                        
+                        // Replace the routine IDs with expanded routine information
+                        $training_item['routine'] = $expanded_routines;
+                    }
+                }
+            }
+            
+            // Create workout array with specific fields
+            $workouts[] = [
+                'id' => $post_id,
+                'date' => get_field('date', $post_id), // Use ACF date field instead of post date
+                'type' => get_post_type(),
+                'acf' => $acf_fields
+            ];
+        }
+    }
+
+    wp_reset_postdata();
+    return $workouts;
+}
+
+function crnm_get_all_trainers() {
+    $args = [
+        'post_type' => 'crnm_trainer',
+        'posts_per_page' => -1,
+        'post_status' => 'publish',
+        'orderby' => 'title',
+        'order' => 'ASC'
+    ];
+
+    $query = new WP_Query($args);
+    $trainers = [];
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+            
+            // Get ACF fields
+            $acf_fields = get_fields($post_id);
+            
+            // Remove password field from ACF fields
+            if (isset($acf_fields['password'])) {
+                unset($acf_fields['password']);
+            }
+            
+            // Create trainer array with specific fields
+            $trainers[] = [
+                'id' => $post_id,
+                'title' => get_the_title(),
+                'date' => get_the_date(),
+                'type' => get_post_type(),
+                'acf' => $acf_fields
+            ];
+        }
+    }
+
+    wp_reset_postdata();
+    return $trainers;
+}
+
+
+
+

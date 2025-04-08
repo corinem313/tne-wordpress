@@ -1,0 +1,45 @@
+/* Orange color for CPT icons in the admin menu */
+#adminmenu .menu-icon-routine .dashicons,
+#adminmenu .menu-icon-workout .dashicons,
+#adminmenu .menu-icon-crnm_trainer .dashicons,
+#adminmenu .menu-icon-crnm_user_profile .dashicons {
+    color: #ff6b00 !important; /* Orange color */
+}
+
+/* Hover effect for the menu items */
+#adminmenu .menu-icon-routine:hover .dashicons,
+#adminmenu .menu-icon-workout:hover .dashicons,
+#adminmenu .menu-icon-crnm_trainer:hover .dashicons,
+#adminmenu .menu-icon-crnm_user_profile:hover .dashicons {
+    color: #ff8533 !important; /* Lighter orange on hover */
+}
+
+/* Alternative approach using post type icons */
+#adminmenu .menu-icon-routine .dashicons-admin-post,
+#adminmenu .menu-icon-workout .dashicons-admin-post,
+#adminmenu .menu-icon-crnm_trainer .dashicons-admin-post,
+#adminmenu .menu-icon-crnm_user_profile .dashicons-admin-post {
+    color: #ff6b00 !important;
+}
+
+#adminmenu .menu-icon-routine:hover .dashicons-admin-post,
+#adminmenu .menu-icon-workout:hover .dashicons-admin-post,
+#adminmenu .menu-icon-crnm_trainer:hover .dashicons-admin-post,
+#adminmenu .menu-icon-crnm_user_profile:hover .dashicons-admin-post {
+    color: #ff8533 !important;
+}
+
+/* More specific selectors for WordPress 5.9+ */
+#adminmenu .menu-icon-routine .wp-menu-image::before,
+#adminmenu .menu-icon-workout .wp-menu-image::before,
+#adminmenu .menu-icon-crnm_trainer .wp-menu-image::before,
+#adminmenu .menu-icon-crnm_user_profile .wp-menu-image::before {
+    color: #ff6b00 !important;
+}
+
+#adminmenu .menu-icon-routine:hover .wp-menu-image::before,
+#adminmenu .menu-icon-workout:hover .wp-menu-image::before,
+#adminmenu .menu-icon-crnm_trainer:hover .wp-menu-image::before,
+#adminmenu .menu-icon-crnm_user_profile:hover .wp-menu-image::before {
+    color: #ff8533 !important;
+} 

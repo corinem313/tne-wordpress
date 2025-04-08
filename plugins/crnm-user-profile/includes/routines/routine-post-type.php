@@ -1,0 +1,462 @@
+<?php
+
+add_action( 'init', function() {
+	register_post_type( 'routine', array(
+	'labels' => array(
+		'name' => 'Routines',
+		'singular_name' => 'Routine',
+		'menu_name' => 'Routines',
+		'all_items' => 'All Routines',
+		'edit_item' => 'Edit Routine',
+		'view_item' => 'View Routine',
+		'view_items' => 'View Routines',
+		'add_new_item' => 'Add New Routine',
+		'add_new' => 'Add New Routine',
+		'new_item' => 'New Routine',
+		'parent_item_colon' => 'Parent Routine:',
+		'search_items' => 'Search Routines',
+		'not_found' => 'No routines found',
+		'not_found_in_trash' => 'No routines found in Trash',
+		'archives' => 'Routine Archives',
+		'attributes' => 'Routine Attributes',
+		'insert_into_item' => 'Insert into routine',
+		'uploaded_to_this_item' => 'Uploaded to this routine',
+		'filter_items_list' => 'Filter routines list',
+		'filter_by_date' => 'Filter routines by date',
+		'items_list_navigation' => 'Routines list navigation',
+		'items_list' => 'Routines list',
+		'item_published' => 'Routine published.',
+		'item_published_privately' => 'Routine published privately.',
+		'item_reverted_to_draft' => 'Routine reverted to draft.',
+		'item_scheduled' => 'Routine scheduled.',
+		'item_updated' => 'Routine updated.',
+		'item_link' => 'Routine Link',
+		'item_link_description' => 'A link to a routine.',
+	),
+	'public' => true,
+	'exclude_from_search' => true,
+	'show_in_rest' => true,
+	'menu_icon' => 'dashicons-index-card',
+	'supports' => array(
+		0 => 'title',
+	),
+	'taxonomies' => array(
+		0 => 'post_tag',
+	),
+	'delete_with_user' => false,
+) );
+} );
+
+add_action( 'init', function() {
+	register_taxonomy( 'muscle', array(
+	0 => 'routine',
+), array(
+	'labels' => array(
+		'name' => 'Muscles',
+		'singular_name' => 'Muscle',
+		'menu_name' => 'Muscle',
+		'all_items' => 'All Muscles',
+		'edit_item' => 'Edit Muscle',
+		'view_item' => 'View Muscle',
+		'update_item' => 'Update Muscle',
+		'add_new_item' => 'Add New Muscle',
+		'new_item_name' => 'New Muscle Name',
+		'parent_item' => 'Parent Muscle',
+		'parent_item_colon' => 'Parent Muscle:',
+		'search_items' => 'Search Muscle',
+		'not_found' => 'No musle found',
+		'no_terms' => 'No muscle',
+		'filter_by_item' => 'Filter by muscle',
+		'items_list_navigation' => 'Muscle list navigation',
+		'items_list' => 'Muscle list',
+		'back_to_items' => '← Go to muscle',
+		'item_link' => 'Muscle Link',
+		'item_link_description' => 'A link to a muscle',
+	),
+	'public' => true,
+	'hierarchical' => true,
+	'show_in_menu' => true,
+	'show_in_rest' => true,
+) );
+} );
+
+
+
+// Add custom CSS for the routine post type icon
+function crnm_routine_icon_style() {
+    ?>
+    <style>
+        #adminmenu .menu-icon-routine .wp-menu-image::before {
+            color: #ff6b00 !important;
+        }
+        #adminmenu .menu-icon-routine:hover .wp-menu-image::before {
+            color: #ff8533 !important;
+        }
+    </style>
+    <?php
+}
+add_action('admin_head', 'crnm_routine_icon_style');
+
+add_action( 'acf/include_fields', function() {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		return;
+	}
+
+	acf_add_local_field_group( array(
+	'key' => 'group_67cf96bf142a2',
+	'title' => 'Routine Fields',
+	'fields' => array(
+		array(
+			'key' => 'field_67cf9d2c4e521',
+			'label' => 'Muscle',
+			'name' => 'muscle',
+			'aria-label' => '',
+			'type' => 'taxonomy',
+			'instructions' => '',
+			'required' => 1,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'taxonomy' => 'muscle',
+			'add_term' => 1,
+			'save_terms' => 1,
+			'load_terms' => 1,
+			'return_format' => 'id',
+			'field_type' => 'select',
+			'allow_null' => 0,
+			'acfe_bidirectional' => array(
+				'acfe_bidirectional_enabled' => '0',
+			),
+			'acfe_settings' => '',
+			'acfe_validate' => '',
+			'acfe_permissions' => '',
+			'allow_in_bindings' => 0,
+			'bidirectional' => 0,
+			'multiple' => 0,
+			'bidirectional_target' => array(
+			),
+		),
+		array(
+			'key' => 'field_67cf96bfcb1ff',
+			'label' => 'Description',
+			'name' => 'description',
+			'aria-label' => '',
+			'type' => 'textarea',
+			'instructions' => '',
+			'required' => 1,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'default_value' => '',
+			'acfe_textarea_code' => 0,
+			'maxlength' => '',
+			'allow_in_bindings' => 0,
+			'rows' => '',
+			'placeholder' => '',
+			'new_lines' => '',
+		),
+		array(
+			'key' => 'field_67cf97adcb200',
+			'label' => 'Image',
+			'name' => 'image',
+			'aria-label' => '',
+			'type' => 'image',
+			'instructions' => '',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'uploader' => '',
+			'return_format' => 'array',
+			'library' => 'all',
+			'acfe_thumbnail' => 1,
+			'min_width' => '',
+			'min_height' => '',
+			'min_size' => '',
+			'max_width' => '',
+			'max_height' => '',
+			'max_size' => '',
+			'mime_types' => '',
+			'allow_in_bindings' => 0,
+			'preview_size' => 'medium',
+		),
+		array(
+			'key' => 'field_67cf97dbcb201',
+			'label' => 'Video URL',
+			'name' => 'video_url',
+			'aria-label' => '',
+			'type' => 'url',
+			'instructions' => 'Youtube URL',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'default_value' => '',
+			'allow_in_bindings' => 0,
+			'placeholder' => '',
+		),
+		array(
+			'key' => 'field_67cf9823cb202',
+			'label' => 'Alt Image',
+			'name' => 'alt_image',
+			'aria-label' => '',
+			'type' => 'image',
+			'instructions' => '',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'uploader' => '',
+			'return_format' => 'array',
+			'library' => 'all',
+			'acfe_thumbnail' => 0,
+			'min_width' => '',
+			'min_height' => '',
+			'min_size' => '',
+			'max_width' => '',
+			'max_height' => '',
+			'max_size' => '',
+			'mime_types' => '',
+			'allow_in_bindings' => 0,
+			'preview_size' => 'medium',
+		),
+		array(
+			'key' => 'field_67cf9850cb203',
+			'label' => 'Alt Video URL',
+			'name' => 'alt_video_url',
+			'aria-label' => '',
+			'type' => 'url',
+			'instructions' => 'Youtube URL',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'default_value' => '',
+			'acfe_settings' => '',
+			'acfe_validate' => '',
+			'acfe_permissions' => '',
+			'allow_in_bindings' => 0,
+			'placeholder' => '',
+		),
+	),
+	'location' => array(
+		array(
+			array(
+				'param' => 'post_type',
+				'operator' => '==',
+				'value' => 'routine',
+			),
+		),
+	),
+	'menu_order' => 0,
+	'position' => 'acf_after_title',
+	'style' => 'default',
+	'label_placement' => 'left',
+	'instruction_placement' => 'label',
+	'hide_on_screen' => '',
+	'active' => true,
+	'description' => '',
+	'show_in_rest' => 1,
+	'acfe_display_title' => '',
+	'acfe_autosync' => '',
+	'acfe_permissions' => '',
+	'acfe_form' => 1,
+	'acfe_meta' => '',
+	'acfe_note' => '',
+) );
+} );
+
+// Add custom columns to the 'routine' CPT
+function crnm_add_routine_columns($columns) {
+	$new_columns = [];
+
+	// Keep the checkbox
+	if (isset($columns['cb'])) {
+			$new_columns['cb'] = $columns['cb'];
+	}
+
+	// Add our custom columns
+	$new_columns['image'] = ''; // Empty label for image column
+	// Remove the title column by not including it
+	$new_columns['routine_details'] = __('Routine Details'); // Column for title and video URL
+	$new_columns['muscle'] = __('Muscle');
+	$new_columns['date'] = __('Date');
+
+	return $new_columns;
+}
+add_filter('manage_routine_posts_columns', 'crnm_add_routine_columns');
+
+// Add CSS to control column width
+function crnm_routine_column_width_css() {
+    $screen = get_current_screen();
+    if ($screen && $screen->post_type === 'routine') {
+        echo '<style>
+            .column-image { width: 90px !important; }
+            .column-routine_details { width: 25% !important; }
+            /* Hide row actions in the default title column */
+            .column-title .row-actions { display: none !important; }
+            /* Hide row actions in the image column */
+            .column-image .row-actions { display: none !important; }
+        </style>';
+    }
+}
+add_action('admin_head', 'crnm_routine_column_width_css');
+
+// Remove the the_title filter as it's causing HTML escaping issues
+remove_filter('the_title', 'crnm_routine_title_column_content', 10);
+
+function crnm_render_routine_columns($column, $post_id) {
+	if ($column === 'image') {
+		// Try to get the primary image
+		$image = get_field('image', $post_id);
+		
+		// If primary image is not available, try the fallback image
+		if (!$image) {
+			$image = get_field('alt_image', $post_id);
+		}
+		
+		// If both images are not available, use WordPress placeholder
+		if (!$image) {
+			$image = wp_get_attachment_image_src(0, 'thumbnail');
+			$image_url = $image ? $image[0] : '';
+		} else {
+			$image_url = $image['url'];
+		}
+		
+		// Output the image with specified dimensions
+		if ($image_url) {
+			echo '<img src="' . esc_url($image_url) . '" alt="' . esc_attr(get_the_title($post_id)) . '" style="max-width: 80px; max-height: 80px; width: auto; height: auto;">';
+		} else {
+			echo '—';
+		}
+	} elseif ($column === 'routine_details') {
+		// Get the post title
+		$title = get_the_title($post_id);
+		
+		// Get the video URL
+		$video_url = get_field('video_url', $post_id);
+		
+		// Output the title with edit link
+		$edit_link = get_edit_post_link($post_id);
+		echo '<strong><a href="' . esc_url($edit_link) . '">' . esc_html($title) . '</a></strong>';
+		
+		// Output the video URL as a link if it exists
+		if ($video_url) {
+			echo '<br><a href="' . esc_url($video_url) . '" target="_blank" rel="noopener noreferrer">' . esc_html($video_url) . '</a>';
+		} else {
+			echo '<br><em>No video URL found</em>';
+		}
+		
+		// Add row actions to this column
+		$post = get_post($post_id);
+		$actions = array();
+		
+		// Edit action
+		$actions['edit'] = '<a href="' . esc_url(get_edit_post_link($post_id)) . '">' . __('Edit') . '</a>';
+		
+		// Quick Edit action
+		$actions['inline hide-if-no-js'] = '<a href="#" class="editinline" aria-label="' . esc_attr(sprintf(__('Quick edit &#8220;%s&#8221; inline'), $title)) . '">' . __('Quick&nbsp;Edit') . '</a>';
+		
+		// Trash action
+		$actions['trash'] = '<a href="' . esc_url(get_delete_post_link($post_id)) . '" class="submitdelete" aria-label="' . esc_attr(sprintf(__('Move &#8220;%s&#8221; to the Trash'), $title)) . '">' . __('Trash') . '</a>';
+		
+		// View action (only for published posts)
+		if ($post->post_status === 'publish') {
+			$actions['view'] = '<a href="' . esc_url(get_permalink($post_id)) . '" aria-label="' . esc_attr(sprintf(__('View &#8220;%s&#8221;'), $title)) . '" rel="bookmark">' . __('View') . '</a>';
+		}
+		
+		// Output the row actions
+		echo '<div class="row-actions visible">';
+		echo implode(' | ', $actions);
+		echo '</div>';
+	} elseif ($column === 'muscle') {
+			$muscle_terms = wp_get_post_terms($post_id, 'muscle');
+			if (!empty($muscle_terms) && !is_wp_error($muscle_terms)) {
+					$muscle_names = array_map(function($term) {
+							return esc_html($term->name);
+					}, $muscle_terms);
+					echo implode(', ', $muscle_names);
+			} else {
+					echo '—';
+			}
+	} elseif ($column === 'date') {
+			$raw_date = get_field('date', $post_id);
+			if ($raw_date) {
+					$formatted_date = date_i18n('F j, Y', strtotime($raw_date));
+					echo esc_html($formatted_date);
+			} else {
+					echo '—';
+			}
+	}
+}
+add_action('manage_routine_posts_custom_column', 'crnm_render_routine_columns', 10, 2);
+
+// Add filter dropdown for Muscle taxonomy
+function crnm_add_muscle_filter() {
+    global $typenow;
+    
+    // Only add filter for routine post type
+    if ($typenow === 'routine') {
+        $taxonomy = 'muscle';
+        $current_muscle = isset($_GET[$taxonomy]) ? $_GET[$taxonomy] : '';
+        
+        $muscles = get_terms([
+            'taxonomy' => $taxonomy,
+            'hide_empty' => false,
+        ]);
+        
+        if (!empty($muscles) && !is_wp_error($muscles)) {
+            echo '<select name="' . esc_attr($taxonomy) . '" id="' . esc_attr($taxonomy) . '" class="postform">';
+            echo '<option value="">' . esc_html__('All Muscles', 'team-no-excuses') . '</option>';
+            
+            foreach ($muscles as $muscle) {
+                echo '<option value="' . esc_attr($muscle->slug) . '" ' . 
+                     selected($current_muscle, $muscle->slug, false) . '>' . 
+                     esc_html($muscle->name) . '</option>';
+            }
+            
+            echo '</select>';
+        }
+    }
+}
+add_action('restrict_manage_posts', 'crnm_add_muscle_filter');
+
+// Handle REST API insert for routine
+add_action('rest_after_insert_routine', function ($post, $request, $creating) {
+	if (!$creating) return;
+
+	$fields = $request->get_param('fields');
+
+	if (!empty($fields)) {
+		if (isset($fields['date'])) {
+			update_field('date', $fields['date'], $post->ID);
+		}
+
+		if (isset($fields['muscle'])) {
+			update_field('muscle', $fields['muscle'], $post->ID);
+		}
+
+		if (isset($fields['description'])) {
+			update_field('description', $fields['description'], $post->ID);
+		}
+	}
+}, 10, 3);
+
