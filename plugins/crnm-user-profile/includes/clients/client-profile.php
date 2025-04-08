@@ -17,7 +17,7 @@ function crnm_register_user_profile_post_type() {
         'public' => false,
         'show_ui' => true,
         'supports' => ['title', 'custom-fields'],
-        'capability_type' => 'post',
+        'capability_type' => ['crnm_user_profile', 'crnm_user_profiles'],
         'map_meta_cap' => true,
         'rewrite' => false,
         'show_in_rest' => true,

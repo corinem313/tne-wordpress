@@ -31,7 +31,7 @@ function crnm_override_acf_workout_cpt() {
         'has_archive' => true,
         'supports' => ['revisions'],
         'rewrite' => ['slug' => 'workouts'],
-        'capability_type' => 'post',
+        'capability_type' => ['workout', 'workouts'],
         'map_meta_cap' => true,
         'menu_icon' => 'dashicons-performance',
     ]);

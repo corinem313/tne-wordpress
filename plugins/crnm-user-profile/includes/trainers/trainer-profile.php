@@ -7,6 +7,55 @@
  * including registration, ACF fields, and REST API filters.
  */
 
+// Register Trainer Role
+function crnm_add_trainer_role() {
+    add_role(
+        'trainer',
+        'Trainer',
+        array(
+            'read' => true,
+            'edit_posts' => false,
+            'delete_posts' => false,
+            'publish_posts' => false,
+            'upload_files' => true,
+            'edit_pages' => false,
+            'edit_others_posts' => false,
+            'edit_others_pages' => false,
+            'edit_published_posts' => false,
+            'publish_pages' => false,
+            'delete_published_posts' => false,
+            'delete_others_posts' => false,
+            'delete_others_pages' => false,
+            'delete_published_pages' => false,
+            'delete_posts' => false,
+            'delete_pages' => false,
+            'read_private_posts' => false,
+            'read_private_pages' => false,
+            // Add specific capabilities for client profiles
+            'edit_crnm_user_profile' => true,
+            'edit_crnm_user_profiles' => true,
+            'edit_others_crnm_user_profiles' => false,
+            'publish_crnm_user_profiles' => true,
+            'read_crnm_user_profile' => true,
+            'delete_crnm_user_profile' => true,
+            'delete_crnm_user_profiles' => true,
+            'delete_others_crnm_user_profiles' => false,
+            'delete_published_crnm_user_profiles' => true,
+            // Add specific capabilities for workouts
+            'read_workout' => true,
+            'edit_workout' => true,
+            'edit_workouts' => true,
+            'edit_others_workouts' => false,
+            'publish_workouts' => true,
+            'delete_workout' => true,
+            'delete_workouts' => true,
+            'delete_others_workouts' => false,
+            'delete_published_workouts' => true,
+        )
+    );
+}
+add_action('init', 'crnm_add_trainer_role');
+
 // Register the Trainer post type
 function crnm_register_trainer_post_type() {
     register_post_type('crnm_trainer', [
@@ -138,55 +187,6 @@ add_filter('rest_prepare_crnm_trainer', function($response, $post, $request) {
     }
     return $response;
 }, 10, 3);
-
-// Register Trainer Role
-function crnm_add_trainer_role() {
-    add_role(
-        'trainer',
-        'Trainer',
-        array(
-            'read' => true,
-            'edit_posts' => false,
-            'delete_posts' => false,
-            'publish_posts' => false,
-            'upload_files' => true,
-            'edit_pages' => false,
-            'edit_others_posts' => false,
-            'edit_others_pages' => false,
-            'edit_published_posts' => false,
-            'publish_pages' => false,
-            'delete_published_posts' => false,
-            'delete_others_posts' => false,
-            'delete_others_pages' => false,
-            'delete_published_pages' => false,
-            'delete_posts' => false,
-            'delete_pages' => false,
-            'read_private_posts' => false,
-            'read_private_pages' => false,
-            // Add specific capabilities for client profiles
-            'edit_crnm_user_profile' => true,
-            'edit_crnm_user_profiles' => true,
-            'edit_others_crnm_user_profiles' => false,
-            'publish_crnm_user_profiles' => true,
-            'read_crnm_user_profile' => true,
-            'delete_crnm_user_profile' => true,
-            'delete_crnm_user_profiles' => true,
-            'delete_others_crnm_user_profiles' => false,
-            'delete_published_crnm_user_profiles' => true,
-            // Add specific capabilities for workouts
-            'read_workout' => true,
-            'edit_workout' => true,
-            'edit_workouts' => true,
-            'edit_others_workouts' => false,
-            'publish_workouts' => true,
-            'delete_workout' => true,
-            'delete_workouts' => true,
-            'delete_others_workouts' => false,
-            'delete_published_workouts' => true,
-        )
-    );
-}
-add_action('init', 'crnm_add_trainer_role');
 
 // Hide other post types from trainer role
 function crnm_hide_post_types_from_trainer() {
