@@ -342,7 +342,3 @@ function crnm_get_all_trainers() {
     wp_reset_postdata();
     return $trainers;
 }
-
-
-
-

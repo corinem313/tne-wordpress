@@ -36,6 +36,10 @@ add_action( 'init', function() {
 	'public' => true,
 	'exclude_from_search' => true,
 	'show_in_rest' => true,
+	'rest_base' => 'routines',
+	'rest_controller_class' => 'WP_REST_Posts_Controller',
+	'capability_type' => 'post',
+	'map_meta_cap' => true,
 	'menu_icon' => 'dashicons-index-card',
 	'supports' => array(
 		0 => 'title',
