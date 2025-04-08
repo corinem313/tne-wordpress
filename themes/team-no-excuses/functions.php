@@ -8,6 +8,9 @@
  * @since 1.0.0
  */
 
+
+add_theme_support('wp-block-styles');
+
 /**
  * Enqueue the CSS files.
  *
@@ -39,7 +42,11 @@ function team_no_excuses_styles() {
 		array('jquery', 'crnm-venobox-js'),
 		'1.0.0',
 		true
-);
+	);
+
+	if (is_page('profile')) {
+		wp_enqueue_style('wp-block-library'); // Load default block styles
+	}
 
 }
 add_action( 'wp_enqueue_scripts', 'team_no_excuses_styles' );
