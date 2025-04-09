@@ -89,6 +89,34 @@ function my_acf_init() {
 						'icon'              => 'admin-links',
 						'keywords'          => array( 'button', 'link', 'media' ),
 				));
+
+				acf_register_block_type(array(
+						'name'              => 'exercise-card',
+						'title'             => __('Exercise Card', 'tne-basica-plan'),
+						'description'       => __('A card displaying exercise information.', 'tne-basica-plan'),
+						'render_callback'   => 'crnm_custom_block_render',
+						'category'          => 'formatting',
+						'icon'              => 'dashicons-clipboard',
+						'keywords'          => array('exercise', 'card', 'workout', 'fitness'),
+						'supports'          => array(
+								'align' => true,
+								'mode' => true,
+								'jsx' => true
+						),
+						'example'           => array(
+								'attributes' => array(
+										'mode' => 'preview',
+										'data' => array(
+												'name' => 'Bench Press',
+												'muscle' => 'Chest, Triceps',
+												'sets' => '3',
+												'reps' => '8-10',
+												'description' => 'A compound exercise that targets the chest, shoulders, and triceps.',
+												'is_preview' => true
+										)
+								)
+						),
+				));
     }
 }
 function crnm_custom_block_render( $block ) {
@@ -113,3 +141,40 @@ function crnm_enqueue_slick_assets() {
 	wp_enqueue_style('slick-carousel-theme');
 }
 add_action('enqueue_block_assets', 'crnm_enqueue_slick_assets');
+
+/**
+ * Enqueue exercise card block assets
+ */
+function crnm_exercise_card_block_assets() {
+	// Get the file path for versioning
+	$css_file_path = get_template_directory() . '/blocks/assets/css/exercise-card.css';
+	$js_file_path = get_template_directory() . '/blocks/assets/js/exercise-card.js';
+	
+	// Check if the files exist in the theme directory
+	$css_exists = file_exists($css_file_path);
+	$js_exists = file_exists($js_file_path);
+	
+	// Register block styles
+	wp_register_style(
+			'crnm-exercise-card-style',
+			get_template_directory_uri() . '/blocks/assets/css/exercise-card.css',
+			array(),
+			$css_exists ? filemtime($css_file_path) : '1.0.0'
+	);
+
+	// Register block script
+	wp_register_script(
+			'crnm-exercise-card-script',
+			get_template_directory_uri() . '/blocks/assets/js/exercise-card.js',
+			array('jquery'),
+			$js_exists ? filemtime($js_file_path) : '1.0.0',
+			true
+	);
+	
+	// Enqueue assets
+	wp_enqueue_style('crnm-exercise-card-style');
+	wp_enqueue_script('crnm-exercise-card-script');
+}
+// Ensure assets are loaded in both front-end and editor
+add_action('enqueue_block_assets', 'crnm_exercise_card_block_assets');
+add_action('enqueue_block_editor_assets', 'crnm_exercise_card_block_assets');
