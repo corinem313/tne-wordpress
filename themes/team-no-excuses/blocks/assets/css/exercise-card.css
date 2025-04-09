@@ -10,6 +10,7 @@
     opacity: 0;
     transform: translateY(20px);
     color: #000;
+    width: 100%;
 }
 
 .crnm-exercise-card.animate {
