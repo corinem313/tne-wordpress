@@ -188,6 +188,84 @@ add_filter('rest_prepare_crnm_trainer', function($response, $post, $request) {
     return $response;
 }, 10, 3);
 
+// Handle REST API insert for trainer profile
+add_action('rest_after_insert_crnm_trainer', function ($post, $request, $creating) {
+    if (!$creating) return;
+
+    $fields = $request->get_param('fields');
+
+    if (!empty($fields)) {
+        if (isset($fields['date'])) {
+            update_field('date', $fields['date'], $post->ID);
+        }
+
+        $email = $fields['email'] ?? null;
+        $password = $fields['password'] ?? null;
+
+        if (isset($fields['email'])) {
+            update_field('email', $email, $post->ID);
+        }
+
+        if (isset($fields['password'])) {
+            update_field('password', $password, $post->ID);
+        }
+
+        // Trigger the trainer profile save function with the email and password
+        crnm_save_trainer_profile($post->ID, $email, $password);
+    }
+}, 10, 3);
+
+/**
+ * Save trainer profile and create/update associated WordPress user
+ * 
+ * @param int $post_id The trainer profile post ID
+ * @param string|null $email The trainer's email
+ * @param string|null $password The trainer's password
+ */
+function crnm_save_trainer_profile($post_id, $email = null, $password = null) {
+    // Ensure this only runs for the 'crnm_trainer' post type
+    if (get_post_type($post_id) !== 'crnm_trainer') return;
+
+    // Avoid running on autosave or ACF's revisions
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+    if (wp_is_post_revision($post_id)) return;
+
+    // Get email and password either from parameters or ACF fields
+    $email = $email ?? get_field('email', $post_id);
+    $password = $password ?? get_field('password', $post_id);
+
+    // Ensure required fields are filled
+    if (empty($email) || empty($password)) return;
+
+    // Get user ID dynamically based on email
+    $user = get_user_by('email', $email);
+    $user_id = $user ? $user->ID : null;
+
+    if (!$user_id) {
+        // Create new WordPress user
+        $user_id = wp_insert_user([
+            'user_login' => sanitize_email($email),
+            'user_email' => sanitize_email($email),
+            'user_pass'  => sanitize_text_field($password),
+            'role'       => 'trainer',
+        ]);
+
+        // Handle errors
+        if (is_wp_error($user_id)) {
+            error_log('Trainer user creation error: ' . $user_id->get_error_message());
+            return;
+        }
+
+        // Store the newly created user ID in post meta
+        update_post_meta($post_id, '_trainer_user_id', $user_id);
+    } else {
+        // Update existing user's password if provided
+        if (!empty($password)) {
+            wp_set_password($password, $user_id);
+        }
+    }
+}
+
 // Hide other post types from trainer role
 function crnm_hide_post_types_from_trainer() {
     if (current_user_can('trainer')) {
