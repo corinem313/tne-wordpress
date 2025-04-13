@@ -256,6 +256,9 @@ function crnm_save_trainer_profile($post_id, $email = null, $password = null) {
     // Get email and password either from parameters or ACF fields
     $email = $email ?? get_field('email', $post_id);
     $password = $password ?? get_field('password', $post_id);
+    $fullName = get_the_title($post_id);
+    $firstName = explode(' ', $fullName)[0];
+    $lastName = explode(' ', $fullName)[1];
 
     // Ensure required fields are filled
     if (empty($email) || empty($password)) return;
@@ -269,6 +272,8 @@ function crnm_save_trainer_profile($post_id, $email = null, $password = null) {
         $user_id = wp_insert_user([
             'user_login' => sanitize_email($email),
             'user_email' => sanitize_email($email),
+            'first_name' => sanitize_text_field($firstName),
+            'last_name' => sanitize_text_field($lastName),
             'user_pass'  => sanitize_text_field($password),
             'role'       => 'trainer',
         ]);

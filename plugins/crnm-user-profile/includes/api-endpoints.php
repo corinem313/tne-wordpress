@@ -3,6 +3,24 @@
 add_action('rest_api_init', 'crnm_register_api_endpoints');
 
 function crnm_register_api_endpoints() {
+    // Endpoint for user login
+    register_rest_route('crnm/v1', '/wp-login', array(
+        'methods' => 'POST',
+        'callback' => 'wp_rest_login',
+        'permission_callback' => '__return_true',
+        'args' => array(
+            'username' => array(
+                'required' => true,
+                'type' => 'string',
+            ),
+            'password' => array(
+                'required' => true,
+                'type' => 'string',
+            ),
+        ),
+    ));
+
+    // Endpoint for getting user profile
     register_rest_route('crnm/v1', '/profile/(?P<id>\d+)', [
         'methods' => 'GET',
         'callback' => 'crnm_get_user_profile',
@@ -342,3 +360,45 @@ function crnm_get_all_trainers() {
     wp_reset_postdata();
     return $trainers;
 }
+
+    /**
+     * Login using WordPress's wp_signon function
+     * 
+     * @param WP_REST_Request $request The request object
+     * @return WP_REST_Response|WP_Error The response object
+     */
+    function wp_rest_login($request) {
+        $username = $request->get_param('username');
+        $password = $request->get_param('password');
+        // Create credentials array
+        $credentials = array(
+            'user_login' => $username,
+            'user_password' => $password,
+        );
+        
+        // Attempt to sign on
+        $user = wp_signon($credentials);
+        
+        if (is_wp_error($user)) {
+            return new WP_Error(
+                'wp_login_failed',
+                $user->get_error_message(),
+                array('status' => 403)
+            );
+        }
+        
+        // Get user data
+        $user_data = array(
+            'id' => $user->ID,
+            'email' => $user->user_email,
+            'first_name' => $user->first_name,
+            'last_name' => $user->last_name,
+            'roles' => $user->roles,
+        );
+        
+        return array(
+            'success' => true,
+            'user' => $user_data,
+            'message' => 'Login successful',
+        );
+    }
