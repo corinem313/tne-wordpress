@@ -177,16 +177,39 @@ function crnm_create_trainer_user($post_id) {
 }
 add_action('acf/save_post', 'crnm_create_trainer_user', 20);
 
-// Filter REST API response for trainer post type
-add_filter('rest_prepare_crnm_trainer', function($response, $post, $request) {
+/**
+ * Format trainer response for REST API
+ * 
+ * @param WP_REST_Response $response The response object
+ * @param WP_Post $post The post object
+ * @param WP_REST_Request $request The request object
+ * @return WP_REST_Response The formatted response
+ */
+function crnm_format_trainer_response($response, $post, $request) {
+    // Create a new response array with only the fields we want
+    $formatted_response = [
+        'id' => $post->ID,
+        'title' => $post->post_title,
+        'date' => date_i18n('F j, Y', strtotime($post->post_date)),
+        'type' => $post->post_type,
+        'acf' => []
+    ];
+    
+    // Add ACF fields if they exist
     if (isset($response->data['acf'])) {
-        $allowed_fields = array(
-            'email' => $response->data['acf']['email'] ?? null,
-        );
-        $response->data['acf'] = $allowed_fields;
+        $formatted_response['acf'] = [
+            'email' => $response->data['acf']['email'] ?? null
+        ];
     }
+    
+    // Replace the response data with our formatted data
+    $response->data = $formatted_response;
+    
     return $response;
-}, 10, 3);
+}
+
+// Filter REST API response for trainer post type
+add_filter('rest_prepare_crnm_trainer', 'crnm_format_trainer_response', 10, 3);
 
 // Handle REST API insert for trainer profile
 add_action('rest_after_insert_crnm_trainer', function ($post, $request, $creating) {
