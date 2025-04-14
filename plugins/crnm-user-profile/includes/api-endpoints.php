@@ -186,6 +186,38 @@ function crnm_get_all_routines() {
             // Get ACF fields
             $acf_fields = get_fields($post_id);
             
+            // Filter ACF fields to only include specific fields
+            $filtered_acf = [];
+            
+            // Add description if it exists
+            if (isset($acf_fields['description'])) {
+                $filtered_acf['description'] = $acf_fields['description'];
+            }
+            
+            // Add image URL if it exists
+            if (isset($acf_fields['image']) && is_array($acf_fields['image']) && isset($acf_fields['image']['url'])) {
+                $filtered_acf['image'] = $acf_fields['image']['url'];
+            } elseif (isset($acf_fields['image']) && is_string($acf_fields['image'])) {
+                $filtered_acf['image'] = $acf_fields['image'];
+            }
+            
+            // Add video URL if it exists
+            if (isset($acf_fields['video_url'])) {
+                $filtered_acf['video_url'] = $acf_fields['video_url'];
+            }
+            
+            // Add alt_image URL if it exists
+            if (isset($acf_fields['alt_image']) && is_array($acf_fields['alt_image']) && isset($acf_fields['alt_image']['url'])) {
+                $filtered_acf['alt_image'] = $acf_fields['alt_image']['url'];
+            } elseif (isset($acf_fields['alt_image']) && is_string($acf_fields['alt_image'])) {
+                $filtered_acf['alt_image'] = $acf_fields['alt_image'];
+            }
+            
+            // Add alt_video_url if it exists
+            if (isset($acf_fields['alt_video_url'])) {
+                $filtered_acf['alt_video_url'] = $acf_fields['alt_video_url'];
+            }
+            
             // Get muscle term
             $muscle_terms = wp_get_post_terms($post_id, 'muscle');
             $muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
@@ -202,7 +234,7 @@ function crnm_get_all_routines() {
                     'name' => $muscle->name,
                     'slug' => $muscle->slug
                 ] : null,
-                'acf' => $acf_fields
+                'acf' => $filtered_acf
             ];
         }
     }
