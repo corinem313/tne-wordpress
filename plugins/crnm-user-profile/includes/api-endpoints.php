@@ -386,14 +386,45 @@ function crnm_get_all_trainers() {
                 array('status' => 403)
             );
         }
+
+        // Get all trainer posts by email
+        $args = array(
+            'post_type' => 'crnm_trainer',
+            'posts_per_page' => 1,
+            'post_status' => 'publish',
+            'meta_query' => array(
+                array(
+                    'key' => 'email',
+                    'value' => $user->user_email,
+                    'compare' => '='
+                )
+            )
+        );
+
+        $trainer_query = new WP_Query($args);
+        $trainer_post_id = null;
+
+        if ($trainer_query->have_posts()) {
+            $trainer_query->the_post();
+            $trainer_post_id = get_the_ID();
+        }
+        wp_reset_postdata();
+
+        if ($trainer_post_id == null) {
+            return array(
+                'success' => false,
+                'user' => null,
+                'message' => 'Login Failed',
+            );
+        }
         
         // Get user data
         $user_data = array(
-            'id' => $user->ID,
+            'id' => $trainer_post_id,
             'email' => $user->user_email,
             'first_name' => $user->first_name,
             'last_name' => $user->last_name,
-            'roles' => $user->roles,
+            'roles' => $user->roles
         );
         
         return array(
