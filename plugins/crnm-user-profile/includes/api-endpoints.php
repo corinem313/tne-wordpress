@@ -29,7 +29,7 @@ function crnm_register_api_endpoints() {
         }
     ]);
 
-    // New endpoint for getting all clients
+    // New endpoint for getting all clients / or by trainer
     register_rest_route('crnm/v1', '/clients', [
         'methods' => 'GET',
         'callback' => 'crnm_get_all_clients',
@@ -78,7 +78,9 @@ function crnm_get_user_profile($request) {
     ];
 }
 
-function crnm_get_all_clients() {
+function crnm_get_all_clients($request) {
+    $trainer_id = $request->get_param('trainer_id');
+
     $args = [
         'post_type' => 'crnm_user_profile',
         'posts_per_page' => -1,
@@ -86,6 +88,16 @@ function crnm_get_all_clients() {
         'orderby' => 'title',
         'order' => 'ASC'
     ];
+
+    if ($trainer_id) {
+        $args['meta_query'] = [
+            [
+                'key'     => 'trainer',
+                'value'   => $trainer_id,
+                'compare' => '='
+            ]
+        ];        
+    }
 
     $query = new WP_Query($args);
     $clients = [];
@@ -243,6 +255,7 @@ function crnm_get_all_routines() {
     return $routines;
 }
 
+
 function crnm_get_workouts_by_client($request) {
     // Get client_id from query parameters
     $client_id = $request->get_param('client_id');
@@ -393,75 +406,75 @@ function crnm_get_all_trainers() {
     return $trainers;
 }
 
-    /**
-     * Login using WordPress's wp_signon function
-     * 
-     * @param WP_REST_Request $request The request object
-     * @return WP_REST_Response|WP_Error The response object
-     */
-    function wp_rest_login($request) {
-        $username = $request->get_param('username');
-        $password = $request->get_param('password');
-        // Create credentials array
-        $credentials = array(
-            'user_login' => $username,
-            'user_password' => $password,
-        );
-        
-        // Attempt to sign on
-        $user = wp_signon($credentials);
-        
-        if (is_wp_error($user)) {
-            return new WP_Error(
-                'wp_login_failed',
-                $user->get_error_message(),
-                array('status' => 403)
-            );
-        }
-
-        // Get all trainer posts by email
-        $args = array(
-            'post_type' => 'crnm_trainer',
-            'posts_per_page' => 1,
-            'post_status' => 'publish',
-            'meta_query' => array(
-                array(
-                    'key' => 'email',
-                    'value' => $user->user_email,
-                    'compare' => '='
-                )
-            )
-        );
-
-        $trainer_query = new WP_Query($args);
-        $trainer_post_id = null;
-
-        if ($trainer_query->have_posts()) {
-            $trainer_query->the_post();
-            $trainer_post_id = get_the_ID();
-        }
-        wp_reset_postdata();
-
-        if ($trainer_post_id == null) {
-            return array(
-                'success' => false,
-                'user' => null,
-                'message' => 'Login Failed',
-            );
-        }
-        
-        // Get user data
-        $user_data = array(
-            'id' => $trainer_post_id,
-            'email' => $user->user_email,
-            'first_name' => $user->first_name,
-            'last_name' => $user->last_name,
-            'roles' => $user->roles
-        );
-        
-        return array(
-            'success' => true,
-            'user' => $user_data,
-            'message' => 'Login successful',
+/**
+ * Login using WordPress's wp_signon function
+ * 
+ * @param WP_REST_Request $request The request object
+ * @return WP_REST_Response|WP_Error The response object
+ */
+function wp_rest_login($request) {
+    $username = $request->get_param('username');
+    $password = $request->get_param('password');
+    // Create credentials array
+    $credentials = array(
+        'user_login' => $username,
+        'user_password' => $password,
+    );
+    
+    // Attempt to sign on
+    $user = wp_signon($credentials);
+    
+    if (is_wp_error($user)) {
+        return new WP_Error(
+            'wp_login_failed',
+            $user->get_error_message(),
+            array('status' => 403)
         );
     }
+
+    // Get all trainer posts by email
+    $args = array(
+        'post_type' => 'crnm_trainer',
+        'posts_per_page' => 1,
+        'post_status' => 'publish',
+        'meta_query' => array(
+            array(
+                'key' => 'email',
+                'value' => $user->user_email,
+                'compare' => '='
+            )
+        )
+    );
+
+    $trainer_query = new WP_Query($args);
+    $trainer_post_id = null;
+
+    if ($trainer_query->have_posts()) {
+        $trainer_query->the_post();
+        $trainer_post_id = get_the_ID();
+    }
+    wp_reset_postdata();
+
+    if ($trainer_post_id == null) {
+        return array(
+            'success' => false,
+            'user' => null,
+            'message' => 'Login Failed',
+        );
+    }
+    
+    // Get user data
+    $user_data = array(
+        'id' => $trainer_post_id,
+        'email' => $user->user_email,
+        'first_name' => $user->first_name,
+        'last_name' => $user->last_name,
+        'roles' => $user->roles
+    );
+    
+    return array(
+        'success' => true,
+        'user' => $user_data,
+        'message' => 'Login successful',
+    );
+}
