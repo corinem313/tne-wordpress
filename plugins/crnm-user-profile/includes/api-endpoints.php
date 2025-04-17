@@ -293,14 +293,15 @@ function crnm_get_workouts_by_client($request) {
             $acf_fields = get_fields($post_id);
             
             // Get client details
-            $client = get_post($acf_fields['client']);
-            if ($client) {
-                $acf_fields['client'] = [
-                    'id' => $client->ID,
-                    'email' => get_field('email', $client->ID),
-                    'name' => $client->post_title
-                ];
-            }
+            // the code below was comment it out to simplify the use of the response in the iOS App
+            // $client = get_post($acf_fields['client']);
+            // if ($client) {
+            //     $acf_fields['client'] = [
+            //         'id' => $client->ID,
+            //         'email' => get_field('email', $client->ID),
+            //         'name' => $client->post_title
+            //     ];
+            // }
 
             // Expand routine information in training data
             if (isset($acf_fields['training']) && is_array($acf_fields['training'])) {
@@ -338,11 +339,13 @@ function crnm_get_workouts_by_client($request) {
                                 'id' => $routine_id,
                                 'title' => $routine->post_title,
                                 'description' => $routine_description,
-                                'muscle' => $muscle ? [
-                                    'id' => $muscle->term_id,
-                                    'name' => $muscle->name,
-                                    'slug' => $muscle->slug
-                                ] : null
+                                // 'muscle' => $muscle ? [
+                                //     'id' => $muscle->term_id,
+                                //     'name' => $muscle->name,
+                                //     'slug' => $muscle->slug
+                                // ] : null
+                                'muscle' => $muscle ? $muscle->name : "",
+                                'muscleId' => $muscle ? $muscle->term_id : -1
                             ];
                         }
                         
@@ -351,14 +354,18 @@ function crnm_get_workouts_by_client($request) {
                     }
                 }
             }
+
+            $acf_fields['id'] = $post_id;
             
             // Create workout array with specific fields
-            $workouts[] = [
-                'id' => $post_id,
-                'date' => get_field('date', $post_id), // Use ACF date field instead of post date
-                'type' => get_post_type(),
-                'acf' => $acf_fields
-            ];
+            // $workouts[] = [
+            //     'id' => $post_id,
+            //     'date' => get_field('date', $post_id), // Use ACF date field instead of post date
+            //     'type' => get_post_type(),
+            //     'acf' => $acf_fields
+            // ];
+
+            $workouts[] = $acf_fields;
         }
     }
 
