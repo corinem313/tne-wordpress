@@ -529,12 +529,16 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
         if ( ! empty( $row['routine'] ) ) {
             foreach ( $row['routine'] as $r_id ) {
                 if ( $post_r = get_post( $r_id ) ) {
+										$muscle_terms = wp_get_post_terms($r_id, 'muscle');
+										error_log('Muscle terms for routine ' . $r_id . ': ' . print_r($muscle_terms, true));
+										
+										$muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
                     $routines[] = [
                         'id'          => $r_id,
                         'title'       => get_the_title( $r_id ),
                         'description' => get_field('description', $r_id),
-                        'muscle'      => get_field('muscle', $r_id),
-                        'muscleId'    => get_field('muscleId', $r_id),
+                        'muscle'      => $muscle ? $muscle->name : "",
+                        'muscleId'    => $muscle ? $muscle->term_id : -1
                     ];
                 }
             }
