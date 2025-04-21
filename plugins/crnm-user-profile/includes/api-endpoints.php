@@ -276,7 +276,7 @@ function crnm_get_workouts_by_client($request) {
                 'compare' => '='
             ]
         ],
-        'orderby' => 'meta_value',
+        'orderby' => 'meta_value_num',
         'meta_key' => 'date',
         'order' => 'DESC'
     ];
