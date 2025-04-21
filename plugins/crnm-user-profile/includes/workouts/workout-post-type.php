@@ -499,4 +499,52 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
             update_field('training', $formatted_training, $post->ID);
         }
     }
-}, 10, 3); 
+}, 10, 3);
+
+/**
+ * Customize REST API response for workout posts
+ */
+add_filter('rest_prepare_workout', function( $response, $post, $request ) {
+    // Build our custom payload
+    $data = [
+        'date'     => get_field('date', $post->ID),
+        'client'   => get_field('client', $post->ID),
+        'training' => [],
+        'id'       => $post->ID,
+    ];
+
+    $rows = get_field('training', $post->ID) ?: [];
+    foreach ( $rows as $row ) {
+        $item = [
+            'sets'         => (string) ( $row['sets'] ?? '' ),
+            'reps'         => (string) ( $row['reps'] ?? '' ),
+            'custom_reps'  => $row['custom_reps'] ?? '',
+            'weight'       => $row['weight'] ?? '',
+            'description'  => $row['description'] ?? '',
+            'rest_time'    => $row['rest_time'] ?? '',
+        ];
+
+        // Expand each routine ID into its full object
+        $routines = [];
+        if ( ! empty( $row['routine'] ) ) {
+            foreach ( $row['routine'] as $r_id ) {
+                if ( $post_r = get_post( $r_id ) ) {
+                    $routines[] = [
+                        'id'          => $r_id,
+                        'title'       => get_the_title( $r_id ),
+                        'description' => get_field('description', $r_id),
+                        'muscle'      => get_field('muscle', $r_id),
+                        'muscleId'    => get_field('muscleId', $r_id),
+                    ];
+                }
+            }
+        }
+
+        $item['routine'] = $routines;
+        $data['training'][] = $item;
+    }
+
+    // Override the response data
+    $response->set_data( $data );
+    return $response;
+}, 10, 3);
