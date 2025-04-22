@@ -6,3 +6,6 @@ node_modules
 wp-cache-config.php
 /index.php
 /uploads
+*.bak
+debug.log
+ewww
