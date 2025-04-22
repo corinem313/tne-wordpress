@@ -44,11 +44,11 @@ add_action( 'acf/include_fields', function() {
 	}
 
 	acf_add_local_field_group( array(
-	'key' => 'group_67cf9a4c367b3',
-	'title' => 'Workout Fields',
+	'key' => 'group_6806653e658ab',
+	'title' => 'Workout Fields V2',
 	'fields' => array(
 		array(
-			'key' => 'field_67cf9a4cfa1d5',
+			'key' => 'field_6806653e66a10',
 			'label' => 'Date',
 			'name' => 'date',
 			'aria-label' => '',
@@ -67,7 +67,7 @@ add_action( 'acf/include_fields', function() {
 			'allow_in_bindings' => 0,
 		),
 		array(
-			'key' => 'field_67cf9ae0fa1d6',
+			'key' => 'field_6806653e66a13',
 			'label' => 'Client',
 			'name' => 'client',
 			'aria-label' => '',
@@ -106,7 +106,7 @@ add_action( 'acf/include_fields', function() {
 			'save_post_type' => '',
 		),
 		array(
-			'key' => 'field_67cf9b30fa1d7',
+			'key' => 'field_6806653e66a15',
 			'label' => 'Training',
 			'name' => 'training',
 			'aria-label' => '',
@@ -120,7 +120,7 @@ add_action( 'acf/include_fields', function() {
 				'id' => '',
 			),
 			'acfe_repeater_stylised_button' => 1,
-			'layout' => 'block',
+			'layout' => 'row',
 			'pagination' => 0,
 			'acfe_settings' => '',
 			'min' => 1,
@@ -131,12 +131,12 @@ add_action( 'acf/include_fields', function() {
 			'rows_per_page' => 20,
 			'sub_fields' => array(
 				array(
-					'key' => 'field_67cf9b84fa1d8',
+					'key' => 'field_68066604d1e20',
 					'label' => 'Routine',
 					'name' => 'routine',
 					'aria-label' => '',
-					'type' => 'post_object',
-					'instructions' => '',
+					'type' => 'repeater',
+					'instructions' => 'You can add multiple routines for supersets!',
 					'required' => 0,
 					'conditional_logic' => 0,
 					'wrapper' => array(
@@ -144,34 +144,161 @@ add_action( 'acf/include_fields', function() {
 						'class' => '',
 						'id' => '',
 					),
-					'post_type' => array(
-						0 => 'routine',
-					),
-					'post_status' => array(
-						0 => 'publish',
-					),
-					'taxonomy' => '',
-					'return_format' => 'id',
-					'multiple' => 1,
-					'save_custom' => 0,
-					'save_post_status' => 'publish',
-					'acfe_bidirectional' => array(
-						'acfe_bidirectional_enabled' => '0',
-					),
+					'acfe_repeater_stylised_button' => 1,
+					'layout' => 'row',
 					'acfe_settings' => '',
-					'acfe_validate' => '',
-					'allow_null' => 0,
+					'min' => 0,
+					'max' => 0,
 					'acfe_permissions' => '',
-					'allow_in_bindings' => 0,
-					'bidirectional' => 0,
-					'ui' => 1,
-					'bidirectional_target' => array(
+					'collapsed' => '',
+					'button_label' => 'Add Exercise',
+					'rows_per_page' => 20,
+					'sub_fields' => array(
+						array(
+							'key' => 'field_6806653e67e0d',
+							'label' => 'Exercise',
+							'name' => 'exercise',
+							'aria-label' => '',
+							'type' => 'post_object',
+							'instructions' => '',
+							'required' => 0,
+							'conditional_logic' => 0,
+							'wrapper' => array(
+								'width' => '50',
+								'class' => '',
+								'id' => '',
+							),
+							'acfe_permissions' => '',
+							'post_type' => array(
+								0 => 'routine',
+							),
+							'post_status' => array(
+								0 => 'publish',
+							),
+							'taxonomy' => '',
+							'return_format' => 'id',
+							'multiple' => 0,
+							'save_custom' => 0,
+							'save_post_status' => 'publish',
+							'acfe_bidirectional' => array(
+								'acfe_bidirectional_enabled' => '0',
+							),
+							'acfe_settings' => '',
+							'acfe_validate' => '',
+							'allow_null' => 0,
+							'allow_in_bindings' => 0,
+							'bidirectional' => 0,
+							'ui' => 1,
+							'bidirectional_target' => array(
+							),
+							'save_post_type' => '',
+							'parent_repeater' => 'field_68066604d1e20',
+						),
+						array(
+							'key' => 'field_6806653e67e1a',
+							'label' => 'Weight',
+							'name' => 'weight',
+							'aria-label' => '',
+							'type' => 'text',
+							'instructions' => '',
+							'required' => 0,
+							'conditional_logic' => 0,
+							'wrapper' => array(
+								'width' => '50',
+								'class' => '',
+								'id' => '',
+							),
+							'acfe_permissions' => '',
+							'default_value' => '',
+							'acfe_settings' => '',
+							'acfe_validate' => '',
+							'maxlength' => '',
+							'allow_in_bindings' => 0,
+							'placeholder' => '',
+							'prepend' => '',
+							'append' => '',
+							'parent_repeater' => 'field_68066604d1e20',
+						),
+						array(
+							'key' => 'field_6806653e67e14',
+							'label' => 'Reps',
+							'name' => 'reps',
+							'aria-label' => '',
+							'type' => 'select',
+							'instructions' => '',
+							'required' => 0,
+							'conditional_logic' => 0,
+							'wrapper' => array(
+								'width' => '50',
+								'class' => '',
+								'id' => '',
+							),
+							'acfe_permissions' => '',
+							'choices' => array(
+								5 => '5',
+								8 => '8',
+								10 => '10',
+								12 => '12',
+								15 => '15',
+								20 => '20',
+								25 => '25',
+								30 => '30',
+								'custom' => 'custom',
+							),
+							'default_value' => 15,
+							'return_format' => 'value',
+							'multiple' => 0,
+							'acfe_settings' => '',
+							'acfe_validate' => '',
+							'allow_null' => 0,
+							'allow_in_bindings' => 0,
+							'ui' => 0,
+							'ajax' => 0,
+							'placeholder' => '',
+							'allow_custom' => 0,
+							'search_placeholder' => '',
+							'parent_repeater' => 'field_68066604d1e20',
+						),
+						array(
+							'key' => 'field_6806653e67e17',
+							'label' => 'Custom Reps',
+							'name' => 'custom_reps',
+							'aria-label' => '',
+							'type' => 'number',
+							'instructions' => '',
+							'required' => 0,
+							'conditional_logic' => array(
+								array(
+									array(
+										'field' => 'field_6806653e67e14',
+										'operator' => '==',
+										'value' => 'custom',
+									),
+								),
+							),
+							'wrapper' => array(
+								'width' => '50',
+								'class' => '',
+								'id' => '',
+							),
+							'acfe_permissions' => '',
+							'default_value' => '',
+							'acfe_settings' => '',
+							'acfe_validate' => '',
+							'min' => '',
+							'max' => '',
+							'allow_in_bindings' => 0,
+							'placeholder' => '',
+							'step' => '',
+							'prepend' => '',
+							'append' => '',
+							'parent_repeater' => 'field_68066604d1e20',
+						),
 					),
-					'save_post_type' => '',
-					'parent_repeater' => 'field_67cf9b30fa1d7',
+					'parent_repeater' => 'field_6806653e66a15',
 				),
 				array(
-					'key' => 'field_67ddc7197cc5d',
+					'key' => 'field_6806653e67e11',
 					'label' => 'Sets',
 					'name' => 'sets',
 					'aria-label' => '',
@@ -207,118 +334,10 @@ add_action( 'acf/include_fields', function() {
 					'placeholder' => '',
 					'allow_custom' => 0,
 					'search_placeholder' => '',
-					'parent_repeater' => 'field_67cf9b30fa1d7',
+					'parent_repeater' => 'field_6806653e66a15',
 				),
 				array(
-					'key' => 'field_67ddc76c7cc5e',
-					'label' => 'Reps',
-					'name' => 'reps',
-					'aria-label' => '',
-					'type' => 'select',
-					'instructions' => '',
-					'required' => 0,
-					'conditional_logic' => 0,
-					'wrapper' => array(
-						'width' => '25',
-						'class' => '',
-						'id' => '',
-					),
-					'choices' => array(
-						5 => '5',
-						8 => '8',
-						10 => '10',
-						12 => '12',
-						15 => '15',
-						20 => '20',
-						25 => '25',
-						30 => '30',
-						'custom' => 'custom',
-					),
-					'default_value' => 15,
-					'return_format' => 'value',
-					'multiple' => 0,
-					'acfe_settings' => '',
-					'acfe_validate' => '',
-					'allow_null' => 0,
-					'acfe_permissions' => '',
-					'allow_in_bindings' => 0,
-					'ui' => 0,
-					'ajax' => 0,
-					'placeholder' => '',
-					'allow_custom' => 0,
-					'search_placeholder' => '',
-					'parent_repeater' => 'field_67cf9b30fa1d7',
-				),
-				array(
-					'key' => 'field_67ddc7e77cc5f',
-					'label' => 'Custom Reps',
-					'name' => 'custom_reps',
-					'aria-label' => '',
-					'type' => 'number',
-					'instructions' => '',
-					'required' => 0,
-					'conditional_logic' => array(
-						array(
-							array(
-								'field' => 'field_67ddc76c7cc5e',
-								'operator' => '==',
-								'value' => 'custom',
-							),
-						),
-					),
-					'wrapper' => array(
-						'width' => '25',
-						'class' => '',
-						'id' => '',
-					),
-					'default_value' => '',
-					'acfe_settings' => '',
-					'acfe_validate' => '',
-					'min' => '',
-					'max' => '',
-					'acfe_permissions' => '',
-					'allow_in_bindings' => 0,
-					'placeholder' => '',
-					'step' => '',
-					'prepend' => '',
-					'append' => '',
-					'parent_repeater' => 'field_67cf9b30fa1d7',
-				),
-				array(
-					'key' => 'field_67ddcbb159398',
-					'label' => 'Weight',
-					'name' => 'weight',
-					'aria-label' => '',
-					'type' => 'text',
-					'instructions' => '',
-					'required' => 0,
-					'conditional_logic' => array(
-						array(
-							array(
-								'field' => 'field_67cf9b84fa1d8',
-								'operator' => '<',
-								'value' => '2',
-							),
-						),
-					),
-					'wrapper' => array(
-						'width' => '25',
-						'class' => '',
-						'id' => '',
-					),
-					'default_value' => '',
-					'acfe_settings' => '',
-					'acfe_validate' => '',
-					'maxlength' => '',
-					'acfe_permissions' => '',
-					'allow_in_bindings' => 0,
-					'placeholder' => '',
-					'prepend' => '',
-					'append' => '',
-					'parent_repeater' => 'field_67cf9b30fa1d7',
-				),
-				array(
-					'key' => 'field_67ddc88c5c587',
+					'key' => 'field_6806653e67e1c',
 					'label' => 'Description',
 					'name' => 'description',
 					'aria-label' => '',
@@ -341,10 +360,10 @@ add_action( 'acf/include_fields', function() {
 					'rows' => 3,
 					'placeholder' => '',
 					'new_lines' => '',
-					'parent_repeater' => 'field_67cf9b30fa1d7',
+					'parent_repeater' => 'field_6806653e66a15',
 				),
 				array(
-					'key' => 'field_67cf9bcdfa1d9',
+					'key' => 'field_6806653e67e1f',
 					'label' => 'Rest Time',
 					'name' => 'rest_time',
 					'aria-label' => '',
@@ -363,7 +382,7 @@ add_action( 'acf/include_fields', function() {
 					'placeholder' => '',
 					'prepend' => '',
 					'append' => '',
-					'parent_repeater' => 'field_67cf9b30fa1d7',
+					'parent_repeater' => 'field_6806653e66a15',
 				),
 			),
 		),
@@ -390,10 +409,17 @@ add_action( 'acf/include_fields', function() {
 	'acfe_autosync' => '',
 	'acfe_permissions' => '',
 	'acfe_form' => 1,
-	'acfe_meta' => '',
+	'acfe_meta' => array(
+		'acfcloneindex' => array(
+			'acfe_meta_key' => '',
+			'acfe_meta_value' => '',
+		),
+	),
 	'acfe_note' => '',
 ) );
 } );
+
+
 
   
 // Add custom CSS for the workout post type icon
@@ -483,19 +509,21 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
 
         if (isset($fields['training']) && is_array($fields['training'])) {
             $formatted_training = [];
-
             foreach ($fields['training'] as $row) {
                 $formatted_training[] = [
-                    'routine' => isset($row['routine']) ? $row['routine'] : [],
-                    'sets' => isset($row['sets']) ? $row['sets'] : '',
-                    'reps' => isset($row['reps']) ? $row['reps'] : '',
-                    'custom_reps' => isset($row['custom_reps']) ? $row['custom_reps'] : '',
-                    'weight' => isset($row['weight']) ? $row['weight'] : '',
-                    'description' => isset($row['description']) ? $row['description'] : '',
-                    'rest_time' => isset($row['rest_time']) ? $row['rest_time'] : '',
+                    'routine' => array_map(function($item) {
+                        return [
+                            'exercise'    => $item['exercise'] ?? 0,
+                            'weight'      => $item['weight'] ?? '',
+                            'reps'        => $item['reps'] ?? '',
+                            'custom_reps' => $item['custom_reps'] ?? '',
+                        ];
+                    }, $row['routine'] ?? []),
+                    'sets'        => $row['sets'] ?? '',
+                    'description' => $row['description'] ?? '',
+                    'rest_time'   => $row['rest_time'] ?? '',
                 ];
             }
-
             update_field('training', $formatted_training, $post->ID);
         }
     }
@@ -505,7 +533,7 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
  * Customize REST API response for workout posts
  */
 add_filter('rest_prepare_workout', function( $response, $post, $request ) {
-    // Build our custom payload
+    // Build our custom payload matching v2 format
     $data = [
         'date'     => get_field('date', $post->ID),
         'client'   => get_field('client', $post->ID),
@@ -514,39 +542,37 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
     ];
 
     $rows = get_field('training', $post->ID) ?: [];
-    foreach ( $rows as $row ) {
-        $item = [
-            'sets'         => (string) ( $row['sets'] ?? '' ),
-            'reps'         => (string) ( $row['reps'] ?? '' ),
-            'custom_reps'  => $row['custom_reps'] ?? '',
-            'weight'       => $row['weight'] ?? '',
-            'description'  => $row['description'] ?? '',
-            'rest_time'    => $row['rest_time'] ?? '',
-        ];
-
-        // Expand each routine ID into its full object
-        $routines = [];
-        if ( ! empty( $row['routine'] ) ) {
-            foreach ( $row['routine'] as $r_id ) {
-                if ( $post_r = get_post( $r_id ) ) {
-										$muscle_terms = wp_get_post_terms($r_id, 'muscle');
-										error_log('Muscle terms for routine ' . $r_id . ': ' . print_r($muscle_terms, true));
-										
-										$muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
-                    $routines[] = [
-                        'id'          => $r_id,
-                        'title'       => get_the_title( $r_id ),
-                        'description' => get_field('description', $r_id),
-                        'muscle'      => $muscle ? $muscle->name : "",
-                        'muscleId'    => $muscle ? $muscle->term_id : -1
-                    ];
-                }
+    $expanded_training = [];
+    foreach ( $rows as $training_item ) {
+        $expanded_routines = [];
+        if ( isset( $training_item['routine'] ) && is_array( $training_item['routine'] ) ) {
+            foreach ( $training_item['routine'] as $routine_item ) {
+                $exercise_id = $routine_item['exercise'];
+                $exercise_post = get_post( $exercise_id );
+                $exercise_title = $exercise_post ? $exercise_post->post_title : '';
+                $exercise_description = $exercise_post ? get_field('description', $exercise_id) : '';
+                $muscle_terms = $exercise_post ? wp_get_post_terms( $exercise_id, 'muscle' ) : [];
+                $muscle = ! empty( $muscle_terms ) ? $muscle_terms[0]->name : '';
+                $muscle_id = ! empty( $muscle_terms ) ? $muscle_terms[0]->term_id : 0;
+                $expanded_routines[] = [
+                    'exercise'    => $exercise_title,
+                    'description' => $exercise_description,
+                    'muscle'      => $muscle,
+                    'muscleId'    => $muscle_id,
+                    'weight'      => $routine_item['weight'] ?? '',
+                    'reps'        => $routine_item['reps'] ?? '',
+                    'custom_reps' => $routine_item['custom_reps'] ?? '',
+                ];
             }
         }
-
-        $item['routine'] = $routines;
-        $data['training'][] = $item;
+        $expanded_training[] = [
+            'routine'     => $expanded_routines,
+            'sets'        => $training_item['sets'] ?? '',
+            'description' => $training_item['description'] ?? '',
+            'rest_time'   => $training_item['rest_time'] ?? '',
+        ];
     }
+    $data['training'] = $expanded_training;
 
     // Override the response data
     $response->set_data( $data );

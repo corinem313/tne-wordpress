@@ -57,6 +57,13 @@ function crnm_register_api_endpoints() {
         'permission_callback' => '__return_true' // Allow all access for testing
     ]);
 
+    // Endpoint for getting workouts by client
+    register_rest_route('crnm/v2', '/workouts', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_workouts_by_client_v2',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
     // Endpoint for getting all trainers
     register_rest_route('crnm/v1', '/trainers', [
         'methods' => 'GET',
@@ -255,6 +262,93 @@ function crnm_get_all_routines() {
     return $routines;
 }
 
+function crnm_get_workouts_by_client_v2($request) {
+    // Get client_id from query parameters
+    $client_id = $request->get_param('client_id');
+    $latest = $request->get_param('latest') === 'true';
+    
+    if (!$client_id) {
+        return new WP_Error('missing_client_id', 'Client ID is required', ['status' => 400]);
+    }
+
+    $args = [
+        'post_type' => 'workout',
+        'posts_per_page' => $latest ? 7 : -1,
+        'post_status' => 'publish',
+        'meta_query' => [
+            [
+                'key' => 'client',
+                'value' => $client_id,
+                'compare' => '='
+            ]
+        ],
+        'orderby' => 'meta_value_num',
+        'meta_key' => 'date',
+        'order' => 'DESC'
+    ];
+
+    $query = new WP_Query($args);
+    $workouts = [];
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+            
+            // Get ACF fields
+            $acf_fields = get_fields($post_id);
+
+            // Expand routine information in training data
+            if (isset($acf_fields['training']) && is_array($acf_fields['training'])) {
+                $expanded_training = [];
+                foreach ($acf_fields['training'] as $training_item) {
+                    $expanded_routines = [];
+                    if (isset($training_item['routine']) && is_array($training_item['routine'])) {
+                        foreach ($training_item['routine'] as $routine_item) {
+                            $exercise_id = $routine_item['exercise'];
+                            $exercise_post = get_post($exercise_id);
+                            $exercise_title = $exercise_post ? $exercise_post->post_title : '';
+                            $exercise_description = $exercise_post ? get_field('description', $exercise_id) : '';
+                            $muscle_terms = $exercise_post ? wp_get_post_terms($exercise_id, 'muscle') : [];
+                            $muscle = !empty($muscle_terms) ? $muscle_terms[0]->name : '';
+                            $muscle_id = !empty($muscle_terms) ? $muscle_terms[0]->term_id : 0;
+                            $expanded_routines[] = [
+                                'exercise'    => $exercise_title,
+                                'description' => $exercise_description,
+                                'muscle'      => $muscle,
+                                'muscleId'    => $muscle_id,
+                                'weight'      => $routine_item['weight'] ?? '',
+                                'reps'        => $routine_item['reps'] ?? '',
+                                'custom_reps' => $routine_item['custom_reps'] ?? '',
+                            ];
+                        }
+                    }
+                    $expanded_training[] = [
+                        'routine'     => $expanded_routines,
+                        'sets'        => $training_item['sets'] ?? '',
+                        'description' => $training_item['description'] ?? '',
+                        'rest_time'   => $training_item['rest_time'] ?? '',
+                    ];
+                }
+                $acf_fields['training'] = $expanded_training;
+            }
+
+            $acf_fields['id'] = $post_id;
+            // Build response object with expanded training
+            $workout_item = [
+                'date'     => $acf_fields['date'],
+                'client'   => $acf_fields['client'],
+                'training' => $acf_fields['training'],
+                'id'       => $post_id,
+            ];
+            $workouts[] = $workout_item;
+        }
+    }
+
+    wp_reset_postdata();
+    return $workouts;
+
+}
 
 function crnm_get_workouts_by_client($request) {
     // Get client_id from query parameters
@@ -358,14 +452,8 @@ function crnm_get_workouts_by_client($request) {
             $acf_fields['id'] = $post_id;
             
             // Create workout array with specific fields
-            // $workouts[] = [
-            //     'id' => $post_id,
-            //     'date' => get_field('date', $post_id), // Use ACF date field instead of post date
-            //     'type' => get_post_type(),
-            //     'acf' => $acf_fields
-            // ];
 
-            $workouts[] = $acf_fields;
+            // $workouts[] = $acf_fields;
         }
     }
 
