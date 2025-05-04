@@ -265,14 +265,20 @@ function crnm_get_all_routines() {
 function crnm_get_workouts_by_client_v2($request) {
     // Get client_id from query parameters
     $client_id = $request->get_param('client_id');
+    $trainer_id = $request->get_param('trainer_id');
     $latest = $request->get_param('latest') === 'true';
     
     if (!$client_id) {
         return new WP_Error('missing_client_id', 'Client ID is required', ['status' => 400]);
     }
+    
+    if (!$trainer_id) {
+        return new WP_Error('missing_trainer_id', 'Trainer ID is required', ['status' => 400]);
+    }
 
     $args = [
         'post_type' => 'workout',
+        'author' => $trainer_id,
         'posts_per_page' => $latest ? 7 : -1,
         'post_status' => 'publish',
         'meta_query' => [
@@ -561,6 +567,7 @@ function wp_rest_login($request) {
     // Get user data
     $user_data = array(
         'id' => $trainer_post_id,
+        'wp_user_id' => $user->ID,
         'email' => $user->user_email,
         'first_name' => $user->first_name,
         'last_name' => $user->last_name,
