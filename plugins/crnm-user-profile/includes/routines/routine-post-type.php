@@ -493,3 +493,59 @@ add_action('rest_after_insert_routine', function ($post, $request, $creating) {
 	}
 }, 10, 3);
 
+// Register the exercise field for the REST API
+add_action('rest_api_init', function() {
+    register_rest_field('routine', 'exercise', array(
+        'get_callback' => function($post) {
+            return get_field('exercise', $post['id']);
+        },
+        'update_callback' => function($value, $post) {
+            update_field('exercise', $value, $post->ID);
+        },
+        'schema' => array(
+            'description' => 'Exercise field for routines',
+            'type' => 'string'
+        )
+    ));
+});
+
+// Handle custom exercise values in the REST API
+add_filter('rest_pre_dispatch', function($result, $server, $request) {
+    if ($request->get_method() === 'POST' && $request->get_route() === '/wp/v2/workout') {
+        $params = $request->get_params();
+        
+        // Check if this is a custom exercise value
+        if (!empty($params['exercise']) && !is_numeric($params['exercise'])) {
+            // Create a new routine post with the custom exercise value
+            $post_data = array(
+                'post_title' => sanitize_text_field($params['exercise']),
+                'post_type' => 'routine',
+                'post_status' => 'publish'
+            );
+            
+            $post_id = wp_insert_post($post_data);
+            
+            if (!is_wp_error($post_id)) {
+                // Update the exercise field
+                update_field('exercise', $params['exercise'], $post_id);
+                
+                // If muscle is provided, update it
+                if (!empty($params['muscle'])) {
+                    update_field('muscle', $params['muscle'], $post_id);
+                }
+                
+                // If description is provided, update it
+                if (!empty($params['description'])) {
+                    update_field('description', $params['description'], $post_id);
+                }
+                
+                // Return the newly created post
+                $post = get_post($post_id);
+                return rest_ensure_response($post);
+            }
+        }
+    }
+    
+    return $result;
+}, 10, 3);
+

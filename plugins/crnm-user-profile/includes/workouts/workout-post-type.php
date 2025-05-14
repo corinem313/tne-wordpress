@@ -178,7 +178,8 @@ add_action( 'acf/include_fields', function() {
 							'taxonomy' => '',
 							'return_format' => 'id',
 							'multiple' => 0,
-							'save_custom' => 0,
+							'save_custom' => 1,
+							'save_post_type' => 'routine',
 							'save_post_status' => 'publish',
 							'acfe_bidirectional' => array(
 								'acfe_bidirectional_enabled' => '0',
@@ -191,7 +192,6 @@ add_action( 'acf/include_fields', function() {
 							'ui' => 1,
 							'bidirectional_target' => array(
 							),
-							'save_post_type' => '',
 							'parent_repeater' => 'field_68066604d1e20',
 						),
 						array(
