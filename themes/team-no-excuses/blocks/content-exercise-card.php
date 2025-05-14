@@ -47,7 +47,7 @@ if ($is_preview && $example_data) {
     $muscle_groups = get_field('muscle') ?: 'Muscle Groups';
     $sets = get_field('sets') ?: '3';
     $reps = get_field('reps') ?: '10-12';
-    $description = get_field('description') ?: 'Exercise description goes here.';
+    $description = get_field('description') ?: '';
     $video_url = get_field('video_url');
 }
 
