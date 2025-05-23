@@ -344,6 +344,7 @@ function crnm_get_workouts_by_client_v2($request) {
             $workout_item = [
                 'date'     => $acf_fields['date'],
                 'client'   => $acf_fields['client'],
+                'completed' => $acf_fields['completed'] ?: false,
                 'training' => $acf_fields['training'],
                 'id'       => $post_id,
             ];
@@ -391,75 +392,52 @@ function crnm_get_workouts_by_client($request) {
             
             // Get ACF fields
             $acf_fields = get_fields($post_id);
-            
-            // Get client details
-            // the code below was comment it out to simplify the use of the response in the iOS App
-            // $client = get_post($acf_fields['client']);
-            // if ($client) {
-            //     $acf_fields['client'] = [
-            //         'id' => $client->ID,
-            //         'email' => get_field('email', $client->ID),
-            //         'name' => $client->post_title
-            //     ];
-            // }
 
             // Expand routine information in training data
             if (isset($acf_fields['training']) && is_array($acf_fields['training'])) {
-                foreach ($acf_fields['training'] as &$training_item) {
-                    if (isset($training_item['routine']) && !empty($training_item['routine'])) {
-                        $routine_ids = $training_item['routine'];
-                        $expanded_routines = [];
-                        
-                        // Handle both single ID and array of IDs
-                        if (!is_array($routine_ids)) {
-                            $routine_ids = [$routine_ids];
-                        }
-                        
-                        foreach ($routine_ids as $routine_id) {
-                            error_log('Processing routine ID: ' . $routine_id);
-                            
-                            $routine = get_post($routine_id);
-                            if (!$routine) {
-                                error_log('Routine not found for ID: ' . $routine_id);
-                                continue;
-                            }
-                            
-                            // Get routine's muscle
-                            $muscle_terms = wp_get_post_terms($routine_id, 'muscle');
-                            error_log('Muscle terms for routine ' . $routine_id . ': ' . print_r($muscle_terms, true));
-                            
-                            $muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
-                            
-                            // Get routine's description
-                            $routine_description = get_field('description', $routine_id);
-                            error_log('Routine description for ' . $routine_id . ': ' . $routine_description);
-                            
-                            // Add expanded routine information
+                $expanded_training = [];
+                foreach ($acf_fields['training'] as $training_item) {
+                    $expanded_routines = [];
+                    if (isset($training_item['routine']) && is_array($training_item['routine'])) {
+                        foreach ($training_item['routine'] as $routine_item) {
+                            $exercise_id = $routine_item['exercise'];
+                            $exercise_post = get_post($exercise_id);
+                            $exercise_title = $exercise_post ? $exercise_post->post_title : '';
+                            $exercise_description = $exercise_post ? get_field('description', $exercise_id) : '';
+                            $muscle_terms = $exercise_post ? wp_get_post_terms($exercise_id, 'muscle') : [];
+                            $muscle = !empty($muscle_terms) ? $muscle_terms[0]->name : '';
+                            $muscle_id = !empty($muscle_terms) ? $muscle_terms[0]->term_id : 0;
                             $expanded_routines[] = [
-                                'id' => $routine_id,
-                                'title' => $routine->post_title,
-                                'description' => $routine_description,
-                                // 'muscle' => $muscle ? [
-                                //     'id' => $muscle->term_id,
-                                //     'name' => $muscle->name,
-                                //     'slug' => $muscle->slug
-                                // ] : null
-                                'muscle' => $muscle ? $muscle->name : "",
-                                'muscleId' => $muscle ? $muscle->term_id : -1
+                                'exercise'    => $exercise_title,
+                                'description' => $exercise_description,
+                                'muscle'      => $muscle,
+                                'muscleId'    => $muscle_id,
+                                'weight'      => $routine_item['weight'] ?? '',
+                                'reps'        => $routine_item['reps'] ?? '',
+                                'custom_reps' => $routine_item['custom_reps'] ?? '',
                             ];
                         }
-                        
-                        // Replace the routine IDs with expanded routine information
-                        $training_item['routine'] = $expanded_routines;
                     }
+                    $expanded_training[] = [
+                        'routine'     => $expanded_routines,
+                        'sets'        => $training_item['sets'] ?? '',
+                        'description' => $training_item['description'] ?? '',
+                        'rest_time'   => $training_item['rest_time'] ?? '',
+                    ];
                 }
+                $acf_fields['training'] = $expanded_training;
             }
 
             $acf_fields['id'] = $post_id;
-            
-            // Create workout array with specific fields
-
-            // $workouts[] = $acf_fields;
+            // Build response object with expanded training
+            $workout_item = [
+                'date'     => $acf_fields['date'],
+                'client'   => $acf_fields['client'],
+                'completed' => $acf_fields['completed'] ?: false,
+                'training' => $acf_fields['training'],
+                'id'       => $post_id,
+            ];
+            $workouts[] = $workout_item;
         }
     }
 
