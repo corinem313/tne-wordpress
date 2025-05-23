@@ -533,9 +533,10 @@ function wp_rest_login($request) {
         );
     }
 
+    $post_type = $user->roles[0] === 'trainer' ? 'crnm_trainer' : 'crnm_user_profile';
     // Get all trainer posts by email
     $args = array(
-        'post_type' => 'crnm_trainer',
+        'post_type' => $post_type,
         'posts_per_page' => 1,
         'post_status' => 'publish',
         'meta_query' => array(
@@ -546,17 +547,18 @@ function wp_rest_login($request) {
             )
         )
     );
+    
 
-    $trainer_query = new WP_Query($args);
+    $user_query = new WP_Query($args);
     $trainer_post_id = null;
 
-    if ($trainer_query->have_posts()) {
-        $trainer_query->the_post();
-        $trainer_post_id = get_the_ID();
+    if ($user_query->have_posts()) {
+        $user_query->the_post();
+        $user_post_id = get_the_ID();
     }
     wp_reset_postdata();
 
-    if ($trainer_post_id == null) {
+    if ($user_post_id == null) {
         return array(
             'success' => false,
             'user' => null,
@@ -566,12 +568,12 @@ function wp_rest_login($request) {
     
     // Get user data
     $user_data = array(
-        'id' => $trainer_post_id,
+        'id' => $user_post_id,
         'wp_user_id' => $user->ID,
         'email' => $user->user_email,
         'first_name' => $user->first_name,
         'last_name' => $user->last_name,
-        'roles' => $user->roles
+        'roles' => $user->roles[0] === 'trainer' ? ['trainer'] : ['client']
     );
     
     return array(
