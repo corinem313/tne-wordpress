@@ -351,6 +351,7 @@ function crnm_get_workouts_by_client_v2($request) {
                         'id' => $muscle->term_id,
                         'name' => $muscle->name,
                         'slug' => $muscle->slug,
+                        'priority' => $muscle->priority,
                     );
                 }
             }
@@ -454,6 +455,7 @@ function crnm_get_workouts_by_client($request) {
                         'id' => $muscle->term_id,
                         'name' => $muscle->name,
                         'slug' => $muscle->slug,
+                        'priority' => $muscle->priority,
                     );
                 }
             }
