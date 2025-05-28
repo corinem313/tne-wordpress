@@ -113,6 +113,72 @@ add_action( 'init', function() {
 ) );
 } );
 
+// Add custom fields for muscles
+add_action( 'acf/include_fields', function() {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		return;
+	}
+
+	acf_add_local_field_group( array(
+	'key' => 'group_68373af0d3edd',
+	'title' => 'Fields for muscles',
+	'fields' => array(
+		array(
+			'key' => 'field_68373af1ec49c',
+			'label' => 'Priority',
+			'name' => 'priority',
+			'aria-label' => '',
+			'type' => 'number',
+			'instructions' => '',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'default_value' => 100,
+			'min' => '',
+			'max' => '',
+			'allow_in_bindings' => 0,
+			'placeholder' => '',
+			'step' => '',
+			'prepend' => '',
+			'append' => '',
+		),
+	),
+	'location' => array(
+		array(
+			array(
+				'param' => 'taxonomy',
+				'operator' => '==',
+				'value' => 'muscle',
+			),
+		),
+	),
+	'menu_order' => 0,
+	'position' => 'acf_after_title',
+	'style' => 'default',
+	'label_placement' => 'left',
+	'instruction_placement' => 'label',
+	'hide_on_screen' => '',
+	'active' => true,
+	'description' => '',
+	'show_in_rest' => 0,
+	'acfe_display_title' => '',
+	'acfe_autosync' => '',
+	'acfe_form' => 0,
+	'acfe_meta' => array(
+		'acfcloneindex' => array(
+			'acfe_meta_key' => '',
+			'acfe_meta_value' => '',
+		),
+	),
+	'acfe_note' => '',
+) );
+} );
+
+
 
 
 // Add custom CSS for the routine post type icon
@@ -549,3 +615,33 @@ add_filter('rest_pre_dispatch', function($result, $server, $request) {
     return $result;
 }, 10, 3);
 
+// Add Priority column to Muscle taxonomy
+function crnm_add_muscle_priority_column($columns) {
+    $new_columns = array();
+    
+    // Keep the checkbox column
+    if (isset($columns['cb'])) {
+        $new_columns['cb'] = $columns['cb'];
+    }
+    
+    // Add our custom column after the name column
+    foreach ($columns as $key => $value) {
+        $new_columns[$key] = $value;
+        if ($key === 'name') {
+            $new_columns['priority'] = __('Priority');
+        }
+    }
+    
+    return $new_columns;
+}
+add_filter('manage_edit-muscle_columns', 'crnm_add_muscle_priority_column');
+
+// Display Priority value in the custom column
+function crnm_display_muscle_priority_column($content, $column_name, $term_id) {
+    if ($column_name === 'priority') {
+        $priority = get_field('priority', 'muscle_' . $term_id);
+        return $priority ? esc_html($priority) : '—';
+    }
+    return $content;
+}
+add_filter('manage_muscle_custom_column', 'crnm_display_muscle_priority_column', 10, 3);

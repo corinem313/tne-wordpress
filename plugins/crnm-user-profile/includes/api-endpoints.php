@@ -156,8 +156,9 @@ function crnm_get_all_muscles() {
     $args = [
         'taxonomy' => 'muscle',
         'hide_empty' => false,
-        'orderby' => 'name',
-        'order' => 'ASC'
+        'orderby' => 'meta_value_num',
+        'meta_key' => 'priority',
+        'order' => 'ASC',
     ];
 
     $terms = get_terms($args);
@@ -171,16 +172,17 @@ function crnm_get_all_muscles() {
             // Create muscle array with specific fields
             $muscles[] = [
                 'id' => $term->term_id,
-                'count' => $term->count,
-                'description' => $term->description,
                 'name' => $term->name,
                 'slug' => $term->slug,
-                'taxonomy' => $term->taxonomy,
-                'parent' => $term->parent,
-                'acf' => $acf_fields
+                'priority' => $acf_fields['priority'] ?? 100
             ];
         }
     }
+
+    // Sort muscles array by priority
+    usort($muscles, function($a, $b) {
+        return $a['priority'] - $b['priority'];
+    });
 
     return $muscles;
 }
