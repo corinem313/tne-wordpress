@@ -359,7 +359,7 @@ function crnm_get_workouts_by_client_v2($request) {
                 'completed' => $acf_fields['completed'] ?: false,
                 'in_person' => $acf_fields['in_person'] ?: false,
                 'muscles' => !!$acf_fields['in_person'] ? $muscles : [],
-                'training' => $acf_fields['training'],
+                'training' => $acf_fields['training'] ?: [],
                 'id'       => $post_id,
             ];
             $workouts[] = $workout_item;
