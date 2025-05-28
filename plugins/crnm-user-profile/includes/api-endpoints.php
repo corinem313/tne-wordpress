@@ -253,7 +253,8 @@ function crnm_get_all_routines() {
                 'muscle' => $muscle ? [
                     'id' => $muscle->term_id,
                     'name' => $muscle->name,
-                    'slug' => $muscle->slug
+                    'slug' => $muscle->slug,
+                    'priority' => intval(get_field('priority', 'muscle_' . $muscle->term_id)),
                 ] : null,
                 'acf' => $filtered_acf
             ];
