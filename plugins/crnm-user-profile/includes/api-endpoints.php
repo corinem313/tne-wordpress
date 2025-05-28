@@ -174,7 +174,7 @@ function crnm_get_all_muscles() {
                 'id' => $term->term_id,
                 'name' => $term->name,
                 'slug' => $term->slug,
-                'priority' => $acf_fields['priority'] ?? 100
+                'priority' => intval($acf_fields['priority'] ?: 100),
             ];
         }
     }
@@ -351,7 +351,7 @@ function crnm_get_workouts_by_client_v2($request) {
                         'id' => $muscle->term_id,
                         'name' => $muscle->name,
                         'slug' => $muscle->slug,
-                        'priority' => $muscle->priority,
+                        'priority' => intval(get_field('priority', 'muscle_' . $muscle->term_id)),
                     );
                 }
             }
@@ -455,7 +455,7 @@ function crnm_get_workouts_by_client($request) {
                         'id' => $muscle->term_id,
                         'name' => $muscle->name,
                         'slug' => $muscle->slug,
-                        'priority' => $muscle->priority,
+                        'priority' => intval(get_field('priority', 'muscle_' . $muscle->term_id)),
                     );
                 }
             }
