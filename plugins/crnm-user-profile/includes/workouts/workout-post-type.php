@@ -126,6 +126,71 @@ add_action( 'acf/include_fields', function() {
 			'ui_off_text' => '',
 		),
 		array(
+			'key' => 'field_6835d2e9ad225',
+			'label' => 'In Person',
+			'name' => 'in_person',
+			'aria-label' => '',
+			'type' => 'true_false',
+			'instructions' => '',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'message' => '',
+			'default_value' => 0,
+			'acfe_settings' => '',
+			'acfe_validate' => '',
+			'acfe_permissions' => '',
+			'allow_in_bindings' => 0,
+			'ui_on_text' => '',
+			'ui_off_text' => '',
+			'ui' => 1,
+		),
+		array(
+			'key' => 'field_6835d2fbad226',
+			'label' => 'Muscles',
+			'name' => 'muscles',
+			'aria-label' => '',
+			'type' => 'taxonomy',
+			'instructions' => '',
+			'required' => 0,
+			'conditional_logic' => array(
+				array(
+					array(
+						'field' => 'field_6835d2e9ad225',
+						'operator' => '==',
+						'value' => '1',
+					),
+				),
+			),
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'taxonomy' => 'muscle',
+			'add_term' => 1,
+			'save_terms' => 0,
+			'load_terms' => 0,
+			'return_format' => 'object',
+			'field_type' => 'checkbox',
+			'acfe_bidirectional' => array(
+				'acfe_bidirectional_enabled' => '0',
+			),
+			'acfe_settings' => '',
+			'acfe_validate' => '',
+			'acfe_permissions' => '',
+			'allow_in_bindings' => 0,
+			'bidirectional' => 0,
+			'multiple' => 0,
+			'allow_null' => 0,
+			'bidirectional_target' => array(
+			),
+		),
+		array(
 			'key' => 'field_6806653e66a15',
 			'label' => 'Training',
 			'name' => 'training',
@@ -143,7 +208,7 @@ add_action( 'acf/include_fields', function() {
 			'layout' => 'row',
 			'pagination' => 0,
 			'acfe_settings' => '',
-			'min' => 1,
+			'min' => 0,
 			'max' => 0,
 			'acfe_permissions' => '',
 			'collapsed' => '',
@@ -484,6 +549,9 @@ function crnm_add_workout_columns($columns) {
     // $new_columns['title']  = __('Workout Title');
     $new_columns['client'] = __('Client');
     $new_columns['workout_date']   = __('Workout Date');
+    $new_columns['completed'] = __('Completed');
+    $new_columns['in_person'] = __('In Person');
+    $new_columns['trainer'] = __('Trainer');
 
     return $new_columns;
 }
@@ -493,7 +561,8 @@ function crnm_render_workout_columns($column, $post_id) {
     if ($column === 'client') {
         $clientId = get_field('client', $post_id); // ACF Post Object
         if ($clientId) {
-            echo esc_html(get_the_title($clientId));
+            $edit_link = get_edit_post_link($post_id);
+            echo '<a href="' . esc_url($edit_link) . '"><strong>' . esc_html(get_the_title($clientId)) . '</strong></a>';
         } else {
             echo '—';
         }
@@ -505,6 +574,21 @@ function crnm_render_workout_columns($column, $post_id) {
             // Convert to a human-friendly format, e.g., February 24, 2025
             $formatted_date = date_i18n('F j, Y', strtotime($raw_date));
             echo esc_html($formatted_date);
+        } else {
+            echo '—';
+        }
+    } elseif ($column === 'completed') {
+        $completed = get_field('completed', $post_id);
+        echo $completed ? '✓' : '—';
+    } elseif ($column === 'in_person') {
+        $in_person = get_field('in_person', $post_id);
+        echo $in_person ? 'In Person' : 'Remote';
+    } elseif ($column === 'trainer') {
+        $author_id = get_post_field('post_author', $post_id);
+        $author = get_user_by('id', $author_id);
+        
+        if ($author && in_array('trainer', (array) $author->roles)) {
+            echo esc_html($author->display_name);
         } else {
             echo '—';
         }

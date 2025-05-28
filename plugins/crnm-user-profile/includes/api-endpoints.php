@@ -341,10 +341,24 @@ function crnm_get_workouts_by_client_v2($request) {
 
             $acf_fields['id'] = $post_id;
             // Build response object with expanded training
+
+            $muscles = [];
+            if (isset($acf_fields['muscles']) && is_array($acf_fields['muscles'])) {
+                foreach ($acf_fields['muscles'] as $muscle) {
+                    $muscles[] = array(
+                        'id' => $muscle->term_id,
+                        'name' => $muscle->name,
+                        'slug' => $muscle->slug,
+                    );
+                }
+            }
+
             $workout_item = [
                 'date'     => $acf_fields['date'],
                 'client'   => $acf_fields['client'],
                 'completed' => $acf_fields['completed'] ?: false,
+                'in_person' => $acf_fields['in_person'] ?: false,
+                'muscles' => !!$acf_fields['in_person'] ? $muscles : [],
                 'training' => $acf_fields['training'],
                 'id'       => $post_id,
             ];
@@ -430,11 +444,25 @@ function crnm_get_workouts_by_client($request) {
 
             $acf_fields['id'] = $post_id;
             // Build response object with expanded training
+
+            $muscles = [];
+            if (isset($acf_fields['muscles']) && is_array($acf_fields['muscles'])) {
+                foreach ($acf_fields['muscles'] as $muscle) {
+                    $muscles[] = array(
+                        'id' => $muscle->term_id,
+                        'name' => $muscle->name,
+                        'slug' => $muscle->slug,
+                    );
+                }
+            }
+
             $workout_item = [
                 'date'     => $acf_fields['date'],
                 'client'   => $acf_fields['client'],
                 'completed' => $acf_fields['completed'] ?: false,
-                'training' => $acf_fields['training'],
+                'in_person' => $acf_fields['in_person'] ?: false,
+                'muscles' => !!$acf_fields['in_person'] ? $muscles : [],
+                'training' => $acf_fields['training'] ?: [],
                 'id'       => $post_id,
             ];
             $workouts[] = $workout_item;
