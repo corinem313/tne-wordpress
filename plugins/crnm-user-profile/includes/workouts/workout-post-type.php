@@ -655,10 +655,10 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
 		if (is_array($muscles)) {
 			foreach ($muscles as $muscle) {
 				$theMuscles[] = array(
-					'id' => $muscle['id'],
-					'name' => $muscle['name'],
-					'slug' => $muscle['slug'],
-					'priority' => $muscle['priority'],
+					'id' => $muscle->term_id,
+					'name' => $muscle->name,
+					'slug' => $muscle->slug,
+					'priority' => intval(get_field('priority', 'muscle_' . $muscle->term_id)),
 				);
 			}
 		}
