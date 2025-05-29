@@ -611,6 +611,18 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
             update_field('client', $fields['client'], $post->ID);
         }
 
+        if (isset($fields['completed'])) {
+            update_field('completed', $fields['completed'], $post->ID);
+        }
+
+        if (isset($fields['in_person'])) {
+            update_field('in_person', $fields['in_person'], $post->ID);
+        }
+
+        if (isset($fields['muscles'])) {
+            update_field('muscles', $fields['muscles'], $post->ID);
+        }
+
         if (isset($fields['training']) && is_array($fields['training'])) {
             $formatted_training = [];
             foreach ($fields['training'] as $row) {
