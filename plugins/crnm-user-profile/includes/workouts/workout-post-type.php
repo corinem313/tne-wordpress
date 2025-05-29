@@ -650,10 +650,25 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
  */
 add_filter('rest_prepare_workout', function( $response, $post, $request ) {
     // Build our custom payload matching v2 format
+		$theMuscles = [];
+		$muscles = get_field('muscles', $post->ID);
+		if (is_array($muscles)) {
+			foreach ($muscles as $muscle) {
+				$theMuscles[] = array(
+					'id' => $muscle['id'],
+					'name' => $muscle['name'],
+					'slug' => $muscle['slug'],
+					'priority' => $muscle['priority'],
+				);
+			}
+		}
     $data = [
         'date'     => get_field('date', $post->ID),
         'client'   => get_field('client', $post->ID),
         'training' => [],
+				'completed' => get_field('completed', $post->ID),
+				'in_person' => get_field('in_person', $post->ID),
+				'muscles' => $theMuscles,
         'id'       => $post->ID,
     ];
 
