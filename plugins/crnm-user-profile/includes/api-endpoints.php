@@ -307,6 +307,15 @@ function crnm_get_workouts_by_client_v2($request) {
             // Get ACF fields
             $acf_fields = get_fields($post_id);
 
+            // Debug date value and convert if needed
+            $date_value = get_post_meta($post_id, 'date', true);
+            
+            // If date is in YYYY-MM-DD format, convert to YYYYMMDD
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date_value)) {
+                $date_value = str_replace('-', '', $date_value);
+                update_post_meta($post_id, 'date', $date_value);
+            }
+            
             // Expand routine information in training data
             if (isset($acf_fields['training']) && is_array($acf_fields['training'])) {
                 $expanded_training = [];
@@ -372,7 +381,6 @@ function crnm_get_workouts_by_client_v2($request) {
 
     wp_reset_postdata();
     return $workouts;
-
 }
 
 function crnm_get_workouts_by_client($request) {
@@ -410,6 +418,15 @@ function crnm_get_workouts_by_client($request) {
             
             // Get ACF fields
             $acf_fields = get_fields($post_id);
+
+            // Debug date value and convert if needed
+            $date_value = get_post_meta($post_id, 'date', true);
+            
+            // If date is in YYYY-MM-DD format, convert to YYYYMMDD
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date_value)) {
+                $date_value = str_replace('-', '', $date_value);
+                update_post_meta($post_id, 'date', $date_value);
+            }
 
             // Expand routine information in training data
             if (isset($acf_fields['training']) && is_array($acf_fields['training'])) {

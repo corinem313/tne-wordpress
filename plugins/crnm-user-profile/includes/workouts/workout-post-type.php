@@ -666,8 +666,8 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
         'date'     => get_field('date', $post->ID),
         'client'   => get_field('client', $post->ID),
         'training' => [],
-				'completed' => get_field('completed', $post->ID),
-				'in_person' => get_field('in_person', $post->ID),
+				'completed' => get_field('completed', $post->ID) ?: false,
+				'in_person' => get_field('in_person', $post->ID) ?: false,
 				'muscles' => $theMuscles,
         'id'       => $post->ID,
     ];
