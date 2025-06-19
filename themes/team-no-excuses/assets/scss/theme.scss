@@ -324,6 +324,35 @@ h2 {
     min-height: 0 !important;
   }
 }
+.four-week-training-plan {
+  z-index: 1;
+  .four-week-columns {
+    @media (max-width:1100px) {
+      flex-wrap: wrap !important;
+
+      .wp-block-column {
+        flex-basis: 100% !important;
+      }
+
+      .wp-block-columns {
+        flex-wrap: nowrap !important;
+
+        @media (max-width: 550px) {
+          flex-wrap: wrap !important;
+    
+          .wp-block-column {
+            flex-basis: 100% !important;
+
+            * {
+              text-align: left;
+              margin-left: 0 !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}
 
 .faq-section {
   @media (max-width: 1200px) {

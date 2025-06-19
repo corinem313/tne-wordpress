@@ -96,7 +96,7 @@ function my_acf_init() {
 						'description'       => __('A card displaying exercise information.', 'tne-basica-plan'),
 						'render_callback'   => 'crnm_custom_block_render',
 						'category'          => 'formatting',
-						'icon'              => 'dashicons-clipboard',
+						'icon'              => 'dashicons-performance',
 						'keywords'          => array('exercise', 'card', 'workout', 'fitness'),
 						'supports'          => array(
 								'align' => true,

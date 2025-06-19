@@ -286,6 +286,33 @@ h2.wp-block-heading:not(.no-lodash).dash-white::after {
   }
 }
 
+.four-week-training-plan {
+  z-index: 1;
+}
+@media (max-width: 1100px) {
+  .four-week-training-plan .four-week-columns {
+    flex-wrap: wrap !important;
+  }
+  .four-week-training-plan .four-week-columns .wp-block-column {
+    flex-basis: 100% !important;
+  }
+  .four-week-training-plan .four-week-columns .wp-block-columns {
+    flex-wrap: nowrap !important;
+  }
+}
+@media (max-width: 1100px) and (max-width: 550px) {
+  .four-week-training-plan .four-week-columns .wp-block-columns {
+    flex-wrap: wrap !important;
+  }
+  .four-week-training-plan .four-week-columns .wp-block-columns .wp-block-column {
+    flex-basis: 100% !important;
+  }
+  .four-week-training-plan .four-week-columns .wp-block-columns .wp-block-column * {
+    text-align: left;
+    margin-left: 0 !important;
+  }
+}
+
 @media (max-width: 1200px) {
   .faq-section .faq-columns {
     flex-wrap: wrap !important;
