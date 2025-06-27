@@ -51,6 +51,20 @@ const actions = {
 		};
 	},
 
+	setConfirmationStartOverModal( confirmationStartOverModal ) {
+		return {
+			type: actionsTypes.SET_CONFIRMATION_START_OVER_MODAL,
+			payload: confirmationStartOverModal,
+		};
+	},
+
+	setSignupLoginModal( signupLoginModal ) {
+		return {
+			type: actionsTypes.SET_SIGNUP_LOGIN_MODAL,
+			payload: signupLoginModal,
+		};
+	},
+
 	setWebsiteTypeAIStep( websiteType ) {
 		return {
 			type: actionsTypes.SET_WEBSITE_TYPE_AI_STEP,
@@ -248,6 +262,13 @@ const actions = {
 	setFullOnboardingState( payload ) {
 		return {
 			type: actionsTypes.SET_FULL_ONBOARDING_STATE,
+			payload,
+		};
+	},
+
+	setSelectedPageBuilder( payload ) {
+		return {
+			type: actionsTypes.SET_SELECTED_PAGE_BUILDER,
 			payload,
 		};
 	},

@@ -179,6 +179,42 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			add_action( 'astra_sites_after_plugin_activation', array( $this, 'plugin_activation_utm_event' ), 10, 2 );
 			add_filter( 'plugins_api_args', array( $this, 'raise_memory_for_plugins_install' ), 1, 1 );
 			add_filter( 'bsf_core_stats', array( $this, 'add_astra_sites_analytics_data' ), 10, 1 );
+			add_filter( 'wp_import_insert_term', array( $this, 'store_original_term_id' ), 10, 2 );
+			add_action( 'astra_sites_after_plugin_activation', array( $this, 'maybe_woopayments_included' ), 10, 2 );
+			add_action( 'wp_ajax_astra_sites_set_woopayments_analytics', array( $this, 'set_woopayments_analytics' ) );
+		}
+
+		/**
+		 * Store original term id.
+		 * 
+		 * @param int   $term_id Term ID.
+		 * @param array $data Term data.
+		 * @return int
+		 * @since 4.4.19
+		 */
+		public function store_original_term_id( $term_id, $data ) {
+			// Validate term_id.
+			if ( ! is_numeric( $term_id ) || $term_id <= 0 ) {
+				return $term_id;
+			}
+
+			// Validate data structure.
+			if ( ! is_array( $data ) ) {
+				return $term_id;
+			}
+
+			// Validate required data fields are not null.
+			if ( ! isset( $data['taxonomy'], $data['id'] ) || null === $data['taxonomy'] || null === $data['id'] ) {
+				return $term_id;
+			}
+
+			// Validate taxonomy exists.
+			if ( ! taxonomy_exists( $data['taxonomy'] ) ) {
+				return $term_id;
+			}
+
+			update_term_meta( $term_id, $data['taxonomy'] . '_id', $data['id'] );
+			return $term_id;
 		}
 
 		/**
@@ -333,6 +369,77 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			return $args;
 		}
 
+		/**
+		 * Check if WooCommerce Payments plugin is included and update settings accordingly.
+		 * 
+		 * @param string $plugin_init The plugin initialization path.
+		 * @param array  $data Additional data (optional).
+		 *
+		 * @since 4.4.23
+		 * @return void
+		 */
+		public function maybe_woopayments_included( $plugin_init, $data = array() ) {
+			if ( 'woocommerce-payments/woocommerce-payments.php' === $plugin_init ) {
+				// Prevent showing the banner if plugin was already active.
+				if ( ! isset( $data['was_plugin_active'] ) || ! $data['was_plugin_active'] ) {
+					Astra_Sites_Page::get_instance()->update_settings(
+						array(
+							'woopayments_ref' => true,
+						)
+					);
+				}
+
+				Astra_Sites_Page::get_instance()->update_settings(
+					array(
+						'woopayments_included' => true,
+					)
+				);
+			}
+		}
+
+		/**
+		 * Set WooPayments analytics.
+		 *
+		 * @since 4.4.23
+		 * @return void
+		 */
+		public function set_woopayments_analytics() {
+			// Verify nonce.
+			if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'woopayments_nonce' ) ) {
+				wp_send_json_error( array( 'message' => __( 'Invalid nonce', 'astra-sites' ) ) );
+				exit;
+			}
+
+			$source = isset( $_POST['source'] ) ? sanitize_text_field( wp_unslash( $_POST['source'] ) ) : '';
+			if ( ! in_array( $source, array( 'banner', 'onboarding' ), true ) ) {
+				wp_send_json_error( array( 'message' => __( 'Invalid source', 'astra-sites' ) ) );
+				exit;
+			}
+
+			$key = "woopayments_{$source}_clicked";
+			Astra_Sites_Page::get_instance()->update_settings( array( $key => true ) );
+
+			wp_send_json_success( array( 'message' => 'WooPayments analytics updated!' ) );
+			exit;
+		}
+
+		/**
+		 * Check if WooPayments is configured and connected to Stripe.
+		 *
+		 * @since 4.4.24
+		 * @return bool True if WooPayments is active and connected to Stripe, false otherwise.
+		 */
+		public static function is_woo_payments_configured() {
+			// Check if WCPay account is connected to Stripe.
+			if ( class_exists( 'WC_Payments' ) && method_exists( 'WC_Payments', 'get_account_service' ) ) {
+				$account_service = WC_Payments::get_account_service();
+				if ( method_exists( $account_service, 'is_stripe_connected' ) ) {
+					return $account_service->is_stripe_connected();
+				}
+			}
+
+			return false;
+		}
 
 		/**
 		 * Add astra sites analytics data.
@@ -344,9 +451,18 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			$stats['plugin_data']['astra_sites'] = array(
 				'version'        => defined( 'ASTRA_PRO_SITES_NAME' ) ? 'premium' : 'free',
 				'site_language'  => get_locale(),
+				'plugin_version' => defined( 'ASTRA_SITES_VER' ) ? ASTRA_SITES_VER : 'unknown',
 				'page_builder'   => Astra_Sites_Page::get_instance()->get_setting( 'page_builder' ),
 				'boolean_values' => array(
-					'import_complete' => 'yes' === get_option( 'astra_sites_import_complete' ),
+					'import_complete'                => 'yes' === get_option( 'astra_sites_import_complete' ),
+					'woopayments_included'           => Astra_Sites_Page::get_instance()->get_setting( 'woopayments_included' ),
+					'was_woopayments_referred'       => Astra_Sites_Page::get_instance()->get_setting( 'woopayments_ref' ),
+					'woopayments_banner_clicked'     => Astra_Sites_Page::get_instance()->get_setting( 'woopayments_banner_clicked' ),
+					'woopayments_onboarding_clicked' => Astra_Sites_Page::get_instance()->get_setting( 'woopayments_onboarding_clicked' ),
+					'woopayments_configured'         => self::is_woo_payments_configured(),
+				),
+				'numeric_values' => array(
+					'woopayments_banner_dismissed_count' => Astra_Sites_Page::get_instance()->get_setting( 'woopayments_banner_dismissed_count' ),
 				),
 			);
 
@@ -556,7 +672,7 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 				wp_send_json_error( 'You are not allowed to perform this action', 'astra-sites' );
 			}
 
-			$arguments = isset( $_POST['data'] ) ? array_map( 'sanitize_text_field', json_decode( stripslashes( $_POST['data'] ), true ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Already sanitized using `array_map` and `sanitize_text_field`.
+			$arguments = isset( $_POST['data'] ) ? astra_sites_sanitize_recursive( json_decode( stripslashes( $_POST['data'] ), true ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Already sanitized using `array_map` and `sanitize_text_field`.
 
 			// Page Builder mapping.
 			$page_builder_mapping      = array(
@@ -634,7 +750,8 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 				wp_send_json_error( 'You are not allowed to perform this action', 'astra-sites' );
 			}
 
-			$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+			// $id would be in string for AI templates and in number for classic templates.
+			$id = isset( $_POST['id'] ) ? sanitize_text_field( $_POST['id'] ) : 0;
 
 			if ( 0 === $id ) {
 				wp_send_json_error(
@@ -646,12 +763,17 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 				);
 			}
 
-			$data = array(
+			$error = isset( $_POST['error'] ) ? json_decode( stripslashes( sanitize_text_field( $_POST['error'] ) ), true ) : array();
+			$data  = array(
 				'id' => $id,
 				'import_attempts' => isset( $_POST['try-again-count'] ) ? absint( $_POST['try-again-count'] ) : 0,
-				'import_status' => isset( $_POST['status'] ) ? sanitize_text_field( $_POST['status'] ) : 'true',
-				'type' => isset( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : 'astra-sites',
-				'page_builder' => isset( $_POST['page-builder'] ) ? sanitize_text_field( $_POST['page-builder'] ) : 'gutenberg',
+				'import_status'   => isset( $_POST['status'] ) ? sanitize_text_field( $_POST['status'] ) : 'true',
+				'type'            => isset( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : 'astra-sites',
+				'page_builder'    => isset( $_POST['page_builder'] ) ? sanitize_text_field( $_POST['page_builder'] ) : 'gutenberg',
+				'template_type'   => isset( $_POST['template_type'] ) ? sanitize_text_field( $_POST['template_type'] ) : '',
+				'failure_reason'  => is_array( $error ) && isset( $error['primaryText'] ) ? sanitize_text_field( $error['primaryText'] ) : '',
+				'secondary_text'  => is_array( $error ) && isset( $error['secondaryText'] ) ? sanitize_text_field( $error['secondaryText'] ) : '',
+				'error_text'      => is_array( $error ) && isset( $error['errorText'] ) ? sanitize_text_field( $error['errorText'] ) : '',
 			);
 
 			$result = Astra_Sites_Reporting::get_instance()->report( $data );
@@ -1543,7 +1665,11 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 
 			// Check if Premium Starter Templates plugin is not active.
 			if ( ! is_plugin_active( 'astra-pro-sites/astra-pro-sites.php' ) && ! file_exists( ASTRA_SITES_DIR . '../astra-pro-sites/astra-pro-sites.php' ) ) {
-				$action_links['pro-link'] = '<a href="' . $astra_site_pro . '" target="_blank" rel="noreferrer" class="astra-sites-plugins-go-pro">' . __( 'Get Premium Templates ', 'astra-sites' ) . '</a>';
+				$action_links['pro-link'] = sprintf(
+					'<a href="%1$s" target="_blank" rel="noreferrer" class="astra-sites-plugins-go-pro" style="color: #dd4f93; text-shadow: 1px 1px 1px #eee; font-weight: bold;">%2$s</a>',
+					esc_url( $astra_site_pro ),
+					esc_html__( 'Get Premium Templates', 'astra-sites' )
+				);
 			}
 
 			return array_merge( $action_links, $links );
@@ -1590,9 +1716,6 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 		/**
 		 * Enqueue admin scripts.
 		 *
-		 * @since  1.3.2    Added 'install-theme.js' to install and activate theme.
-		 * @since  1.0.5    Added 'getUpgradeText' and 'getUpgradeURL' localize variables.
-		 *
 		 * @since  1.0.0
 		 *
 		 * @param  string $hook Current hook name.
@@ -1600,33 +1723,19 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 		 */
 		public function admin_enqueue( $hook = '' ) {
 
-			// Avoid scripts from customizer.
-			if ( is_customize_preview() ) {
-				return;
-			}
-
-			if ( 'appearance_page_starter-templates' !== $hook && 'plugins.php' !== $hook ) {
+			// Avoid scripts for customizer preview and if it's not starter templates page.
+			if ( is_customize_preview() || 'appearance_page_starter-templates' !== $hook ) {
 				return;
 			}
 
 			global $is_IE, $is_edge;
-
 			if ( $is_IE || $is_edge ) {
 				wp_enqueue_script( 'astra-sites-eventsource', ASTRA_SITES_URI . 'inc/assets/js/eventsource.min.js', array( 'jquery', 'wp-util', 'updates' ), ASTRA_SITES_VER, true );
 			}
 
-			// Fetch.
-			wp_register_script( 'astra-sites-fetch', ASTRA_SITES_URI . 'inc/assets/js/fetch.umd.js', array( 'jquery' ), ASTRA_SITES_VER, true );
-
-			// History.
-			wp_register_script( 'astra-sites-history', ASTRA_SITES_URI . 'inc/assets/js/history.js', array( 'jquery' ), ASTRA_SITES_VER, true );
-
 			// Admin Page.
 			wp_enqueue_style( 'astra-sites-admin', ASTRA_SITES_URI . 'inc/assets/css/admin.css', ASTRA_SITES_VER, true );
-			wp_set_script_translations( 'astra-sites-admin', 'astra-sites' );
 			wp_style_add_data( 'astra-sites-admin', 'rtl', 'replace' );
-
-			$data = $this->get_local_vars();
 		}
 
 		/**
@@ -2384,15 +2493,19 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 		 *
 		 * @since 2.0.0
 		 *
-		 * @param  string $plugin_init        Plugin Init File.
-		 * @param  array  $options            Site Options.
-		 * @param  array  $enabled_extensions Enabled Extensions.
+		 * @param  string               $plugin_init        Plugin Init File.
+		 * @param  array<string, mixed> $options            Site Options.
+		 * @param  array<string, mixed> $enabled_extensions Enabled Extensions.
+		 * @param  string               $plugin_slug        Plugin slug.
+		 * @param  bool                 $was_plugin_active  Flag indicating if the plugin was already active.
 		 * @return void
 		 */
-		public function after_plugin_activate( $plugin_init = '', $options = array(), $enabled_extensions = array() ) {
+		public function after_plugin_activate( $plugin_init = '', $options = array(), $enabled_extensions = array(), $plugin_slug = '', $was_plugin_active = false ) {
 			$data = array(
 				'astra_site_options' => $options,
 				'enabled_extensions' => $enabled_extensions,
+				'plugin_slug'        => $plugin_slug,
+				'was_plugin_active'  => $was_plugin_active,
 			);
 
 			do_action( 'astra_sites_after_plugin_activation', $plugin_init, $data );

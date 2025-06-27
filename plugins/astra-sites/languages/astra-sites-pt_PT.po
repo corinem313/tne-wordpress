@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: gpt-po v1.1.1\n"
+"Last-Translator: gpt-po v1.2.3\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -15,10 +15,11 @@ msgstr ""
 #: astra-sites.php
 #: astra-sites.php:123
 #: inc/classes/class-astra-sites-nps-notice.php:80
-#: inc/classes/class-astra-sites.php:2621
+#: inc/classes/class-astra-sites.php:2734
 #: inc/lib/onboarding/class-onboarding-loader.php:105
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Starter Templates"
 msgstr "Modelos Iniciais"
 
@@ -42,37 +43,37 @@ msgstr "Brainstorm Force"
 msgid "https://www.brainstormforce.com"
 msgstr "https://www.brainstormforce.com"
 
-#: admin/bsf-analytics/class-bsf-analytics.php:231
+#: admin/bsf-analytics/class-bsf-analytics.php:244
 msgid "This will be applicable for all sites from the network."
 msgstr "Isso será aplicável para todos os sites da rede."
 
 #. translators: %s usage doc link
-#: admin/bsf-analytics/class-bsf-analytics.php:255
+#: admin/bsf-analytics/class-bsf-analytics.php:268
 msgid " Know More."
 msgstr "Saiba mais."
 
-#: admin/bsf-analytics/class-bsf-analytics.php:265
+#: admin/bsf-analytics/class-bsf-analytics.php:278
 msgid "Yes! Allow it"
 msgstr "Sim! Permita isso"
 
-#: admin/bsf-analytics/class-bsf-analytics.php:276
+#: admin/bsf-analytics/class-bsf-analytics.php:289
 msgid "No Thanks"
 msgstr "Não, obrigado"
 
-#: admin/bsf-analytics/class-bsf-analytics.php:387
+#: admin/bsf-analytics/class-bsf-analytics.php:414
 msgid "Usage Tracking"
 msgstr "Rastreamento de Uso"
 
 #. translators: %s Product title
-#: admin/bsf-analytics/class-bsf-analytics.php:431
+#: admin/bsf-analytics/class-bsf-analytics.php:458
 msgid "Allow %s products to track non-sensitive usage tracking data."
 msgstr "Permitir que os produtos %s rastreiem dados de uso não sensíveis."
 
-#: admin/bsf-analytics/class-bsf-analytics.php:434
+#: admin/bsf-analytics/class-bsf-analytics.php:461
 msgid " This will be applicable for all sites from the network."
 msgstr "Isso será aplicável para todos os sites da rede."
 
-#: admin/bsf-analytics/class-bsf-analytics.php:439
+#: admin/bsf-analytics/class-bsf-analytics.php:466
 msgid "Learn More."
 msgstr "Saiba mais."
 
@@ -81,64 +82,64 @@ msgid "Get unlimited access to all premium Starter Templates and more, at a sing
 msgstr "Obtenha acesso ilimitado a todos os Modelos Iniciais premium e mais, por um único custo baixo!"
 
 #: classes/class-astra-sites-admin.php:116
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
 msgid "Get Essential Toolkit"
 msgstr "Obtenha o Kit de Ferramentas Essencial"
 
 #: inc/classes/class-astra-sites-error-handler.php:110
-#: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-error-handler.php:98
+#: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-error-handler.php:97
 #: inc/lib/starter-templates-importer/resetter/st-resetter.php:314
 msgid "There was an error on your website."
 msgstr "Houve um erro no seu site."
 
 #: inc/classes/class-astra-sites-error-handler.php:150
-#: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-error-handler.php:140
+#: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-error-handler.php:139
 #: inc/lib/starter-templates-importer/resetter/st-resetter.php:283
 msgid "There was an error your website."
 msgstr "Houve um erro no seu site."
 
 #. translators: %1$s refers to the plugin name
 #: inc/classes/class-astra-sites-importer-log.php:102
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:80
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:78
 msgid "Required File Permissions to import the templates from %s are missing."
 msgstr "Faltam as permissões de arquivo necessárias para importar os modelos de %s."
 
 #: inc/classes/class-astra-sites-importer-log.php:107
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:85
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:83
 msgid "This is usually due to inconsistent file permissions."
 msgstr "Isso geralmente ocorre devido a permissões de arquivo inconsistentes."
 
 #: inc/classes/class-astra-sites-importer-log.php:110
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:88
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:86
 msgid "You can easily update permissions by adding the following code into the wp-config.php file."
 msgstr "Você pode facilmente atualizar as permissões adicionando o seguinte código no arquivo wp-config.php."
 
 #: inc/classes/class-astra-sites-importer-log.php:281
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:285
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:281
 msgid "Enabled"
 msgstr "Ativado"
 
 #: inc/classes/class-astra-sites-importer-log.php:284
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:288
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:284
 msgid "Disabled"
 msgstr "Desativado"
 
 #: inc/classes/class-astra-sites-importer-log.php:369
 #: inc/classes/class-astra-sites-importer-log.php:426
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:373
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:430
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:369
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:426
 msgid "Yes"
 msgstr "Sim"
 
 #: inc/classes/class-astra-sites-importer-log.php:372
 #: inc/classes/class-astra-sites-importer-log.php:429
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:376
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:433
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:372
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:429
 msgid "No"
 msgstr "Não"
 
 #: inc/classes/class-astra-sites-importer-log.php:444
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:448
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:444
 msgid "You currently have no scheduled cron events."
 msgstr "Atualmente, você não tem eventos cron agendados."
 
@@ -148,33 +149,34 @@ msgstr "Atualmente, você não tem eventos cron agendados."
 #: inc/classes/class-astra-sites-importer.php:329
 #: inc/classes/class-astra-sites-importer.php:434
 #: inc/classes/class-astra-sites-importer.php:499
-#: inc/classes/class-astra-sites-page.php:190
-#: inc/classes/class-astra-sites.php:238
-#: inc/classes/class-astra-sites.php:707
-#: inc/classes/class-astra-sites.php:1121
-#: inc/classes/class-astra-sites.php:1216
-#: inc/classes/class-astra-sites.php:1247
-#: inc/classes/class-astra-sites.php:1447
+#: inc/classes/class-astra-sites-page.php:77
+#: inc/classes/class-astra-sites-page.php:223
+#: inc/classes/class-astra-sites.php:274
+#: inc/classes/class-astra-sites.php:829
+#: inc/classes/class-astra-sites.php:1243
+#: inc/classes/class-astra-sites.php:1338
+#: inc/classes/class-astra-sites.php:1369
+#: inc/classes/class-astra-sites.php:1569
 #: inc/importers/batch-processing/class-astra-sites-batch-processing.php:967
 #: inc/importers/batch-processing/class-astra-sites-batch-processing.php:985
-#: inc/lib/ai-builder/inc/ajax/importer.php:141
-#: inc/lib/ai-builder/inc/ajax/importer.php:166
-#: inc/lib/ai-builder/inc/ajax/importer.php:219
-#: inc/lib/ai-builder/inc/ajax/importer.php:242
-#: inc/lib/ai-builder/inc/ajax/importer.php:381
-#: inc/lib/ai-builder/inc/ajax/importer.php:433
-#: inc/lib/ai-builder/inc/ajax/importer.php:465
-#: inc/lib/ai-builder/inc/ajax/plugin.php:120
+#: inc/lib/ai-builder/inc/ajax/importer.php:138
+#: inc/lib/ai-builder/inc/ajax/importer.php:163
+#: inc/lib/ai-builder/inc/ajax/importer.php:215
+#: inc/lib/ai-builder/inc/ajax/importer.php:238
+#: inc/lib/ai-builder/inc/ajax/importer.php:377
+#: inc/lib/ai-builder/inc/ajax/importer.php:429
+#: inc/lib/ai-builder/inc/ajax/importer.php:470
+#: inc/lib/ai-builder/inc/ajax/plugin.php:119
 #: inc/lib/ai-builder/inc/ajax/plugin.php:335
 #: inc/lib/ai-builder/inc/ajax/plugin.php:372
 #: inc/lib/ai-builder/inc/ajax/plugin.php:377
-#: inc/lib/ai-builder/inc/traits/helper.php:596
-#: inc/lib/ai-builder/inc/traits/helper.php:640
-#: inc/lib/ai-builder/inc/traits/helper.php:680
-#: inc/lib/ai-builder/inc/traits/helper.php:713
-#: inc/lib/ai-builder/inc/traits/helper.php:745
-#: inc/lib/ai-builder/inc/traits/helper.php:779
-#: inc/lib/ai-builder/inc/traits/helper.php:815
+#: inc/lib/ai-builder/inc/traits/helper.php:594
+#: inc/lib/ai-builder/inc/traits/helper.php:638
+#: inc/lib/ai-builder/inc/traits/helper.php:678
+#: inc/lib/ai-builder/inc/traits/helper.php:711
+#: inc/lib/ai-builder/inc/traits/helper.php:743
+#: inc/lib/ai-builder/inc/traits/helper.php:777
+#: inc/lib/ai-builder/inc/traits/helper.php:813
 #: inc/lib/gutenberg-templates/inc/importer/plugin.php:245
 #: inc/lib/gutenberg-templates/inc/importer/plugin.php:293
 #: inc/lib/gutenberg-templates/inc/importer/plugin.php:337
@@ -190,7 +192,8 @@ msgstr "Atualmente, você não tem eventos cron agendados."
 #: inc/lib/gutenberg-templates/inc/importer/template-kit-importer.php:43
 #: inc/lib/gutenberg-templates/inc/importer/template-kit-importer.php:109
 #: inc/lib/gutenberg-templates/inc/traits/upgrade.php:35
-#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:68
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:69
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:110
 #: inc/lib/zipwp-images/classes/zipwp-images-api.php:261
 msgid "You are not allowed to perform this action"
 msgstr "Você não tem permissão para realizar esta ação"
@@ -243,133 +246,133 @@ msgid "We value your input. How can we improve your experience?"
 msgstr "Valorizamos a sua opinião. Como podemos melhorar a sua experiência?"
 
 #. translators: %1$s is the admin page URL, %2$s is product name.
-#: inc/classes/class-astra-sites-page.php:96
+#: inc/classes/class-astra-sites-page.php:129
 msgid "Thank you for choosing %1$s! Check the library of <a class=\"astra-sites-getting-started-btn\" href=\"%2$s\">ready starter templates here »</a>"
 msgstr "Obrigado por escolher %1$s! Confira a biblioteca de <a class=\"astra-sites-getting-started-btn\" href=\"%2$s\">modelos iniciais prontos aqui »</a>"
 
-#: inc/classes/class-astra-sites-page.php:206
+#: inc/classes/class-astra-sites-page.php:239
 msgid "Notice Dismissed!"
 msgstr "Aviso Dispensado!"
 
-#: inc/classes/class-astra-sites-page.php:319
-#: inc/classes/class-astra-sites-page.php:321
-#: inc/classes/class-astra-sites-page.php:333
+#: inc/classes/class-astra-sites-page.php:352
+#: inc/classes/class-astra-sites-page.php:354
+#: inc/classes/class-astra-sites-page.php:366
 #: inc/includes/templates.php:28
 #: inc/includes/templates.php:35
 msgid "All"
 msgstr "Todos"
 
-#: inc/classes/class-astra-sites-page.php:338
+#: inc/classes/class-astra-sites-page.php:371
 #: inc/includes/templates.php:29
 msgid "Free"
 msgstr "Grátis"
 
 #. translators: %1$s are white label strings.
-#: inc/classes/class-astra-sites-page.php:343
+#: inc/classes/class-astra-sites-page.php:376
 #: inc/includes/templates.php:30
 #: inc/includes/templates.php:200
 #: inc/includes/templates.php:327
 #: inc/includes/templates.php:419
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:73
 msgid "Premium"
 msgstr "Premium"
 
-#: inc/classes/class-astra-sites-page.php:351
+#: inc/classes/class-astra-sites-page.php:384
 #: inc/includes/templates.php:44
 msgid "Search..."
 msgstr "Pesquisar..."
 
-#: inc/classes/class-astra-sites-page.php:425
+#: inc/classes/class-astra-sites-page.php:458
 msgid "Gutenberg"
 msgstr "Gutenberg"
 
-#: inc/classes/class-astra-sites-page.php:427
+#: inc/classes/class-astra-sites-page.php:460
 msgid "The default WordPress editor"
 msgstr "O editor padrão do WordPress"
 
-#: inc/classes/class-astra-sites-page.php:431
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/classes/class-astra-sites-page.php:464
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Elementor"
 msgstr "Elementor"
 
-#: inc/classes/class-astra-sites-page.php:436
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/classes/class-astra-sites-page.php:469
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
-#: inc/classes/class-astra-sites-page.php:441
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/classes/class-astra-sites-page.php:474
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Brizy"
 msgstr "Brizy"
 
 #. translators: 1: The number of years in an interval of time.
-#: inc/classes/class-astra-sites-page.php:489
+#: inc/classes/class-astra-sites-page.php:522
 msgid "%s year"
 msgid_plural "%s years"
 msgstr[0] "%s ano"
 msgstr[1] ""
 
 #. translators: 1: The number of months in an interval of time.
-#: inc/classes/class-astra-sites-page.php:491
+#: inc/classes/class-astra-sites-page.php:524
 msgid "%s month"
 msgid_plural "%s months"
 msgstr[0] "%s mês"
 msgstr[1] ""
 
 #. translators: 1: The number of weeks in an interval of time.
-#: inc/classes/class-astra-sites-page.php:493
+#: inc/classes/class-astra-sites-page.php:526
 msgid "%s week"
 msgid_plural "%s weeks"
 msgstr[0] "%s semana"
 msgstr[1] ""
 
 #. translators: 1: The number of days in an interval of time.
-#: inc/classes/class-astra-sites-page.php:495
+#: inc/classes/class-astra-sites-page.php:528
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] "%s dia"
 msgstr[1] ""
 
 #. translators: 1: The number of hours in an interval of time.
-#: inc/classes/class-astra-sites-page.php:497
+#: inc/classes/class-astra-sites-page.php:530
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] "%s hora"
 msgstr[1] ""
 
 #. translators: 1: The number of minutes in an interval of time.
-#: inc/classes/class-astra-sites-page.php:499
+#: inc/classes/class-astra-sites-page.php:532
 msgid "%s minute"
 msgid_plural "%s minutes"
 msgstr[0] "%s minuto"
 msgstr[1] ""
 
 #. translators: 1: The number of seconds in an interval of time.
-#: inc/classes/class-astra-sites-page.php:501
+#: inc/classes/class-astra-sites-page.php:534
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] "%s segundo"
 msgstr[1] ""
 
-#: inc/classes/class-astra-sites-page.php:505
+#: inc/classes/class-astra-sites-page.php:538
 msgid "now"
 msgstr "agora"
 
-#: inc/classes/class-astra-sites-page.php:559
+#: inc/classes/class-astra-sites-page.php:592
 msgid "ERROR! Cron schedules are disabled by setting constant DISABLE_WP_CRON to true.<br/>To start the import process please enable the cron by setting the constant to false. E.g. define( 'DISABLE_WP_CRON', false );"
 msgstr "ERRO! As programações do Cron estão desativadas ao definir a constante DISABLE_WP_CRON como true.<br/>Para iniciar o processo de importação, ative o cron definindo a constante como false. Por exemplo, defina( 'DISABLE_WP_CRON', false );"
 
-#: inc/classes/class-astra-sites-page.php:563
+#: inc/classes/class-astra-sites-page.php:596
 msgid "ERROR! Cron schedules are disabled by setting constant ALTERNATE_WP_CRON to true.<br/>To start the import process please enable the cron by setting the constant to false. E.g. define( 'ALTERNATE_WP_CRON', false );"
 msgstr "ERRO! As programações do Cron estão desativadas ao definir a constante ALTERNATE_WP_CRON como verdadeira.<br/>Para iniciar o processo de importação, ative o cron definindo a constante como falsa. Por exemplo, defina( 'ALTERNATE_WP_CRON', false );"
 
 #. translators: 1: The HTTP response code.
-#: inc/classes/class-astra-sites-page.php:599
+#: inc/classes/class-astra-sites-page.php:632
 msgid "Unexpected HTTP response code: %s"
 msgstr "Código de resposta HTTP inesperado: %s"
 
@@ -513,353 +516,352 @@ msgid "This site category does not exist. Please try a different site category."
 msgstr "Esta categoria de site não existe. Por favor, tente uma categoria de site diferente."
 
 #. Translators: %s Plugin Name.
-#: inc/classes/class-astra-sites.php:219
+#: inc/classes/class-astra-sites.php:255
 msgid "%s: XMLReader extension is missing! To import templates, please get in touch with your hosting provider to enable this extension."
 msgstr "%s: A extensão XMLReader está faltando! Para importar modelos, entre em contato com seu provedor de hospedagem para habilitar esta extensão."
 
 #. translators: %d is the Template ID.
-#: inc/classes/class-astra-sites.php:643
+#: inc/classes/class-astra-sites.php:760
 msgid "Invalid Template ID - %d"
 msgstr "ID de modelo inválido - %d"
 
-#: inc/classes/class-astra-sites.php:722
-#: inc/classes/class-astra-sites.php:1142
+#: inc/classes/class-astra-sites.php:844
+#: inc/classes/class-astra-sites.php:1264
 msgid "Invalid API URL."
 msgstr "URL de API inválida."
 
-#: inc/classes/class-astra-sites.php:734
+#: inc/classes/class-astra-sites.php:856
 msgid "Invalid Post Meta"
 msgstr "Meta de Postagem Inválida"
 
-#: inc/classes/class-astra-sites.php:741
+#: inc/classes/class-astra-sites.php:863
 msgid "Invalid Post ID or Elementor Meta"
 msgstr "ID de postagem inválido ou Meta do Elementor"
 
-#: inc/classes/class-astra-sites.php:785
+#: inc/classes/class-astra-sites.php:907
 msgid "Provided API URL is empty! Please try again!"
 msgstr "A URL da API fornecida está vazia! Por favor, tente novamente!"
 
 #. Translators: %s is API URL.
-#: inc/classes/class-astra-sites.php:804
+#: inc/classes/class-astra-sites.php:926
 msgid "Invalid API Request URL - %s"
 msgstr "URL de solicitação de API inválida - %s"
 
 #. translators: %s Error Message
-#: inc/classes/class-astra-sites.php:827
-#: inc/classes/class-astra-sites.php:943
+#: inc/classes/class-astra-sites.php:949
+#: inc/classes/class-astra-sites.php:1065
 msgid "API Request could not be performed - %s"
 msgstr "Não foi possível realizar a solicitação da API - %s"
 
 #. translators: %s Error Message
-#: inc/classes/class-astra-sites.php:832
-#: inc/classes/class-astra-sites.php:948
+#: inc/classes/class-astra-sites.php:954
+#: inc/classes/class-astra-sites.php:1070
 msgid "API Request has failed - %s"
 msgstr "Falha na solicitação da API - %s"
 
-#: inc/classes/class-astra-sites.php:862
-#: inc/classes/class-astra-sites.php:977
+#: inc/classes/class-astra-sites.php:984
+#: inc/classes/class-astra-sites.php:1099
 msgid "Internal Server Error."
 msgstr "Erro Interno do Servidor."
 
 #. translators: %s IP address.
-#: inc/classes/class-astra-sites.php:868
-#: inc/classes/class-astra-sites.php:983
+#: inc/classes/class-astra-sites.php:990
+#: inc/classes/class-astra-sites.php:1105
 msgid "Client IP: %1$s </br> Error code: %2$s"
 msgstr "IP do cliente: %1$s </br> Código de erro: %2$s"
 
-#: inc/classes/class-astra-sites.php:901
+#: inc/classes/class-astra-sites.php:1023
 msgid "Provided API details are empty! Please try again!"
 msgstr "Os detalhes da API fornecidos estão vazios! Por favor, tente novamente!"
 
 #. Translators: %s is Request URL.
 #. Translators: %s is API URL.
-#: inc/classes/class-astra-sites.php:920
+#: inc/classes/class-astra-sites.php:1042
 #: inc/lib/gutenberg-templates/inc/importer/template-kit-importer.php:56
 msgid "Invalid Request URL - %s"
 msgstr "URL de solicitação inválida - %s"
 
-#: inc/classes/class-astra-sites.php:1255
+#: inc/classes/class-astra-sites.php:1377
 #: inc/lib/zipwp-images/classes/zipwp-images-api.php:274
 msgid "Need to send URL of the image to be downloaded"
 msgstr "Preciso enviar o URL da imagem a ser baixada"
 
-#: inc/classes/class-astra-sites.php:1280
+#: inc/classes/class-astra-sites.php:1402
 #: inc/lib/zipwp-images/classes/zipwp-images-api.php:284
 msgid "Could not download the image."
 msgstr "Não foi possível baixar a imagem."
 
-#: inc/classes/class-astra-sites.php:1541
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
+#: inc/classes/class-astra-sites.php:1663
 msgid "Get Started"
 msgstr "Começar"
 
-#: inc/classes/class-astra-sites.php:1756
-#: inc/classes/class-astra-sites.php:2259
+#: inc/classes/class-astra-sites.php:1865
+#: inc/classes/class-astra-sites.php:2368
 #: inc/includes/templates.php:321
 msgid "Get Access!"
 msgstr "Obtenha Acesso!"
 
-#: inc/classes/class-astra-sites.php:1758
+#: inc/classes/class-astra-sites.php:1867
 msgid "Upgrade"
 msgstr "Atualizar"
 
-#: inc/classes/class-astra-sites.php:1762
+#: inc/classes/class-astra-sites.php:1871
 msgid "Syncing template library in the background. The process can take anywhere between 2 to 3 minutes. We will notify you once done."
 msgstr "Sincronizando a biblioteca de modelos em segundo plano. O processo pode levar entre 2 a 3 minutos. Nós o notificaremos assim que estiver concluído."
 
-#: inc/classes/class-astra-sites.php:1763
+#: inc/classes/class-astra-sites.php:1872
 msgid "Some of the files required during the import process are missing.<br/><br/>Please try again after some time."
 msgstr "Alguns dos arquivos necessários durante o processo de importação estão faltando.<br/><br/>Por favor, tente novamente depois de algum tempo."
 
-#: inc/classes/class-astra-sites.php:1764
+#: inc/classes/class-astra-sites.php:1873
 msgid "<p>WordPress debug mode is currently enabled on your website. This has interrupted the import process..</p><p>Kindly disable debug mode and try importing Starter Template again.</p><p>You can add the following code into the wp-config.php file to disable debug mode.</p><p><code>define('WP_DEBUG', false);</code></p>"
 msgstr "<p>O modo de depuração do WordPress está atualmente ativado no seu site. Isso interrompeu o processo de importação.</p><p>Por favor, desative o modo de depuração e tente importar o Modelo Inicial novamente.</p><p>Você pode adicionar o seguinte código no arquivo wp-config.php para desativar o modo de depuração.</p><p><code>define('WP_DEBUG', false);</code></p>"
 
 #. translators: %s is a documentation link.
-#: inc/classes/class-astra-sites.php:1766
+#: inc/classes/class-astra-sites.php:1875
 msgid "<p>We are facing a temporary issue in importing this template.</p><p>Read <a href=\"%s\" target=\"_blank\">article</a> to resolve the issue and continue importing template.</p>"
 msgstr "<p>Estamos enfrentando um problema temporário ao importar este modelo.</p><p>Leia o <a href=\"%s\" target=\"_blank\">artigo</a> para resolver o problema e continuar importando o modelo.</p>"
 
 #. translators: %s is a documentation link.
-#: inc/classes/class-astra-sites.php:1768
+#: inc/classes/class-astra-sites.php:1877
 msgid "<p>We are facing a temporary issue in installing the required plugins for this template.</p><p>Read&nbsp;<a href=\"%s\" target=\"_blank\">article</a>&nbsp;to resolve the issue and continue importing template.</p>"
 msgstr "<p>Estamos enfrentando um problema temporário na instalação dos plugins necessários para este modelo.</p><p>Leia o&nbsp;<a href=\"%s\" target=\"_blank\">artigo</a>&nbsp;para resolver o problema e continuar importando o modelo.</p>"
 
 #. translators: %s are white label strings.
-#: inc/classes/class-astra-sites.php:1772
+#: inc/classes/class-astra-sites.php:1881
 msgid "Warning! %1$s Import process is not complete. Don't close the window until import process complete. Do you still want to leave the window?"
 msgstr "Aviso! %1$s O processo de importação não está completo. Não feche a janela até que o processo de importação esteja concluído. Ainda deseja sair da janela?"
 
-#: inc/classes/class-astra-sites.php:1773
+#: inc/classes/class-astra-sites.php:1882
 msgid "Done! View Site"
 msgstr "Concluído! Ver Site"
 
 #. translators: %s is a template name
-#: inc/classes/class-astra-sites.php:1776
+#: inc/classes/class-astra-sites.php:1885
 msgid "Import \"%s\" Template"
 msgstr "Importar modelo \"%s\""
 
-#: inc/classes/class-astra-sites.php:1779
+#: inc/classes/class-astra-sites.php:1888
 msgid "Installing Required Plugins.."
 msgstr "Instalando plugins necessários.."
 
 #. translators: %s are white label strings.
-#: inc/classes/class-astra-sites.php:1781
+#: inc/classes/class-astra-sites.php:1890
 msgid "Installing %1$s Theme.."
 msgstr "Instalando o tema %1$s.."
 
-#: inc/classes/class-astra-sites.php:1804
+#: inc/classes/class-astra-sites.php:1913
 msgid "Dismiss this notice."
 msgstr "Dispense este aviso."
 
-#: inc/classes/class-astra-sites.php:1806
+#: inc/classes/class-astra-sites.php:1915
 msgid "One Last Step.."
 msgstr "Um Último Passo.."
 
-#: inc/classes/class-astra-sites.php:1807
+#: inc/classes/class-astra-sites.php:1916
 msgid "Your Selected Website is Being Imported."
 msgstr "Seu site selecionado está sendo importado."
 
-#: inc/classes/class-astra-sites.php:1808
+#: inc/classes/class-astra-sites.php:1917
 msgid "Your Selected Template is Being Imported."
 msgstr "Seu modelo selecionado está sendo importado."
 
-#: inc/classes/class-astra-sites.php:1810
+#: inc/classes/class-astra-sites.php:1919
 msgid "We have sent you a surprise gift on your email address! Please check your inbox!"
 msgstr "Enviamos um presente surpresa para o seu endereço de e-mail! Por favor, verifique sua caixa de entrada!"
 
-#: inc/classes/class-astra-sites.php:1812
+#: inc/classes/class-astra-sites.php:1921
 msgid "Looks like the template you are importing is temporarily not available."
 msgstr "Parece que o modelo que você está importando está temporariamente indisponível."
 
-#: inc/classes/class-astra-sites.php:1813
+#: inc/classes/class-astra-sites.php:1922
 msgid "We could not start the import process and this is the message from WordPress:"
 msgstr "Não conseguimos iniciar o processo de importação e esta é a mensagem do WordPress:"
 
-#: inc/classes/class-astra-sites.php:1814
+#: inc/classes/class-astra-sites.php:1923
 msgid "There was an error connecting to the Starter Templates API."
 msgstr "Houve um erro ao conectar-se à API de Modelos Iniciais."
 
-#: inc/classes/class-astra-sites.php:1815
+#: inc/classes/class-astra-sites.php:1924
 msgid "There was an error while importing the content."
 msgstr "Houve um erro ao importar o conteúdo."
 
-#: inc/classes/class-astra-sites.php:1816
+#: inc/classes/class-astra-sites.php:1925
 msgid "To import content, WordPress needs to store XML file in /wp-content/ folder. Please get in touch with your hosting provider."
 msgstr "Para importar conteúdo, o WordPress precisa armazenar o arquivo XML na pasta /wp-content/. Por favor, entre em contato com seu provedor de hospedagem."
 
-#: inc/classes/class-astra-sites.php:1817
+#: inc/classes/class-astra-sites.php:1926
 msgid "Looks like your host probably could not store XML file in /wp-content/ folder."
 msgstr "Parece que seu host provavelmente não conseguiu armazenar o arquivo XML na pasta /wp-content/."
 
 #. translators: %s HTML tags
-#: inc/classes/class-astra-sites.php:1819
+#: inc/classes/class-astra-sites.php:1928
 msgid "%1$sWe could not start the import process due to failed AJAX request and this is the message from WordPress:%2$s"
 msgstr "%1$sNão conseguimos iniciar o processo de importação devido a uma solicitação AJAX falhada e esta é a mensagem do WordPress:%2$s"
 
 #. translators: %s URL to document.
-#: inc/classes/class-astra-sites.php:1821
+#: inc/classes/class-astra-sites.php:1930
 msgid "%1$sRead&nbsp;<a href=\"%2$s\" target=\"_blank\">article</a>&nbsp;to resolve the issue and continue importing template.%3$s"
 msgstr "%1$sLeia&nbsp;<a href=\"%2$s\" target=\"_blank\">o artigo</a>&nbsp;para resolver o problema e continuar importando o modelo.%3$s"
 
 #. translators: %s URL to document.
-#: inc/classes/class-astra-sites.php:1830
+#: inc/classes/class-astra-sites.php:1939
 msgid "%1$sWe could not complete the import process due to failed AJAX request and this is the message:%2$s"
 msgstr "%1$sNão conseguimos concluir o processo de importação devido a uma solicitação AJAX falhada e esta é a mensagem:%2$s"
 
 #. translators: %s URL to document.
-#: inc/classes/class-astra-sites.php:1832
+#: inc/classes/class-astra-sites.php:1941
 msgid "%1$sPlease report this <a href=\"%2$s\" target=\"_blank\">here</a>.%3$s"
 msgstr "%1$sPor favor, reporte isso <a href=\"%2$s\" target=\"_blank\">aqui</a>.%3$s"
 
-#: inc/classes/class-astra-sites.php:2054
+#: inc/classes/class-astra-sites.php:2163
 msgid "XMLReader Support Missing"
 msgstr "Suporte para XMLReader ausente"
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2056
+#: inc/classes/class-astra-sites.php:2165
 msgid "You're close to importing the template. To complete the process, enable XMLReader support on your website.."
 msgstr "Você está perto de importar o modelo. Para concluir o processo, ative o suporte XMLReader no seu site."
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2056
-#: inc/classes/class-astra-sites.php:2061
-#: inc/classes/class-astra-sites.php:2066
-#: inc/classes/class-astra-sites.php:2084
+#: inc/classes/class-astra-sites.php:2165
+#: inc/classes/class-astra-sites.php:2170
+#: inc/classes/class-astra-sites.php:2175
+#: inc/classes/class-astra-sites.php:2193
 msgid "Read an article <a href=\"%s\" target=\"_blank\">here</a> to resolve the issue."
 msgstr "Leia um artigo <a href=\"%s\" target=\"_blank\">aqui</a> para resolver o problema."
 
-#: inc/classes/class-astra-sites.php:2059
+#: inc/classes/class-astra-sites.php:2168
 msgid "cURL Support Missing"
 msgstr "Suporte cURL Ausente"
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2061
+#: inc/classes/class-astra-sites.php:2170
 msgid "To run a smooth import, kindly enable cURL support on your website."
 msgstr "Para realizar uma importação sem problemas, ative o suporte cURL no seu site."
 
-#: inc/classes/class-astra-sites.php:2064
+#: inc/classes/class-astra-sites.php:2173
 msgid "Disable Debug Mode"
 msgstr "Desativar o Modo de Depuração"
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2066
+#: inc/classes/class-astra-sites.php:2175
 msgid "WordPress debug mode is currently enabled on your website. With this, any errors from third-party plugins might affect the import process."
 msgstr "O modo de depuração do WordPress está atualmente ativado no seu site. Com isso, quaisquer erros de plugins de terceiros podem afetar o processo de importação."
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2066
+#: inc/classes/class-astra-sites.php:2175
 msgid "Kindly disable it to continue importing the Starter Template. To do so, you can add the following code into the wp-config.php file."
 msgstr "Por favor, desative-o para continuar importando o Modelo Inicial. Para isso, você pode adicionar o seguinte código no arquivo wp-config.php."
 
-#: inc/classes/class-astra-sites.php:2069
+#: inc/classes/class-astra-sites.php:2178
 msgid "Update Plugin"
 msgstr "Atualizar Plugin"
 
 #. translators: %s update page link.
-#: inc/classes/class-astra-sites.php:2071
+#: inc/classes/class-astra-sites.php:2180
 msgid "Updates are available for plugins used in this starter template."
 msgstr "Atualizações estão disponíveis para os plugins usados neste modelo inicial."
 
 #. translators: %s update page link.
-#: inc/classes/class-astra-sites.php:2071
+#: inc/classes/class-astra-sites.php:2180
 msgid "Kindly <a href=\"%s\" target=\"_blank\">update</a> them for a successful import. Skipping this step might break the template design/feature."
 msgstr "Por favor, <a href=\"%s\" target=\"_blank\">atualize</a> para um importação bem-sucedida. Pular esta etapa pode comprometer o design/funcionalidade do modelo."
 
-#: inc/classes/class-astra-sites.php:2074
+#: inc/classes/class-astra-sites.php:2183
 #: inc/includes/templates.php:468
 msgid "Required Plugins Missing"
 msgstr "Plugins Necessários Ausentes"
 
-#: inc/classes/class-astra-sites.php:2075
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/classes/class-astra-sites.php:2184
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "This starter template requires premium plugins. As these are third party premium plugins, you'll need to purchase, install and activate them first."
 msgstr "Este modelo inicial requer plugins premium. Como são plugins premium de terceiros, você precisará comprá-los, instalá-los e ativá-los primeiro."
 
-#: inc/classes/class-astra-sites.php:2078
+#: inc/classes/class-astra-sites.php:2187
 msgid "Dynamic Page"
 msgstr "Página Dinâmica"
 
-#: inc/classes/class-astra-sites.php:2079
+#: inc/classes/class-astra-sites.php:2188
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "The page template you are about to import contains a dynamic widget/module. Please note this dynamic data will not be available with the imported page."
 msgstr "O modelo de página que você está prestes a importar contém um widget/módulo dinâmico. Observe que esses dados dinâmicos não estarão disponíveis na página importada."
 
-#: inc/classes/class-astra-sites.php:2079
+#: inc/classes/class-astra-sites.php:2188
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "You will need to add it manually on the page."
 msgstr "Você precisará adicioná-lo manualmente na página."
 
-#: inc/classes/class-astra-sites.php:2079
+#: inc/classes/class-astra-sites.php:2188
 msgid "This dynamic content will be available when you import the entire site."
 msgstr "Este conteúdo dinâmico estará disponível quando você importar o site inteiro."
 
-#: inc/classes/class-astra-sites.php:2082
+#: inc/classes/class-astra-sites.php:2191
 msgid "Enable Flexbox Container from Elementor"
 msgstr "Ativar Contêiner Flexbox no Elementor"
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2084
+#: inc/classes/class-astra-sites.php:2193
 msgid "The Flexbox Container widget is disabled on your website. With this disabled, the import process will be affected. Kindly enable it to continue importing the Starter Template."
 msgstr "O widget Flexbox Container está desativado no seu site. Com isso desativado, o processo de importação será afetado. Por favor, ative-o para continuar importando o Modelo Inicial."
 
 #. translators: %s are link.
-#: inc/classes/class-astra-sites.php:2226
+#: inc/classes/class-astra-sites.php:2335
 msgid "This is a premium template available with Essential and Business Toolkits. you can purchase it from <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr "Este é um modelo premium disponível com os Kits de Ferramentas Essenciais e Empresariais. você pode comprá-lo <a href=\"%s\" target=\"_blank\">aqui</a>."
 
 #. translators: %s are link.
-#: inc/classes/class-astra-sites.php:2230
+#: inc/classes/class-astra-sites.php:2339
 msgid "This is a premium template available with Essential and Business Toolkits. <a href=\"%s\" target=\"_blank\">Validate Your License</a> Key to import this template."
 msgstr "Este é um modelo premium disponível com os Toolkits Essencial e Empresarial. <a href=\"%s\" target=\"_blank\">Valide sua chave de licença</a> para importar este modelo."
 
-#: inc/classes/class-astra-sites.php:2263
+#: inc/classes/class-astra-sites.php:2372
 msgid "Template"
 msgstr "Modelo"
 
-#: inc/classes/class-astra-sites.php:2264
+#: inc/classes/class-astra-sites.php:2373
 msgid "Block"
 msgstr "Bloquear"
 
-#: inc/classes/class-astra-sites.php:2265
+#: inc/classes/class-astra-sites.php:2374
 #: inc/includes/templates.php:78
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
 msgid "Dismiss"
 msgstr "Dispensar"
 
-#: inc/classes/class-astra-sites.php:2266
+#: inc/classes/class-astra-sites.php:2375
 msgid "Install Required Plugins"
 msgstr "Instalar Plugins Necessários"
 
-#: inc/classes/class-astra-sites.php:2270
+#: inc/classes/class-astra-sites.php:2379
 msgid "You can locate <strong>Starter Templates Settings</strong> under the <strong>Page Settings</strong> of the Style Tab."
 msgstr "Você pode localizar <strong>Configurações de Modelos Iniciais</strong> em <strong>Configurações de Página</strong> na guia Estilo."
 
-#: inc/classes/class-astra-sites.php:2272
+#: inc/classes/class-astra-sites.php:2381
 msgid "Read More →"
 msgstr "Leia mais →"
 
-#: inc/classes/class-astra-sites.php:2549
+#: inc/classes/class-astra-sites.php:2662
 msgid "Template library refreshed!"
 msgstr "Biblioteca de modelos atualizada!"
 
-#: inc/classes/class-astra-sites.php:2623
+#: inc/classes/class-astra-sites.php:2736
 msgid "Build Your Dream Site in Minutes With AI"
 msgstr "Construa o seu site dos sonhos em minutos com IA"
 
-#: inc/classes/class-astra-sites.php:2624
+#: inc/classes/class-astra-sites.php:2737
 msgid "Say goodbye to the days of spending weeks designing and building your website.<br/> You can now create professional-grade websites in minutes."
 msgstr "Diga adeus aos dias de passar semanas a desenhar e construir o seu site.<br/> Agora pode criar sites de nível profissional em minutos."
 
-#: inc/classes/class-astra-sites.php:2626
+#: inc/classes/class-astra-sites.php:2739
 msgid "Let’s Get Started"
 msgstr "Vamos começar"
 
-#: inc/classes/class-astra-sites.php:2627
+#: inc/classes/class-astra-sites.php:2740
 msgid "I want to build this website from scratch"
 msgstr "Quero construir este site do zero"
 
-#: inc/classes/class-astra-sites.php:2661
+#: inc/classes/class-astra-sites.php:2774
 msgid "Required WP_Filesystem Permissions to import the templates from Starter Templates are missing."
 msgstr "As permissões WP_Filesystem necessárias para importar os modelos dos Modelos Iniciais estão ausentes."
 
@@ -976,13 +978,13 @@ msgstr "Blocos"
 
 #: inc/includes/templates.php:144
 #: inc/includes/templates.php:145
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
 msgid "Close"
 msgstr "Fechar"
 
 #: inc/includes/templates.php:149
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Sync Library"
 msgstr "Sincronizar Biblioteca"
 
@@ -1049,96 +1051,96 @@ msgstr "Nome do Plugin:"
 msgid "Plugin Description:"
 msgstr "Descrição do Plugin:"
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:215
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:216
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:218
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:219
 msgid "AI Builder"
 msgstr "Construtor de IA"
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:424
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:425
 msgid "Installed! Activating.."
 msgstr "Instalado! Ativando.."
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:425
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:426
 msgid "Activating..."
 msgstr "Ativando..."
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:426
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:427
 msgid "Activated!"
 msgstr "Ativado!"
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:427
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:428
 msgid "Installing..."
 msgstr "Instalando..."
 
 #. translators: %1$s: team name, %2$s: plan name
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:444
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:445
 msgid "Your current active organization is %1$s, which is on the %2$s plan. You have reached the maximum number of sites allowed to be created on %2$s plan."
 msgstr "Sua organização ativa atual é %1$s, que está no plano %2$s. Você atingiu o número máximo de sites permitidos para serem criados no plano %2$s."
 
 #. translators: %1$s: team name
 #. translators: %s: team name
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:453
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:454
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Please upgrade the plan for %s in order to create more sites."
 msgstr "Por favor, atualize o plano para %s a fim de criar mais sites."
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:459
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:460
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Unlock Full Power"
 msgstr "Desbloquear Potência Total"
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:462
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:463
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Contact Support"
 msgstr "Contactar Suporte"
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:224
-#: inc/lib/ai-builder/inc/ajax/ajax-errors.php:41
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:229
+#: inc/lib/ai-builder/inc/ajax/ajax-errors.php:40
 msgid "Sorry, you are not allowed to do this operation."
 msgstr "Desculpe, você não tem permissão para realizar esta operação."
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:237
-#: inc/lib/ai-builder/inc/ajax/ajax-errors.php:42
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:242
+#: inc/lib/ai-builder/inc/ajax/ajax-errors.php:41
 msgid "Nonce validation failed"
 msgstr "A validação do nonce falhou"
 
-#: inc/lib/ai-builder/inc/ajax/ajax-errors.php:43
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/ai-builder/inc/ajax/ajax-errors.php:42
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Sorry, something went wrong."
 msgstr "Desculpe, algo deu errado."
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:345
-#: inc/lib/ai-builder/inc/traits/helper.php:253
-#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:138
+#: inc/lib/ai-builder/inc/ajax/importer.php:341
+#: inc/lib/ai-builder/inc/traits/helper.php:249
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:144
 msgid "Permission Denied!"
 msgstr "Permissão negada!"
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:369
+#: inc/lib/ai-builder/inc/ajax/importer.php:365
 msgid "There was an error importing the Spectra settings."
 msgstr "Houve um erro ao importar as configurações do Spectra."
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:393
+#: inc/lib/ai-builder/inc/ajax/importer.php:389
 msgid "There was an error cloning the surecart store."
 msgstr "Houve um erro ao clonar a loja surecart."
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:439
-#: inc/lib/ai-builder/inc/ajax/importer.php:471
-#: inc/lib/ai-builder/inc/ajax/plugin.php:130
+#: inc/lib/ai-builder/inc/ajax/importer.php:438
+#: inc/lib/ai-builder/inc/ajax/importer.php:476
+#: inc/lib/ai-builder/inc/ajax/plugin.php:129
 msgid "Required function not found"
 msgstr "Função necessária não encontrada"
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:512
-#: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-fse-importer.php:44
+#: inc/lib/ai-builder/inc/ajax/importer.php:517
+#: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-fse-importer.php:43
 msgid "You are not authorized to perform this action."
 msgstr "Você não está autorizado a realizar esta ação."
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:522
-#: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-fse-importer.php:54
+#: inc/lib/ai-builder/inc/ajax/importer.php:527
+#: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-fse-importer.php:53
 msgid "Received empty parameters."
 msgstr "Recebidos parâmetros vazios."
 
 #. Translators: %s is URL.
-#: inc/lib/ai-builder/inc/ajax/plugin.php:221
+#: inc/lib/ai-builder/inc/ajax/plugin.php:218
 msgid "Invalid URL - %s"
 msgstr "URL inválido - %s"
 
@@ -1150,7 +1152,7 @@ msgstr "Tema Ativado"
 msgid "Failed to set the site language."
 msgstr "Falha ao definir o idioma do site."
 
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:82
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:83
 #: inc/lib/gutenberg-templates/inc/api/blocks.php:70
 #: inc/lib/gutenberg-templates/inc/api/category.php:70
 #: inc/lib/gutenberg-templates/inc/api/description.php:92
@@ -1172,25 +1174,25 @@ msgstr "Falha ao definir o idioma do site."
 msgid "Sorry, you are not allowed to do that."
 msgstr "Desculpe, você não tem permissão para fazer isso."
 
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:611
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:653
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:747
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:841
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:950
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1042
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1134
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1213
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1284
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1360
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1440
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1520
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1602
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1679
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1744
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1809
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1880
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1946
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1973
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:622
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:664
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:756
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:849
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:957
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1048
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1140
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1219
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1290
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1366
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1446
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1527
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1610
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1686
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1751
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1816
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1887
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1953
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1980
 #: inc/lib/gutenberg-templates/inc/api/blocks.php:93
 #: inc/lib/gutenberg-templates/inc/api/category.php:93
 #: inc/lib/gutenberg-templates/inc/api/description.php:112
@@ -1211,57 +1213,58 @@ msgstr "Desculpe, você não tem permissão para fazer isso."
 msgid "Nonce verification failed."
 msgstr "A verificação do nonce falhou."
 
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:901
-#: inc/lib/starter-templates-importer/importer/st-importer.php:241
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:909
+#: inc/lib/starter-templates-importer/importer/st-importer.php:242
 msgid "There was an error downloading the XML file."
 msgstr "Houve um erro ao baixar o arquivo XML."
 
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:913
-#: inc/lib/ai-builder/inc/traits/helper.php:568
-#: inc/lib/ai-builder/inc/traits/helper.php:604
-#: inc/lib/ai-builder/inc/traits/helper.php:647
-#: inc/lib/ai-builder/inc/traits/helper.php:685
-#: inc/lib/ai-builder/inc/traits/helper.php:720
-#: inc/lib/ai-builder/inc/traits/helper.php:754
-#: inc/lib/ai-builder/inc/traits/helper.php:787
-#: inc/lib/ai-builder/inc/traits/helper.php:830
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:921
+#: inc/lib/ai-builder/inc/traits/helper.php:566
+#: inc/lib/ai-builder/inc/traits/helper.php:602
+#: inc/lib/ai-builder/inc/traits/helper.php:645
+#: inc/lib/ai-builder/inc/traits/helper.php:683
+#: inc/lib/ai-builder/inc/traits/helper.php:718
+#: inc/lib/ai-builder/inc/traits/helper.php:752
+#: inc/lib/ai-builder/inc/traits/helper.php:785
+#: inc/lib/ai-builder/inc/traits/helper.php:828
 msgid "Required class not found."
 msgstr "Classe necessária não encontrada."
 
-#: inc/lib/ai-builder/inc/traits/helper.php:203
+#: inc/lib/ai-builder/inc/traits/helper.php:199
+#: inc/lib/zip-ai/classes/helper.php:216
 msgid "You do not have permission to perform this action."
 msgstr "Você não tem permissão para realizar esta ação."
 
-#: inc/lib/ai-builder/inc/traits/helper.php:223
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/traits/helper.php:219
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Please contact the hosting service provider to help you update the permissions so that you can successfully import a complete template."
 msgstr "Por favor, entre em contato com o provedor de serviços de hospedagem para ajudá-lo a atualizar as permissões, para que você possa importar com sucesso um modelo completo."
 
-#: inc/lib/ai-builder/inc/traits/helper.php:438
+#: inc/lib/ai-builder/inc/traits/helper.php:434
 msgid "Insufficient Permission. Please contact your Super Admin to allow the install required plugin permissions."
 msgstr "Permissão insuficiente. Por favor, entre em contato com seu Super Admin para permitir as permissões necessárias para instalar o plugin."
 
-#: inc/lib/ai-builder/inc/traits/helper.php:500
+#: inc/lib/ai-builder/inc/traits/helper.php:496
 msgid "Error: You don't have the required permissions to install plugins."
 msgstr "Erro: Você não tem as permissões necessárias para instalar plugins."
 
-#: inc/lib/ai-builder/inc/traits/helper.php:546
+#: inc/lib/ai-builder/inc/traits/helper.php:544
 msgid "Plugin Activated"
 msgstr "Plugin Ativado"
 
-#: inc/lib/ai-builder/inc/traits/helper.php:563
+#: inc/lib/ai-builder/inc/traits/helper.php:561
 msgid "User does not have permission!"
 msgstr "O usuário não tem permissão!"
 
-#: inc/lib/ai-builder/inc/traits/helper.php:620
+#: inc/lib/ai-builder/inc/traits/helper.php:618
 msgid "Site options Imported!"
 msgstr "Opções do site importadas!"
 
-#: inc/lib/ai-builder/inc/traits/helper.php:795
+#: inc/lib/ai-builder/inc/traits/helper.php:793
 msgid "Deleted Widgets!"
 msgstr "Widgets excluídos!"
 
-#: inc/lib/ai-builder/inc/traits/helper.php:826
+#: inc/lib/ai-builder/inc/traits/helper.php:824
 msgid "Customizer data is empty!"
 msgstr "Os dados do personalizador estão vazios!"
 
@@ -1300,8 +1303,8 @@ msgstr "Resolver problema de permissão de arquivo"
 #: inc/lib/gutenberg-templates/inc/importer/plugin.php:270
 #: inc/lib/gutenberg-templates/inc/importer/plugin.php:274
 #: inc/lib/gutenberg-templates/inc/importer/plugin.php:445
-#: inc/lib/zip-ai/classes/sidebar-configurations.php:255
-#: inc/lib/ai-builder/inc/assets/build/main.js:183
+#: inc/lib/zip-ai/classes/sidebar-configurations.php:268
+#: inc/lib/ai-builder/inc/assets/build/main.js:184
 msgid "Something went wrong"
 msgstr "Algo deu errado"
 
@@ -1309,7 +1312,7 @@ msgstr "Algo deu errado"
 msgid "Something wrong"
 msgstr "Algo errado"
 
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:1004
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:1005
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Design Library"
 msgstr "Biblioteca de Design"
@@ -1325,27 +1328,26 @@ msgid "The Zip AI Auth Token is not set."
 msgstr "O Token de Autenticação do Zip AI não está definido."
 
 #: inc/lib/gutenberg-templates/inc/traits/helper.php:257
-#: inc/lib/zip-ai/classes/helper.php:196
 msgid "The Zip AI Middleware is not responding."
 msgstr "O Middleware Zip AI não está respondendo."
 
 #: inc/lib/gutenberg-templates/inc/traits/helper.php:267
-#: inc/lib/zip-ai/classes/helper.php:206
 msgid "The Zip AI Middleware encountered an error."
 msgstr "O Middleware Zip AI encontrou um erro."
 
-#: inc/lib/onboarding/class-onboarding-loader.php:340
+#: inc/lib/onboarding/class-onboarding-loader.php:342
 msgid "Disable Elementor Page Builder Templates in Starter Templates"
 msgstr "Desativar modelos do Elementor Page Builder nos Modelos Iniciais"
 
-#: inc/lib/onboarding/class-onboarding-loader.php:347
+#: inc/lib/onboarding/class-onboarding-loader.php:349
 msgid "Disable Beaver Builder Page Builder Templates in Starter Templates"
 msgstr "Desativar os Modelos do Beaver Builder Page Builder nos Modelos Iniciais"
 
-#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:72
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:75
 msgid "The XMLReader library is not available. This library is required to import the content for the website."
 msgstr "A biblioteca XMLReader não está disponível. Esta biblioteca é necessária para importar o conteúdo para o site."
 
+#: inc/lib/starter-templates-importer/importer/batch/st-batch-processing-elementor.php:76
 #: inc/lib/starter-templates-importer/importer/batch/st-batch-processing-gutenberg.php:108
 msgid "Post ids are empty"
 msgstr "Os IDs de postagem estão vazios"
@@ -1362,27 +1364,27 @@ msgstr "O tipo de modelo não é uma IA."
 msgid "Required flags are not set."
 msgstr "As bandeiras necessárias não estão definidas."
 
-#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:104
+#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:97
 msgid "Astra functions not available"
 msgstr "Funções Astra não disponíveis"
 
-#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:133
+#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:126
 msgid "Image Replacement completed."
 msgstr "Substituição de imagem concluída."
 
-#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:152
+#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:145
 msgid "Posts are empty. Nothing to process."
 msgstr "As postagens estão vazias. Nada para processar."
 
-#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:165
+#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:158
 msgid "Posts are replaced"
 msgstr "Os posts são substituídos"
 
-#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:473
+#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:467
 msgid "Pages are empty"
 msgstr "As páginas estão vazias"
 
-#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:500
+#: inc/lib/starter-templates-importer/importer/batch/st-replace-images.php:498
 msgid "Pages are replaced"
 msgstr "Páginas são substituídas"
 
@@ -1399,60 +1401,60 @@ msgstr "A cada %d minutos"
 msgid "uuid is empty."
 msgstr "uuid está vazio."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:73
+#: inc/lib/starter-templates-importer/importer/st-importer.php:74
 msgid "Import process start flof set successfully."
 msgstr "O processo de importação foi iniciado com sucesso."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:90
+#: inc/lib/starter-templates-importer/importer/st-importer.php:91
 msgid "Can't import Spectra Settings. Spectra Plugin is not activated."
 msgstr "Não é possível importar as Configurações do Spectra. O Plugin Spectra não está ativado."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:97
+#: inc/lib/starter-templates-importer/importer/st-importer.php:98
 msgid "Spectra settings are empty."
 msgstr "As configurações de espectro estão vazias."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:105
+#: inc/lib/starter-templates-importer/importer/st-importer.php:106
 msgid "Spectra settings imported successfully."
 msgstr "Configurações do Spectra importadas com sucesso."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:123
+#: inc/lib/starter-templates-importer/importer/st-importer.php:124
 msgid "SureCart\\Models\\ProvisionalAccount::create function is not callable."
 msgstr "A função SureCart\\Models\\ProvisionalAccount::create não pode ser chamada."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:144
+#: inc/lib/starter-templates-importer/importer/st-importer.php:145
 msgid "Id is empty."
 msgstr "O ID está vazio."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:156
+#: inc/lib/starter-templates-importer/importer/st-importer.php:157
 msgid "Account is already created."
 msgstr "A conta já está criada."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:179
+#: inc/lib/starter-templates-importer/importer/st-importer.php:180
 msgid "Customizer data is empty."
 msgstr "Os dados do personalizador estão vazios."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:197
+#: inc/lib/starter-templates-importer/importer/st-importer.php:198
 msgid "Customizer data imported successfully."
 msgstr "Dados do personalizador importados com sucesso."
 
 #. Translators: %s is WXR URL.
-#: inc/lib/starter-templates-importer/importer/st-importer.php:216
+#: inc/lib/starter-templates-importer/importer/st-importer.php:217
 msgid "Invalid WXR Request URL - %s"
 msgstr "URL de solicitação WXR inválida - %s"
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:276
+#: inc/lib/starter-templates-importer/importer/st-importer.php:277
 msgid "Site options are empty!"
 msgstr "As opções do site estão vazias!"
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:321
+#: inc/lib/starter-templates-importer/importer/st-importer.php:322
 msgid "Options imported successfully."
 msgstr "Opções importadas com sucesso."
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:354
+#: inc/lib/starter-templates-importer/importer/st-importer.php:355
 msgid "Widget data is empty!"
 msgstr "Os dados do widget estão vazios!"
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:363
+#: inc/lib/starter-templates-importer/importer/st-importer.php:364
 msgid "Widgets imported successfully."
 msgstr "Widgets importados com sucesso."
 
@@ -1502,7 +1504,7 @@ msgstr "Falha ao importar \"%1$s\" (%2$s)"
 #. translators: %1$s is the post title, %2$s is post type.
 #. translators: %1$s is the taxonomy name, %2$s is taxonomy.
 #: inc/lib/starter-templates-importer/importer/wxr-importer.php:1052
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:1939
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:1944
 msgid "Imported \"%1$s\" (%2$s)"
 msgstr "Importado \"%1$s\" (%2$s)"
 
@@ -1531,104 +1533,104 @@ msgid "User %1$d remapped to %2$d"
 msgstr "Usuário %1$d remapeado para %2$d"
 
 #. translators: %1$s is the taxonomy, %2$s is taxonomy name.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:1912
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:1917
 msgid "Failed to import %1$s %2$s"
 msgstr "Falha ao importar %1$s %2$s"
 
 #. translators: %1$s is term original id, %2$s is term id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:1947
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:1952
 msgid "Term %1$d remapped to %2$d"
 msgstr "Termo %1$d remapeado para %2$d"
 
 #. translators: %1$s is error code, %2$s is error code header, %3$s is url.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2005
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2056
 msgid "Remote server returned %1$d %2$s for %3$s"
 msgstr "O servidor remoto retornou %1$d %2$s para %3$s"
 
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2018
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2069
 msgid "Remote file is incorrect size"
 msgstr "O arquivo remoto está com tamanho incorreto"
 
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2023
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2074
 msgid "Zero size file downloaded"
 msgstr "Arquivo de tamanho zero baixado"
 
 #. translators: %s max file size.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2030
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2081
 msgid "Remote file is too large, limit is %s"
 msgstr "O arquivo remoto é muito grande, o limite é %s"
 
 #. translators: %d is post id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2063
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2114
 msgid "Running post-processing for post %d"
 msgstr "Executando pós-processamento para o post %d"
 
 #. translators: %1$s is post title, %2$s is post id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2079
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2130
 msgid "Could not find the post parent for \"%1$s\" (post #%2$d)"
 msgstr "Não foi possível encontrar o pai do post para \"%1$s\" (post #%2$d)"
 
 #. translators: %1$d is post id, %2$d is parent post id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2087
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2138
 msgid "Post %1$d was imported with parent %2$d, but could not be found"
 msgstr "O post %1$d foi importado com o pai %2$d, mas não pôde ser encontrado"
 
 #. translators: %1$s is the post title, %2$s is post id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2104
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2155
 msgid "Could not find the author for \"%1$s\" (post #%2$d)"
 msgstr "Não foi possível encontrar o autor para \"%1$s\" (post #%2$d)"
 
 #. translators: %1$d is post id, %2$s is author slug.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2112
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2163
 msgid "Post %1$d was imported with author \"%2$s\", but could not be found"
 msgstr "O post %1$d foi importado com o autor \"%2$s\", mas não pôde ser encontrado"
 
 #. translators: %d is post id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2141
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2192
 msgid "Post %d was marked for post-processing, but none was required."
 msgstr "O post %d foi marcado para pós-processamento, mas nenhum foi necessário."
 
 #. translators: %1$s is the post title, %2$s is post id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2158
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2209
 msgid "Could not update \"%1$s\" (post #%2$d) with mapped data"
 msgstr "Não foi possível atualizar \"%1$s\" (postagem #%2$d) com os dados mapeados"
 
 #. translators: %1$s is the post title, %2$s is post id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2212
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2263
 msgid "Could not find the menu object for \"%1$s\" (post #%2$d)"
 msgstr "Não foi possível encontrar o objeto de menu para \"%1$s\" (post #%2$d)"
 
 #. translators: %1$s is post id, %2$s is post object id, %3$s is menu type.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2220
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2271
 msgid "Post %1$d was imported with object \"%2$d\" of type \"%3$s\", but could not be found"
 msgstr "O post %1$d foi importado com o objeto \"%2$d\" do tipo \"%3$s\", mas não pôde ser encontrado"
 
 #. translators: %d is comment id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2251
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2302
 msgid "Could not find the comment parent for comment #%d"
 msgstr "Não foi possível encontrar o comentário pai para o comentário #%d"
 
 #. translators: %1$s is comment id, %2$s is parent comment id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2258
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2309
 msgid "Comment %1$d was imported with parent %2$d, but could not be found"
 msgstr "O comentário %1$d foi importado com o pai %2$d, mas não pôde ser encontrado"
 
 #. translators: %d is comment id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2275
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2326
 msgid "Could not find the author for comment #%d"
 msgstr "Não foi possível encontrar o autor para o comentário #%d"
 
 #. translators: %1$d is comment id, %2$d is author id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2282
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2333
 msgid "Comment %1$d was imported with author %2$d, but could not be found"
 msgstr "O comentário %1$d foi importado com o autor %2$d, mas não pôde ser encontrado"
 
 #. translators: %d is comment id.
-#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2302
+#: inc/lib/starter-templates-importer/importer/wxr-importer.php:2353
 msgid "Could not update comment #%d with mapped data"
 msgstr "Não foi possível atualizar o comentário #%d com os dados mapeados"
 
-#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:835
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:841
 msgid "Import complete!"
 msgstr "Importação concluída!"
 
@@ -1637,33 +1639,25 @@ msgstr "Importação concluída!"
 msgid "Thank you for using %1$sZip AI.%2$s"
 msgstr "Obrigado por usar %1$sZip AI.%2$s"
 
-#: inc/lib/zip-ai/classes/helper.php:225
+#: inc/lib/zip-ai/classes/helper.php:251
 msgid "The ZipWP Endpoint was not declared"
 msgstr "O Endpoint ZipWP não foi declarado"
 
-#: inc/lib/zip-ai/classes/helper.php:235
+#: inc/lib/zip-ai/classes/helper.php:261
 msgid "The ZipWP Token is not set."
 msgstr "O Token ZipWP não está definido."
 
-#: inc/lib/zip-ai/classes/helper.php:259
+#: inc/lib/zip-ai/classes/helper.php:285
 msgid "The ZipWP API server is not responding."
 msgstr "O servidor da API ZipWP não está respondendo."
 
-#: inc/lib/zip-ai/classes/helper.php:269
+#: inc/lib/zip-ai/classes/helper.php:295
 msgid "The ZipWP API server encountered an error."
 msgstr "O servidor da API ZipWP encontrou um erro."
 
-#: inc/lib/zip-ai/classes/sidebar-configurations.php:187
+#: inc/lib/zip-ai/classes/sidebar-configurations.php:188
 msgid "The message array was not supplied"
 msgstr "O array de mensagens não foi fornecido"
-
-#: inc/lib/zip-ai/classes/sidebar-configurations.php:269
-msgid "Invalid auth token."
-msgstr "Token de autenticação inválido."
-
-#: inc/lib/zip-ai/classes/sidebar-configurations.php:270
-msgid "You have no credits left."
-msgstr "Você não tem créditos restantes."
 
 #: inc/lib/zipwp-images/classes/zipwp-images-api.php:270
 msgid "Need to send photo ID"
@@ -1730,52 +1724,52 @@ msgid "Oops, our site creation magic misfired! We couldn't create your site. Ple
 msgstr "Ops, a nossa magia de criação de sites falhou! Não conseguimos criar o seu site. Por favor, tente novamente…"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 1"
 msgstr "Estilo 1"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 2"
 msgstr "Estilo 2"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 3"
 msgstr "Estilo 3"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 4"
 msgstr "Estilo 4"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 5"
 msgstr "Estilo 5"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 6"
 msgstr "Estilo 6"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 7"
 msgstr "Estilo 7"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 8"
 msgstr "Estilo 8"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 9"
 msgstr "Estilo 9"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Style 10"
 msgstr "Estilo 10"
 
@@ -1785,7 +1779,7 @@ msgid "Original %1$s"
 msgstr "Original %1$s"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Original"
 msgstr "Original"
 
@@ -1794,32 +1788,32 @@ msgid "Custom"
 msgstr "Personalizado"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Color Palette"
 msgstr "Paleta de Cores"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Font Pair"
 msgstr "Par de Fontes"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "Use setting"
 msgstr "Usar configuração"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Site Logo"
 msgstr "Logotipo do Site"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Change"
 msgstr "Mudar"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Upload File Here"
 msgstr "Carregar arquivo aqui"
 
@@ -1828,7 +1822,7 @@ msgid "Show site title"
 msgstr "Mostrar título do site"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Logo width"
 msgstr "Largura do logotipo"
 
@@ -1905,20 +1899,19 @@ msgstr "Ativar esta opção manterá seus dados antigos de Modelos Iniciais, inc
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:173
 #: inc/lib/ai-builder/inc/assets/build/main.js:180
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Start Building"
 msgstr "Comece a Construir"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:173
-#: inc/lib/ai-builder/inc/assets/build/main.js:174
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/nps-survey/dist/main.js:1
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:147
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Back"
 msgstr "Voltar"
 
@@ -1932,7 +1925,6 @@ msgid "You've chosen a %1$s Access this design and all others when you upgrade."
 msgstr "Você escolheu um %1$s Acesse este design e todos os outros quando você fizer o upgrade."
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:174
-#: inc/lib/ai-builder/inc/assets/build/main.js:180
 msgid "Unlock the Access"
 msgstr "Desbloquear o Acesso"
 
@@ -1949,6 +1941,7 @@ msgid "We encountered the following errors while creating your previous site:"
 msgstr "Encontrámos os seguintes erros ao criar o seu site anterior:"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:174
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
 msgid "Not enough information to display."
 msgstr "Informações insuficientes para exibir."
 
@@ -1967,6 +1960,7 @@ msgid "Created On: "
 msgstr "Criado em:"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:180
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
 msgid "Importing saved sites won’t be exhausting your AI site generation count."
 msgstr "Importar sites salvos não irá esgotar sua contagem de geração de sites por IA."
 
@@ -1975,13 +1969,13 @@ msgid "Retry Import"
 msgstr "Tentar novamente a importação"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:180
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "This is just a sneak peek. The actual website and its content will be created in the next step."
 msgstr "Este é apenas um vislumbre. O site real e seu conteúdo serão criados na próxima etapa."
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:180
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Build with AI"
 msgstr "Construa com IA"
 
@@ -1994,8 +1988,8 @@ msgid "You've chosen a Premium Design. Access this design and all others with ou
 msgstr "Você escolheu um Design Premium. Acesse este design e todos os outros com nossos planos pagos a partir de apenas $79."
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:180
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Continue"
 msgstr "Continuar"
 
@@ -2009,23 +2003,23 @@ msgstr "Pré-visualização Responsiva"
 
 #. translators: %s: daily limit
 #: inc/lib/ai-builder/inc/assets/build/main.js:181
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:140
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
 msgid "%s AI sites"
 msgstr "Sites de IA %s"
 
 #. translators: %s: daily limit
 #: inc/lib/ai-builder/inc/assets/build/main.js:182
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
 msgid "This plan allows you to generate %s per day, and you have reached this limit."
 msgstr "Este plano permite que você gere %s por dia, e você atingiu esse limite."
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:182
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
 msgid "To create more AI websites, you will need to either upgrade your plan or wait until the limit resets."
 msgstr "Para criar mais sites de IA, você precisará ou atualizar seu plano ou esperar até que o limite seja redefinido."
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:182
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Limit reached"
 msgstr "Limite atingido"
 
@@ -2038,374 +2032,376 @@ msgid "It appears that your previous website building session was interrupted. W
 msgstr "Parece que sua sessão anterior de criação de site foi interrompida. Gostaria de continuar de onde parou?"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:182
+#: inc/lib/ai-builder/inc/assets/build/main.js:183
 msgid "Resume Previous Session"
 msgstr "Retomar Sessão Anterior"
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:182
+#: inc/lib/ai-builder/inc/assets/build/main.js:183
 msgid "Start Over"
 msgstr "Recomeçar"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:182
+#: inc/lib/ai-builder/inc/assets/build/main.js:183
 msgid "Oops , Something went wrong!"
 msgstr "Ops, algo deu errado!"
 
 #. translators: %1$s: Contact us link
-#: inc/lib/ai-builder/inc/assets/build/main.js:183
+#: inc/lib/ai-builder/inc/assets/build/main.js:184
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "There was a problem processing the request. Please try again. If this error continues please contact our <a href=\"%1$s\">support team</a>."
 msgstr "Houve um problema ao processar a solicitação. Por favor, tente novamente. Se este erro continuar, entre em contato com nossa <a href=\"%1$s\">equipe de suporte</a>."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:183
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:184
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Back to Main Screen"
 msgstr "Voltar para a Tela Principal"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:183
+#: inc/lib/ai-builder/inc/assets/build/main.js:184
 msgid "Site creation failed due to an unexpected error. Please try again or reach out for assistance if the issue persists."
 msgstr "A criação do site falhou devido a um erro inesperado. Por favor, tente novamente ou entre em contato para obter assistência se o problema persistir."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:183
+#: inc/lib/ai-builder/inc/assets/build/main.js:184
 msgid "Additional technical information:"
 msgstr "Informações técnicas adicionais:"
 
 #. translators: %s: message
-#: inc/lib/ai-builder/inc/assets/build/main.js:184
+#: inc/lib/ai-builder/inc/assets/build/main.js:185
 msgid "Error Message: %1$s"
 msgstr "Mensagem de Erro: %1$s"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:184
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:185
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Exit to Dashboard"
 msgstr "Sair para o Painel"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:184
+#: inc/lib/ai-builder/inc/assets/build/main.js:185
 msgid "This is the total usage quota"
 msgstr "Este é o total da cota de uso"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:184
+#: inc/lib/ai-builder/inc/assets/build/main.js:185
 msgid "This usage quota will reset monthly"
 msgstr "Esta cota de uso será redefinida mensalmente"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:184
+#: inc/lib/ai-builder/inc/assets/build/main.js:185
 msgid "This usage quota will reset daily"
 msgstr "Esta cota de uso será reiniciada diariamente"
 
 #. translators: Reset Type
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "This usage quota will reset %s"
 msgstr "Esta cota de uso será redefinida %s"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Plan Usage & Limit"
 msgstr "Uso e Limite do Plano"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Keep track and monitor how you allocate and use resources in your existing plan."
 msgstr "Mantenha o controle e monitore como você aloca e utiliza recursos no seu plano atual."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Plan"
 msgstr "Plano"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Manage Plan"
 msgstr "Gerenciar Plano"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Staging Sites"
 msgstr "Sites de Teste"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "AI Website Generations"
 msgstr "Gerações de Sites de IA"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Blueprint Sites"
 msgstr "Sites de Blueprint"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Disk Space Utilized"
 msgstr "Espaço em Disco Utilizado"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Team members"
 msgstr "Membros da equipe"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Upgrade Now"
 msgstr "Atualize agora"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "5 AI sites per day"
 msgstr "5 sites de IA por dia"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "20,000 AI Credits"
 msgstr "20.000 Créditos de IA"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Premium designs"
 msgstr "Designs premium"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "5 Blueprint Sites"
 msgstr "5 Sites de Blueprint"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "10 AI sites per day"
 msgstr "10 sites de IA por dia"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "100,000 AI Credits"
 msgstr "100.000 Créditos de IA"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "10 Blueprint Sites"
 msgstr "10 Sites de Blueprint"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:187
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Great Start! Congratulations.."
 msgstr "Ótimo começo! Parabéns.."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Block Editor"
 msgstr "Editor de Blocos"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "AI Website Builder"
 msgstr "Criador de Sites com IA"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Next"
 msgstr "Próximo"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Skip Step"
 msgstr "Pular Etapa"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Search"
 msgstr "Pesquisar"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Nothing found"
 msgstr "Nada encontrado"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "The website will be in:"
 msgstr "O site estará em:"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Type to search"
 msgstr "Digite para pesquisar"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "You've almost reached AI site-building limit."
 msgstr "Você quase atingiu o limite de criação de sites de IA."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Upgrade with add-ons to unlock more."
 msgstr "Faça upgrade com complementos para desbloquear mais."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Buy Add-ons"
 msgstr "Comprar complementos"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Use this"
 msgstr "Use isto"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
-#: inc/lib/ai-builder/inc/assets/build/main.js:203
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:204
 msgid "Improve Using AI"
 msgstr "Melhore usando IA"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Add More Business Details"
 msgstr "Adicionar mais detalhes do negócio"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "The business details provided are not enough to create the website content. Please describe your business with more details, or use AI to write it for you."
 msgstr "Os detalhes do negócio fornecidos não são suficientes para criar o conteúdo do site. Por favor, descreva seu negócio com mais detalhes ou use a IA para escrevê-lo para você."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "A good business description is:"
 msgstr "Uma boa descrição de negócios é:"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "I'll Write by Myself"
 msgstr "Eu vou escrever por mim mesmo"
 
 #. translators: %s: social media name
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Enter your %s account URL"
 msgstr "Insira o URL da sua conta %s"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Enter your Google Business URL"
 msgstr "Insira o URL do seu Google Business"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Enter your Yelp business URL"
 msgstr "Insira o URL do seu negócio no Yelp"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Enter your account URL"
 msgstr "Insira o URL da sua conta"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "Facebook"
 msgstr "Facebook"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "Twitter"
 msgstr "Twitter"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "Instagram"
 msgstr "Instagram"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "YouTube"
 msgstr "YouTube"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "Google My Business"
 msgstr "Google Meu Negócio"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "Yelp"
 msgstr "Yelp"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Social Media"
 msgstr "Mídia Social"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Please enter a full URL. Eg. https://twitter.com/abcd, https://instagram.com/abcd, https://facebook.com/abcd"
 msgstr "Por favor, insira um URL completo. Ex.: https://twitter.com/abcd, https://instagram.com/abcd, https://facebook.com/abcd"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "This might not be a valid URL."
 msgstr "Este pode não ser um URL válido."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Upload images"
 msgstr "Carregar imagens"
 
 #. translators: %s: file name
-#: inc/lib/ai-builder/inc/assets/build/main.js:192
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:193
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Invalid file name! Please avoid special characters. (%s)"
 msgstr "Nome de arquivo inválido! Por favor, evite caracteres especiais. (%s)"
 
 #. translators: %s: Option number
-#: inc/lib/ai-builder/inc/assets/build/main.js:193
+#: inc/lib/ai-builder/inc/assets/build/main.js:194
 msgid "Option %s"
 msgstr "Opção %s"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:193
+#: inc/lib/ai-builder/inc/assets/build/main.js:194
 msgid "Open Design in New Tab"
 msgstr "Abrir Design em Nova Aba"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:193
+#: inc/lib/ai-builder/inc/assets/build/main.js:194
 msgid "E-Commerce"
 msgstr "Comércio Eletrônico"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:193
+#: inc/lib/ai-builder/inc/assets/build/main.js:194
 msgid "Pages included:"
 msgstr "Páginas incluídas:"
 
 #. translators: %s: Page count
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Page count: %s"
 msgstr "Contagem de páginas: %s"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Generating preview…"
 msgstr "Gerando visualização…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "All orientations"
 msgstr "Todas as orientações"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/zipwp-images/dist/main.js:1
 msgid "Landscape"
 msgstr "Paisagem"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/zipwp-images/dist/main.js:1
 msgid "Portrait"
 msgstr "Retrato"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Search Results"
 msgstr "Resultados da Pesquisa"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Upload Your Images"
 msgstr "Carregue suas imagens"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Selected Images"
 msgstr "Imagens Selecionadas"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Select features"
 msgstr "Selecionar recursos"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Select the features you want on this website"
 msgstr "Selecione os recursos que deseja neste site"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Something went wrong. Please try again later."
 msgstr "Algo deu errado. Por favor, tente novamente mais tarde."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Skip & Start Building"
 msgstr "Pular e começar a construir"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Importing Content…"
 msgstr "Importando conteúdo…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "Fetching related demo failed."
 msgstr "Falha ao buscar a demonstração relacionada."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "Astra Theme Installed."
 msgstr "Tema Astra Instalado."
@@ -2414,714 +2410,704 @@ msgstr "Tema Astra Instalado."
 msgid "Astra theme installation failed."
 msgstr "Falha na instalação do tema Astra."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "Installing Astra Theme…"
 msgstr "Instalando o tema Astra…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Oops.. Something went wrong"
 msgstr "Ops.. Algo deu errado"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "What happened?"
 msgstr "O que aconteceu?"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Importing site content has failed. The import process was interrupted."
 msgstr "A importação do conteúdo do site falhou. O processo de importação foi interrompido."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Additional technical information from console:"
 msgstr "Informações técnicas adicionais do console:"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Click here to try again"
 msgstr "Clique aqui para tentar novamente"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Double-checking for grammar and spelling errors…"
 msgstr "Verificando novamente erros de gramática e ortografia…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Finalizing setup and configurations…"
 msgstr "Finalizando a configuração e as configurações…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Crossing the t's and dotting the i's…"
 msgstr "Cruzando os t's e pontuando os i's…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Reviewing for any last-minute tweaks…"
 msgstr "Revisando para quaisquer ajustes de última hora…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Almost there! Just a few more finishing touches…"
 msgstr "Quase lá! Só mais alguns retoques finais…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Your website is almost ready."
 msgstr "O seu site está quase pronto."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "It's taking longer than usual. Please bear with us!"
 msgstr "Está demorando mais do que o habitual. Por favor, tenha paciência conosco!"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Building a website has never been this easy!"
 msgstr "Criar um site nunca foi tão fácil!"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Here is how the AI Website Builder works:"
 msgstr "Aqui está como o Construtor de Sites de IA funciona:"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Create a free account on ZipWP platform."
 msgstr "Crie uma conta gratuita na plataforma ZipWP."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Describe your dream website in your own words."
 msgstr "Descreva o seu site dos sonhos com suas próprias palavras."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Watch as AI crafts your WordPress website instantly."
 msgstr "Veja como a IA cria seu site WordPress instantaneamente."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Refine the website with an easy drag & drop builder."
 msgstr "Refine o site com um construtor fácil de arrastar e soltar."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Launch."
 msgstr "Lançamento."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Let's Get Started. It's Free"
 msgstr "Vamos começar. É grátis"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Let's build your website!"
 msgstr "Vamos construir o seu site!"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Please share some basic details of the website to get started."
 msgstr "Por favor, compartilhe alguns detalhes básicos do site para começar."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Name of the website:"
 msgstr "Nome do site:"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Enter name or title of the website"
 msgstr "Insira o nome ou título do site"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Name is required"
 msgstr "Nome é obrigatório"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "This website is for:"
 msgstr "Este site é para:"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Let’s Start"
 msgstr "Vamos começar"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Name, language & type"
 msgstr "Nome, idioma e tipo"
 
 #. translators: %s: business name
-#: inc/lib/ai-builder/inc/assets/build/main.js:195
+#: inc/lib/ai-builder/inc/assets/build/main.js:196
 msgid "What is %s? Please describe the business."
 msgstr "O que é %s? Por favor, descreva o negócio."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:195
+#: inc/lib/ai-builder/inc/assets/build/main.js:196
 msgid "Please be as descriptive as you can. Share details such as services, products, goals, etc."
 msgstr "Por favor, seja o mais descritivo possível. Compartilhe detalhes como serviços, produtos, objetivos, etc."
 
 #. translators: %s: person name
-#: inc/lib/ai-builder/inc/assets/build/main.js:196
+#: inc/lib/ai-builder/inc/assets/build/main.js:197
 msgid "Who is %s? Tell us more about the person."
 msgstr "Quem é %s? Conte-nos mais sobre a pessoa."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:196
+#: inc/lib/ai-builder/inc/assets/build/main.js:197
 msgid "Please be as descriptive as you can. Share details such as what they do, their expertise, offerings, etc."
 msgstr "Por favor, seja o mais descritivo possível. Compartilhe detalhes como o que eles fazem, sua expertise, ofertas, etc."
 
 #. translators: %s: organisation name
-#: inc/lib/ai-builder/inc/assets/build/main.js:197
+#: inc/lib/ai-builder/inc/assets/build/main.js:198
 msgid "What is %s? Please describe the organisation."
 msgstr "O que é %s? Por favor, descreva a organização."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:197
+#: inc/lib/ai-builder/inc/assets/build/main.js:198
 msgid "Please be as descriptive as you can. Share details such as services, programs, mission, vision, etc."
 msgstr "Por favor, seja o mais descritivo possível. Compartilhe detalhes como serviços, programas, missão, visão, etc."
 
 #. translators: %s: restaurant name
-#: inc/lib/ai-builder/inc/assets/build/main.js:198
+#: inc/lib/ai-builder/inc/assets/build/main.js:199
 msgid "What is %s? Tell us more about the restaurant."
 msgstr "O que é %s? Conte-nos mais sobre o restaurante."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:198
+#: inc/lib/ai-builder/inc/assets/build/main.js:199
 msgid "Please be as descriptive as you can. Share details such as a brief about the restaurant, specialty, menu, etc."
 msgstr "Por favor, seja o mais descritivo possível. Compartilhe detalhes como uma breve descrição do restaurante, especialidade, cardápio, etc."
 
 #. translators: %s: product name
-#: inc/lib/ai-builder/inc/assets/build/main.js:199
+#: inc/lib/ai-builder/inc/assets/build/main.js:200
 msgid "What is %s? Share more details about the product."
 msgstr "O que é %s? Compartilhe mais detalhes sobre o produto."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:199
-#: inc/lib/ai-builder/inc/assets/build/main.js:201
+#: inc/lib/ai-builder/inc/assets/build/main.js:200
+#: inc/lib/ai-builder/inc/assets/build/main.js:202
 msgid "Please be as descriptive as you can. Share details such as a brief about the product, features, some USPs, etc."
 msgstr "Por favor, seja o mais descritivo possível. Compartilhe detalhes como uma breve descrição do produto, características, alguns diferenciais, etc."
 
 #. translators: %s: event name
-#: inc/lib/ai-builder/inc/assets/build/main.js:200
+#: inc/lib/ai-builder/inc/assets/build/main.js:201
 msgid "Tell us more about %s."
 msgstr "Conte-nos mais sobre %s."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:200
+#: inc/lib/ai-builder/inc/assets/build/main.js:201
 msgid "Please be as descriptive as you can. Share details such as Event information date, venue, some highlights, etc."
 msgstr "Por favor, seja o mais descritivo possível. Compartilhe detalhes como informações sobre o evento, data, local, alguns destaques, etc."
 
 #. translators: %s: landing page name
-#: inc/lib/ai-builder/inc/assets/build/main.js:201
+#: inc/lib/ai-builder/inc/assets/build/main.js:202
 msgid "Share more details about %s."
 msgstr "Compartilhe mais detalhes sobre %s."
 
 #. translators: %s: medical facility name
-#: inc/lib/ai-builder/inc/assets/build/main.js:202
+#: inc/lib/ai-builder/inc/assets/build/main.js:203
 msgid "Tell us more about the %s."
 msgstr "Conte-nos mais sobre o %s."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:202
+#: inc/lib/ai-builder/inc/assets/build/main.js:203
 msgid "Please be as descriptive as you can. Share details such as treatments, procedures, facilities, etc."
 msgstr "Por favor, seja o mais descritivo possível. Compartilhe detalhes como tratamentos, procedimentos, instalações, etc."
 
 #. translators: %s: entity name
-#: inc/lib/ai-builder/inc/assets/build/main.js:203
+#: inc/lib/ai-builder/inc/assets/build/main.js:204
 msgid "Please describe %s in a few words."
 msgstr "Por favor, descreva %s em poucas palavras."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:203
+#: inc/lib/ai-builder/inc/assets/build/main.js:204
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "The best way to describe anything is by answering a few WH questions. Who, What, Where, Why, When, etc."
 msgstr "A melhor maneira de descrever qualquer coisa é respondendo a algumas perguntas WH. Quem, O quê, Onde, Por quê, Quando, etc."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:203
+#: inc/lib/ai-builder/inc/assets/build/main.js:204
 msgid "Characters: "
 msgstr "Caracteres:"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:203
+#: inc/lib/ai-builder/inc/assets/build/main.js:204
 msgid "E.g. Mantra Minds is a yoga studio located in Chino Hills, California. The studio offers a variety of classes such as Hatha yoga, Vinyasa flow, and Restorative yoga. The studio is led by Jane, an experienced and certified yoga instructor with over 10 years of teaching expertise. The welcoming atmosphere and personalized Jane make it a favorite among yoga enthusiasts in the area."
 msgstr "Por exemplo, a Mantra Minds é um estúdio de yoga localizado em Chino Hills, Califórnia. O estúdio oferece uma variedade de aulas, como Hatha yoga, Vinyasa flow e yoga restaurativa. O estúdio é liderado por Jane, uma instrutora de yoga experiente e certificada com mais de 10 anos de experiência em ensino. A atmosfera acolhedora e o toque pessoal de Jane fazem dele um favorito entre os entusiastas de yoga na área."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:203
+#: inc/lib/ai-builder/inc/assets/build/main.js:204
 msgid "Write Using AI"
 msgstr "Escrever Usando IA"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:203
+#: inc/lib/ai-builder/inc/assets/build/main.js:204
 msgid "Describe"
 msgstr "Descrever"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:203
+#: inc/lib/ai-builder/inc/assets/build/main.js:204
 msgid "Some details please"
 msgstr "Alguns detalhes, por favor"
 
 #. translators: %s: Business name.
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "How can people get in touch with %1$s?"
 msgstr "Como as pessoas podem entrar em contato com %1$s?"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "Please provide the contact information below. These will be used on the website."
 msgstr "Por favor, forneça as informações de contato abaixo. Estas serão usadas no site."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "Email"
 msgstr "Email"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "Your email"
 msgstr "Seu e-mail"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Please enter a valid email"
 msgstr "Por favor, insira um e-mail válido"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "Phone Number"
 msgstr "Número de Telefone"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "Your phone number"
 msgstr "O seu número de telefone"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "Address"
 msgstr "Endereço"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "Contact"
 msgstr "Contato"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:206
+#: inc/lib/ai-builder/inc/assets/build/main.js:207
 msgid "How can people get in touch"
 msgstr "Como as pessoas podem entrar em contato"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "You can only upload 20 images at once"
 msgstr "Você só pode enviar 20 imagens de uma vez"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Select the Images"
 msgstr "Selecione as Imagens"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Add more relevant keywords…"
 msgstr "Adicione mais palavras-chave relevantes…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Suggested Keywords"
 msgstr "Palavras-chave sugeridas"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
 #: inc/lib/gutenberg-templates/dist/main.js:2
 #: inc/lib/zipwp-images/dist/main.js:1
 msgid "Clear"
 msgstr "Claro"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "or drop your images here (Max 20)"
 msgstr "ou solte suas imagens aqui (Máximo 20)"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "PNG, JPG, JPEG"
 msgstr "PNG, JPG, JPEG"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Max size: 5 MB per file"
 msgstr "Tamanho máximo: 5 MB por arquivo"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "You have not selected any images yet."
 msgstr "Você ainda não selecionou nenhuma imagem."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "We couldn't find anything with your keyword."
 msgstr "Não conseguimos encontrar nada com a sua palavra-chave."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 #: inc/lib/zipwp-images/dist/main.js:4
 msgid "Try to refine your search."
 msgstr "Tente refinar sua pesquisa."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Find the perfect images for your website by entering a keyword or selecting from the suggested options."
 msgstr "Encontre as imagens perfeitas para o seu site inserindo uma palavra-chave ou selecionando entre as opções sugeridas."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "End of the search results"
 msgstr "Fim dos resultados da pesquisa"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Save & Exit"
 msgstr "Salvar e Sair"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Images"
 msgstr "Imagens"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Select relevant images as needed"
 msgstr "Selecione as imagens relevantes conforme necessário"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Choose the Design"
 msgstr "Escolha o Design"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Add a keyword"
 msgstr "Adicionar uma palavra-chave"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Error while fetching templates"
 msgstr "Erro ao buscar modelos"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Load More Designs"
 msgstr "Carregar Mais Designs"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Design"
 msgstr "Design"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Choose a structure for your website"
 msgstr "Escolha uma estrutura para o seu site"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Features"
 msgstr "Recursos"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
 msgid "Select features as you need"
 msgstr "Selecione os recursos conforme necessário"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting posts."
 msgstr "Redefinindo postagens."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting posts failed."
 msgstr "Falha ao redefinir as postagens."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Taking settings backup."
 msgstr "Fazendo backup das configurações."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Taking settings backup failed."
 msgstr "Falha ao fazer backup das configurações."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting customizer."
 msgstr "Redefinindo personalizador."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting customizer failed."
 msgstr "Falha ao redefinir o personalizador."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting site options."
 msgstr "Redefinindo as opções do site."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting site options Failed."
 msgstr "Falha ao redefinir as opções do site."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting widgets."
 msgstr "Redefinindo widgets."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting widgets JSON parse failed."
 msgstr "Falha ao redefinir a análise JSON dos widgets."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting widgets failed."
 msgstr "Falha ao redefinir os widgets."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting terms and forms."
 msgstr "Redefinindo termos e formulários."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting terms and forms failed."
 msgstr "Falha ao redefinir termos e formulários."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Gathering posts for deletions."
 msgstr "Reunindo postagens para exclusão."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting posts done."
 msgstr "Redefinição de postagens concluída."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:207
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Importing Site Content Failed. - Import Process Interrupted"
 msgstr "Falha ao importar o conteúdo do site. - Processo de importação interrompido"
 
 #. translators: Response importMessage
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
 msgid "Importing - %1$s"
 msgstr "Importando - %1$s"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
 msgid "Are you sure you want to cancel the site import process?"
 msgstr "Tem certeza de que deseja cancelar o processo de importação do site?"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Retrying Import."
 msgstr "Repetindo a importação."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Preparing your site for import…"
 msgstr "Preparando seu site para importação…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Preparing the site…"
 msgstr "Preparando o site…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Please wait a moment…"
 msgstr "Por favor, aguarde um momento…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Failed to create website"
 msgstr "Falha ao criar o site"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "The website is created successfully!"
 msgstr "O site foi criado com sucesso!"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
 msgid "Starting Import."
 msgstr "Iniciando importação."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Resetting site."
 msgstr "Reiniciando o site."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Reset for old website is done."
 msgstr "O reset para o site antigo está concluído."
 
 #. translators: %s: Image number.
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
 msgid "Downloading Image %s"
 msgstr "Baixando imagem %s"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
 msgid "Downloading images failed."
 msgstr "Falha ao baixar imagens."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing forms."
 msgstr "Importando formulários."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Customizer failed due to parse JSON error."
 msgstr "A importação do Customizador falhou devido a um erro de análise de JSON."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Customizer Failed."
 msgstr "Falha ao importar o Customizador."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Spectra Settings."
 msgstr "Importando configurações de espectro."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Spectra Settings failed due to parse JSON error."
 msgstr "A importação das configurações de espectro falhou devido a um erro de análise de JSON."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Spectra Settings Failed."
 msgstr "Falha ao importar configurações de espectro."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Surecart Settings failed."
 msgstr "A importação das configurações do Surecart falhou."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Surecart Settings Failed."
 msgstr "Falha ao importar as configurações do Surecart."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Content."
 msgstr "Importando conteúdo do site."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:213
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+#: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
 msgid "Installing Required Plugins."
 msgstr "Instalando plugins necessários."
 
 #. translators: Plugin Name.
-#: inc/lib/ai-builder/inc/assets/build/main.js:216
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
+#: inc/lib/ai-builder/inc/assets/build/main.js:217
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
 msgid "%1$s plugin installed successfully."
 msgstr "Plugin %1$s instalado com sucesso."
 
 #. translators: Plugin Name.
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Could not install the plugin - %s"
 msgstr "Não foi possível instalar o plugin - %s"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Options."
 msgstr "Importando opções do site."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Options failed due to parse JSON error."
 msgstr "A importação das opções do site falhou devido a um erro de análise de JSON."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Options Failed."
 msgstr "Falha ao importar opções do site."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Widgets."
 msgstr "Importando Widgets."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Widgets failed due to parse JSON error."
 msgstr "A importação de Widgets falhou devido a um erro de análise de JSON."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Widgets Failed."
 msgstr "Falha na importação de widgets."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
 msgid "Processing content for pages."
 msgstr "Processando conteúdo para páginas."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-msgid "Gutenberg batch failed."
-msgstr "O lote Gutenberg falhou."
-
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
-msgid "Gutenberg Batch Failed."
-msgstr "Falha no Lote Gutenberg."
-
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
 msgid "Processing images."
 msgstr "Processando imagens."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
 msgid "Image processing failed."
 msgstr "O processamento de imagem falhou."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
 msgid "Final finishing."
 msgstr "Acabamento final."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
 msgid "Final finishing failed due to parse JSON error."
 msgstr "Falha na finalização devido a erro de análise de JSON."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:219
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
 msgid "Final finishing Failed."
 msgstr "Acabamento final falhou."
 
 #. translators: Plugin Name.
-#: inc/lib/ai-builder/inc/assets/build/main.js:222
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+#: inc/lib/ai-builder/inc/assets/build/main.js:223
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:162
 msgid "Activating %1$s plugin."
 msgstr "Ativando o plugin %1$s."
 
 #. translators: Plugin Name.
-#: inc/lib/ai-builder/inc/assets/build/main.js:225
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:162
+#: inc/lib/ai-builder/inc/assets/build/main.js:226
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
 msgid "%1$s activated."
 msgstr "%1$s ativado."
 
 #. translators: Plugin name.
-#: inc/lib/ai-builder/inc/assets/build/main.js:228
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/ai-builder/inc/assets/build/main.js:229
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:168
 msgid "JSON_Error: Could not activate the required plugin - %1$s."
 msgstr "Erro_JSON: Não foi possível ativar o plugin necessário - %1$s."
 
 #. translators: Support article URL.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:168
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:171
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "<a href=\"%1$s\">Read article</a> to resolve the issue and continue importing template."
 msgstr "<a href=\"%1$s\">Leia o artigo</a> para resolver o problema e continuar importando o modelo."
 
 #. translators: Plugin name.
-#: inc/lib/ai-builder/inc/assets/build/main.js:234
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:171
+#: inc/lib/ai-builder/inc/assets/build/main.js:235
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
 msgid "Could not activate the required plugin - %1$s."
 msgstr "Não foi possível ativar o plugin necessário - %1$s."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:237
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "We are building your website…"
 msgstr "Estamos construindo seu site…"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:237
+#: inc/lib/ai-builder/inc/assets/build/main.js:238
 msgid "Migrating"
 msgstr "Migrando"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:237
 #: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "Done"
 msgstr "Concluído"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:237
+#: inc/lib/ai-builder/inc/assets/build/main.js:238
 msgid "Your website is ready!"
 msgstr "O seu site está pronto!"
 
 #. translators: %s: line break
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "Woohoo, your website %1$s is ready!"
 msgstr "Uhu, seu site %1$s está pronto!"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "You did it! Your brand new website is all set to shine online."
 msgstr "Você conseguiu! Seu novo site está pronto para brilhar online."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "See Your Website"
 msgstr "Veja o Seu Site"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Visit Dashboard"
 msgstr "Visitar Painel"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "Congratulations! Your website is ready!"
 msgstr "Parabéns! Seu site está pronto!"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "The requested URL was not found."
 msgstr "A URL solicitada não foi encontrada."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:238
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "The URL may have been typed incorrectly. Or it might be a broken or outdated link."
 msgstr "A URL pode ter sido digitada incorretamente. Ou pode ser um link quebrado ou desatualizado."
 
@@ -3248,7 +3234,7 @@ msgid "Are you sure you want to cancel the content generation process?"
 msgstr "Tem certeza de que deseja cancelar o processo de geração de conteúdo?"
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Syncing"
 msgstr "Sincronizando"
 
@@ -3301,7 +3287,7 @@ msgid "Skip & Import \"%s\" Page"
 msgstr "Pular e Importar a Página \"%s\""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Access this template and all others with Essentials & Business Toolkit package starting at just $79."
 msgstr "Acesse este modelo e todos os outros com o pacote Essentials & Business Toolkit a partir de apenas $79."
 
@@ -3310,7 +3296,7 @@ msgid "Please Enter your Licence Key"
 msgstr "Por favor, insira sua chave de licença"
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "License key"
 msgstr "Chave de licença"
 
@@ -3333,7 +3319,7 @@ msgid "Live Preview"
 msgstr "Pré-visualização ao vivo"
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Get Access"
 msgstr "Obter Acesso"
 
@@ -3542,319 +3528,320 @@ msgstr "Outros Modelos Iniciais sugeridos"
 msgid "My Favorite"
 msgstr "Meu Favorito"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Library refreshed successfully"
 msgstr "Biblioteca atualizada com sucesso"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Library refreshed failed!"
 msgstr "Falha ao atualizar a biblioteca!"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Selected Template:"
 msgstr "Modelo Selecionado:"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "SureCart"
 msgstr "SureCart"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Choose eCommerce Platform"
 msgstr "Escolha a Plataforma de Comércio Eletrônico"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Choose your preferred e-Commerce platform. Based on your selection, you will receive the account setup and cart options."
 msgstr "Escolha sua plataforma de e-Commerce preferida. Com base na sua seleção, você receberá as opções de configuração de conta e carrinho."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Skip & Continue"
 msgstr "Pular e Continuar"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Please Enter License Key"
 msgstr "Por favor, insira a chave de licença"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "1. Installing required theme, plugins, forms, etc"
 msgstr "1. Instalando o tema necessário, plugins, formulários, etc"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "2. Importing pages, menus, posts, etc"
 msgstr "2. Importando páginas, menus, posts, etc"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "3. Setting up customizer settings and the site settings"
 msgstr "3. Configurando as configurações do personalizador e as configurações do site"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "4. Finalizing last few settings"
 msgstr "4. Finalizando as últimas configurações"
 
 #. translators: %1$s Time taken %2$s Time Type %3$s Website Url.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:135
 msgid "Your Website is ready and it took just %1$s %2$s to build."
 msgstr "Seu site está pronto e levou apenas %1$s %2$s para construir."
 
 #. translators: %1$s Time taken %2$s Time Type %3$s theme name.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:135
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
 msgid "I just built my website in %1$s %2$s with Starter Templates by %3$s. Can’t believe how easy it was!!! 😍"
 msgstr "Acabei de construir meu site em %1$s %2$s com Starter Templates por %3$s. Não consigo acreditar como foi fácil!!! 😍"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:135
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
 msgid "Your Website is ready. It took just 25 seconds to build it."
 msgstr "Seu site está pronto. Levou apenas 25 segundos para construí-lo."
 
 #. translators: %1$s theme name.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "I just built my website with Starter Templates by %1$s in minutes. Can't believe how easy it is! 😍"
 msgstr "Acabei de construir meu site com os Modelos Iniciais por %1$s em minutos. Não consigo acreditar como é fácil! 😍"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Tweet this"
 msgstr "Tweet isto"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "View Your Website"
 msgstr "Veja o seu site"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Still no luck? Other potential solution:"
 msgstr "Ainda sem sorte? Outra solução potencial:"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "What went wrong?"
 msgstr "O que deu errado?"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "More technical information from console:"
 msgstr "Mais informações técnicas do console:"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Click here and we’ll try again"
 msgstr "Clique aqui e tentaremos novamente"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Please report this error&nbsp;"
 msgstr "Por favor, reporte este erro&nbsp;"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "&nbsp;so we can fix it."
 msgstr "&nbsp;para que possamos consertá-lo."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Tell us a little bit about yourself"
 msgstr "Conte-nos um pouco sobre você"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Your First Name"
 msgstr "Seu Primeiro Nome"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Your Work Email"
 msgstr "Seu e-mail de trabalho"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "I am…"
 msgstr "Eu sou…"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Beginner"
 msgstr "Iniciante"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Intermediate"
 msgstr "Intermediário"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Expert"
 msgstr "Especialista"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "I am building website for…"
 msgstr "Estou construindo um site para…"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Myself/My Company"
 msgstr "Eu mesmo/Minha Empresa"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "My Client"
 msgstr "Meu Cliente"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Advanced Options"
 msgstr "Opções Avançadas"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Install & Activate Astra Theme"
 msgstr "Instalar e ativar o tema Astra"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "To import the site in the original format, you would need the Astra theme activated. You can import it with any other theme, but the site might lose some of the design settings and look a bit different."
 msgstr "Para importar o site no formato original, você precisará do tema Astra ativado. Você pode importá-lo com qualquer outro tema, mas o site pode perder algumas configurações de design e parecer um pouco diferente."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Share Non-Sensitive Data"
 msgstr "Compartilhar Dados Não Sensíveis"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Help our developers build better templates and products for you by sharing anonymous and non-sensitive data about your website."
 msgstr "Ajude nossos desenvolvedores a criar melhores modelos e produtos para você, compartilhando dados anônimos e não sensíveis sobre o seu site."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Learn More"
 msgstr "Saiba Mais"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Select Page Builder"
 msgstr "Selecionar Construtor de Páginas"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Please choose your preferred page builder from the list below."
 msgstr "Por favor, escolha o seu construtor de páginas preferido da lista abaixo."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "What type of website are you building?"
 msgstr "Que tipo de site você está construindo?"
 
 #. translators: %1$s: search term.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
 msgid "Starter Templates for %1$s:"
 msgstr "Modelos iniciais para %1$s:"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
 msgid "Get unlimited access to all Premium Starter Templates and more, at a single low cost!"
 msgstr "Obtenha acesso ilimitado a todos os Modelos Iniciais Premium e mais, por um único custo baixo!"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
 msgid "Install & Activate"
 msgstr "Instalar e Ativar"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:144
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
 msgid "Activate"
 msgstr "Ativar"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Okay, just one last step…"
 msgstr "Ok, só mais um passo…"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Submit & Build My Website"
 msgstr "Enviar e Construir Meu Site"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Required plugins missing"
 msgstr "Plugins necessários ausentes"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Some required plugins could not be able to be installed/activated due to some limitations coming from this website’s hosting service provider."
 msgstr "Alguns plugins necessários não puderam ser instalados/ativados devido a algumas limitações do provedor de hospedagem deste site."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "We request you to please install/update the following plugins to proceed."
 msgstr "Solicitamos que, por favor, instale/atualize os seguintes plugins para prosseguir."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Required plugins -"
 msgstr "Plugins necessários -"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Start Importing"
 msgstr "Iniciar Importação"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "We're Almost There!"
 msgstr "Estamos quase lá!"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "The Starter Template you are trying to import requires a few plugins to be installed and activated. Your current PHP version does not match the minimum requirement for these plugins."
 msgstr "O modelo inicial que você está tentando importar requer a instalação e ativação de alguns plugins. Sua versão atual do PHP não atende ao requisito mínimo para esses plugins."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "You're close to importing the template. To complete the process, please clear the following conditions."
 msgstr "Você está perto de importar o modelo. Para concluir o processo, por favor, limpe as seguintes condições."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Skip & Start Importing"
 msgstr "Pular e começar a importar"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "The import process was interrupted due to the lack of file-system permissions from your host. It is required to import images, XML files, and more required for the template to work."
 msgstr "O processo de importação foi interrompido devido à falta de permissões do sistema de arquivos do seu host. É necessário importar imagens, arquivos XML e mais para que o modelo funcione."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Current file-system permissions:"
 msgstr "Permissões atuais do sistema de arquivos:"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Read Permissions:"
 msgstr "Permissões de Leitura:"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Write Permissions:"
 msgstr "Permissões de Escrita:"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "WP_Filesystem Permissions:"
 msgstr "Permissões do WP_Filesystem:"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Reseting site."
 msgstr "Reiniciando o site."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing CartFlows flows."
 msgstr "Importando fluxos do CartFlows."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing CartFlows flows failed due to parse JSON error."
 msgstr "A importação dos fluxos do CartFlows falhou devido a um erro de análise de JSON."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing CartFlows flows Failed."
 msgstr "Falha ao importar os fluxos do CartFlows."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing forms failed due to parse JSON error."
 msgstr "A importação de formulários falhou devido a um erro de análise de JSON."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing forms Failed."
 msgstr "Falha ao importar formulários."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "The XML URL for the site content is empty."
 msgstr "A URL XML para o conteúdo do site está vazia."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Content Failed"
 msgstr "Falha na Importação do Conteúdo do Site"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Content failed due to parse JSON error."
 msgstr "A importação do conteúdo do site falhou devido a um erro de análise de JSON."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Content Failed."
 msgstr "Falha ao importar o conteúdo do site."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Final finishings."
 msgstr "Acabamentos finais."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Final finishings failed due to parse JSON error."
 msgstr "Os acabamentos finais falharam devido a um erro de análise de JSON."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Final finishings Failed."
 msgstr "Acabamentos finais falharam."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Congratulations"
 msgstr "Parabéns"
 
@@ -3862,167 +3849,143 @@ msgstr "Parabéns"
 msgid "Hot!"
 msgstr "Quente!"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Experience the future of website building. We offer AI features powered by ZipWP to help you build your website 10x faster."
 msgstr "Experimente o futuro da criação de sites. Oferecemos recursos de IA impulsionados pelo ZipWP para ajudá-lo a construir seu site 10 vezes mais rápido."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "What's New?"
 msgstr "O que há de novo?"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "What's New"
 msgstr "O que há de novo"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Please enter your licence key."
 msgstr "Por favor, insira a sua chave de licença."
 
 #. translators: %1$s Opening anchor tag %2$s Closing anchor tag.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
 msgid "If you have already purchased the Essential or Business Toolkit, please install the premium version of the Starter Templates plugin from our %1$sstore%2$s."
 msgstr "Se você já comprou o Essential ou Business Toolkit, por favor, instale a versão premium do plugin Starter Templates da nossa %1$sloja%2$s."
 
 #. translators: %1$s Opening anchor tag %2$s Closing anchor tag.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Need help? feel free to get in touch with our %1$ssupport team%2$s."
 msgstr "Precisa de ajuda? Sinta-se à vontade para entrar em contato com nossa %1$sequipe de suporte%2$s."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Premium Template"
 msgstr "Modelo Premium"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "You are currently using the Free version."
 msgstr "Você está atualmente usando a versão gratuita."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Get your key here"
 msgstr "Obtenha sua chave aqui"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Need help?"
 msgstr "Precisa de ajuda?"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Already purchased?"
 msgstr "Já comprou?"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Customize"
 msgstr "Personalizar"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:129
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Add your own logo, change color and font."
 msgstr "Adicione seu próprio logotipo, altere a cor e a fonte."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "It looks like you already have a website created with Starter Templates. Check this box to keep your existing content and images."
 msgstr "Parece que você já tem um site criado com Modelos Iniciais. Marque esta caixa para manter seu conteúdo e imagens existentes."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "Keep existing data!"
 msgstr "Mantenha os dados existentes!"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "This will overwrite your site settings and add new content. You might want to backup your site before proceeding."
 msgstr "Isso substituirá as configurações do seu site e adicionará novo conteúdo. Você pode querer fazer um backup do seu site antes de prosseguir."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:138
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:141
 msgid "I understand, let's go!"
 msgstr "Entendo, vamos lá!"
 
 #. translators: %1$s: team name, %2$s: plan name
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:139
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:142
 msgid "Your current active organization is %1$s, which is on the %2$s plan."
 msgstr "Sua organização ativa atual é %1$s, que está no plano %2$s."
 
 #. translators: %s: plan name
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:142
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:145
 msgid "You have reached the maximum number of sites allowed to be created on %s plan."
 msgstr "Você atingiu o número máximo de sites permitidos para serem criados no plano %s."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Skip this step"
 msgstr "Pule esta etapa"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "How would you like to build your website?"
 msgstr "Como você gostaria de construir seu site?"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Classic Starter Templates"
 msgstr "Modelos Clássicos de Início"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Begin the website-building process with our extensive library of professionally designed templates tailored to meet your requirements."
 msgstr "Comece o processo de construção do site com nossa extensa biblioteca de modelos projetados profissionalmente, adaptados para atender às suas necessidades."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:143
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Build with Templates"
 msgstr "Construir com Modelos"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Page Builder"
 msgstr "Construtor de Páginas"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Design pages with visual website builder"
 msgstr "Crie páginas com o construtor visual de sites"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Contact Form"
 msgstr "Formulário de Contato"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Allow your visitors to get in touch with you"
 msgstr "Permita que seus visitantes entrem em contato com você"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "eCommerce"
 msgstr "Comércio eletrônico"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Sell your products online"
 msgstr "Venda seus produtos online"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
-msgid "Donations"
-msgstr "Doações"
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
-msgid "Collect donations online from your website"
-msgstr "Recolha doações online a partir do seu site"
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Automation & Integrations"
 msgstr "Automação e Integrações"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Automate your website & tasks"
 msgstr "Automatize seu site e tarefas"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
-msgid "Sales Funnels"
-msgstr "Funis de Vendas"
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
-msgid "Boost your sales & maximize your profits"
-msgstr "Aumente suas vendas e maximize seus lucros"
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
-msgid "Video Player"
-msgstr "Reprodutor de Vídeo"
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
-msgid "Showcase your videos on your website"
-msgstr "Exiba seus vídeos no seu site"
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Free Live Chat"
 msgstr "Chat ao Vivo Gratuito"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Connect with your website visitors for free"
 msgstr "Conecte-se com os visitantes do seu site gratuitamente"
 
@@ -4109,9 +4072,7 @@ msgid "Get more Credits"
 msgstr "Obtenha mais Créditos"
 
 #. translators: %s: number of words
-#. translators: %s the total amount of credits to this account, with comma separators.
 #: inc/lib/zip-ai/admin/dashboard-app/build/dashboard-app.js:3
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:13
 msgid "of %s"
 msgstr "de %s"
 
@@ -4434,7 +4395,7 @@ msgid "Change tone to %s."
 msgstr "Altere o tom para %s."
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:15
+#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
 msgid "Rephrase"
 msgstr "Reformular"
 
@@ -4443,17 +4404,17 @@ msgid "Draft with AI"
 msgstr "Rascunho com IA"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:15
+#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
 msgid "Fix Grammar"
 msgstr "Corrigir gramática"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:15
+#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
 msgid "Make Longer"
 msgstr "Faça mais longo"
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:2
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:15
+#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
 msgid "Make Shorter"
 msgstr "Faça mais curto"
 
@@ -4550,17 +4511,16 @@ msgid "Hi there! I'm here to assist you."
 msgstr "Olá! Estou aqui para ajudá-lo."
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:15
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:16
+#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:12
 msgid "AI Assistant"
 msgstr "Assistente de IA"
 
 #. translators: %s: lastUsedTone label
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:16
+#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:12
 msgid "Change Tone to %s"
 msgstr "Alterar tom para %s"
 
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:16
+#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:12
 msgid "Something Else"
 msgstr "Algo Mais"
 
@@ -4666,78 +4626,78 @@ msgid "Back to All Images"
 msgstr "Voltar para Todas as Imagens"
 
 #. translators: %s Anchor link to support URL.
-#: inc/classes/class-astra-sites.php:1837
+#: inc/classes/class-astra-sites.php:1946
 msgid "Please report this error%1$s here %2$s, so we can fix it."
 msgstr "Por favor, reporte este erro%1$s aqui %2$s, para que possamos corrigi-lo."
 
-#: inc/classes/class-astra-sites.php:2087
+#: inc/classes/class-astra-sites.php:2196
 msgid "Missing plugin installation permission"
 msgstr "Permissão de instalação de plugin ausente"
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2089
+#: inc/classes/class-astra-sites.php:2198
 msgid "You do not have permission to install the required plugin. You must have install permissions to proceed with the required plugin."
 msgstr "Você não tem permissão para instalar o plugin necessário. Você deve ter permissões de instalação para prosseguir com o plugin necessário."
 
-#: inc/classes/class-astra-sites.php:2092
+#: inc/classes/class-astra-sites.php:2201
 msgid "Missing plugin activation permission"
 msgstr "Permissão de ativação de plugin ausente"
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2094
+#: inc/classes/class-astra-sites.php:2203
 msgid "You do not have permission to activate the required plugin. You must have activate permissions to proceed with the required plugin."
 msgstr "Você não tem permissão para ativar o plugin necessário. Você deve ter permissões de ativação para prosseguir com o plugin necessário."
 
-#: inc/classes/class-astra-sites.php:2097
+#: inc/classes/class-astra-sites.php:2206
 msgid "Insufficient Memory Limit"
 msgstr "Limite de Memória Insuficiente"
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2099
+#: inc/classes/class-astra-sites.php:2208
 msgid "The memory limit of your site is below the recommended 256MB. While you can proceed, increasing the memory limit is advised for a seamless import experience."
 msgstr "O limite de memória do seu site está abaixo dos 256MB recomendados. Embora você possa prosseguir, é aconselhável aumentar o limite de memória para uma experiência de importação sem problemas."
 
 #. translators: %1$s: Number of AI sites used, %2$s: Current plan name, %3$s: Suggested Plan
-#: inc/lib/ai-builder/inc/assets/build/main.js:190
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "You've successfully generated %1$s AI sites with your %2$s account. Do much more with the %3$s Plan:"
 msgstr "Você gerou com sucesso %1$s sites de IA com sua conta %2$s. Faça muito mais com o Plano %3$s:"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Required plugins could not be verified."
 msgstr "Os plugins necessários não puderam ser verificados."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Astra theme activation failed."
 msgstr "A ativação do tema Astra falhou."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Theme installation failed."
 msgstr "A instalação do tema falhou."
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:194
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Failed to check File Permissions"
 msgstr "Falha ao verificar as permissões do arquivo"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Failed to save Site Logo"
 msgstr "Falha ao salvar o logotipo do site"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Failed to save Color Palletes"
 msgstr "Falha ao salvar Paletas de Cores"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Failed to save Typography"
 msgstr "Falha ao salvar Tipografia"
 
-#: inc/lib/ai-builder/inc/assets/build/main.js:210
+#: inc/lib/ai-builder/inc/assets/build/main.js:211
 msgid "Failed to save Site Language"
 msgstr "Falha ao salvar o idioma do site"
 
 #. translators: %1$s is the opening <a> tag with the URL, %2$s is the closing </a> tag.
 #. translators: %1$s is the opening <a> tag, %2$s is the closing </a> tag.
-#: inc/lib/ai-builder/inc/assets/build/main.js:231
-#: inc/lib/ai-builder/inc/assets/build/main.js:237
+#: inc/lib/ai-builder/inc/assets/build/main.js:232
+#: inc/lib/ai-builder/inc/assets/build/main.js:238
 msgid "%1$sRead article%2$s to resolve the issue and continue importing the template."
 msgstr "%1$sLeia o artigo%2$s para resolver o problema e continuar importando o modelo."
 
@@ -4785,19 +4745,19 @@ msgstr "Experimente o AI Builder"
 msgid "Maybe Later"
 msgstr "Talvez mais tarde"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Seamless all-in-one ecommerce platform for selling physical, digital, or subscription, products."
 msgstr "Plataforma de comércio eletrônico tudo-em-um perfeita para vender produtos físicos, digitais ou por assinatura."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Open source e-commerce plugin for WordPress."
 msgstr "Plugin de e-commerce de código aberto para WordPress."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Choose E-commerce template"
 msgstr "Escolha o modelo de E-commerce"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Recommended"
 msgstr "Recomendado"
 
@@ -4903,47 +4863,8 @@ msgid "Ask me about what you need."
 msgstr "Pergunte-me sobre o que você precisa."
 
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:13
-msgid "Login"
-msgstr "Entrar"
-
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
-msgid "Login to use the AI Assistant!"
-msgstr "Faça login para usar o Assistente de IA!"
-
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
-msgid "Credit Usage"
-msgstr "Uso de Crédito"
-
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
 msgid "Get More Credits"
 msgstr "Obtenha mais créditos"
-
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:13
-msgid "Logging in"
-msgstr "Iniciando sessão"
-
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:13
-msgid "Logged in"
-msgstr "Conectado"
-
-#. Translators: %1$s is the opening link tag, %2$s is the closing link tag.
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:15
-msgid "Continue logging in from %1$shere%2$s."
-msgstr "Continue a fazer login a partir de %1$saqui%2$s."
-
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:15
-msgid "Logged in!"
-msgstr "Conectado!"
-
-#: inc/lib/zip-ai/sidebar/build/sidebar-app.js:15
-msgid "Something went wrong, please login again."
-msgstr "Algo deu errado, por favor faça login novamente."
-
-#. translators: %s product name
-#: admin/bsf-analytics/class-bsf-analytics.php:228
-msgid "Want to help make %1s even more awesome? Allow us to collect non-sensitive diagnostic data and usage information. "
-msgstr "Quer ajudar a tornar %1s ainda mais incrível? Permita-nos coletar dados de diagnóstico não sensíveis e informações de uso."
 
 #: admin/bsf-analytics/classes/class-bsf-analytics-helper.php:28
 msgid "Oops! Something went wrong. Please refresh the page and try again."
@@ -4958,61 +4879,61 @@ msgstr "Feedback Rápido"
 msgid "If you have a moment, please share why you are deactivating the plugin."
 msgstr "Se você tiver um momento, por favor, compartilhe por que está desativando o plugin."
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:109
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:112
 msgid "Icon"
 msgstr "Ícone"
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:134
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:309
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:139
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:314
 msgid "Please tell us more details."
 msgstr "Por favor, conte-nos mais detalhes."
 
 #. translators: %1$s: link html start, %2$s: link html end
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:143
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:148
 msgid "Need help from our experts? %1$sClick here to contact us.%2$s"
 msgstr "Precisa de ajuda dos nossos especialistas? %1$sClique aqui para nos contatar.%2$s"
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:154
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:159
 msgid "Submit & Deactivate"
 msgstr "Enviar e Desativar"
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:155
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:160
 msgid "Skip & Deactivate"
 msgstr "Pular e desativar"
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:284
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:289
 msgid "This is a temporary deactivation for testing."
 msgstr "Esta é uma desativação temporária para teste."
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:285
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:290
 msgid "How can we assist you?"
 msgstr "Como podemos ajudá-lo?"
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:290
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:295
 msgid "The plugin isn't working properly."
 msgstr "O plugin não está funcionando corretamente."
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:291
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:296
 msgid "Please tell us more about what went wrong?"
 msgstr "Por favor, conte-nos mais sobre o que deu errado?"
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:296
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:301
 msgid "I found a better alternative plugin."
 msgstr "Encontrei um plugin alternativo melhor."
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:297
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:302
 msgid "Could you please specify which plugin?"
 msgstr "Poderia especificar qual plugin?"
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:302
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:307
 msgid "It's missing a specific feature."
 msgstr "Está faltando um recurso específico."
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:303
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:308
 msgid "Please tell us more about the feature."
 msgstr "Por favor, conte-nos mais sobre o recurso."
 
-#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:308
+#: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:313
 msgid "Other"
 msgstr "Outro"
 
@@ -5033,36 +4954,32 @@ msgstr "Houve um erro ao baixar o arquivo de tabelas do Latepoint."
 msgid "Empty file for Latepoint tables"
 msgstr "Arquivo vazio para tabelas Latepoint"
 
-#: inc/classes/class-astra-sites.php:313
+#: inc/classes/class-astra-sites.php:349
 msgid "An error occurred due to insufficient memory. Please increase the memory limit on the server to resolve this issue"
 msgstr "Ocorreu um erro devido à memória insuficiente. Por favor, aumente o limite de memória no servidor para resolver este problema"
 
-#: inc/classes/class-astra-sites.php:1546
-msgid "Get Premium Templates "
-msgstr "Obtenha Modelos Premium"
-
 #. translators: %1$s is a terms link, %2$s is a privacy policy link
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "By continuing, you agree to our %1$s and %2$s."
 msgstr "Ao continuar, você concorda com nossos %1$s e %2$s."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing LatePoint data."
 msgstr "Importando dados do LatePoint."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing LatePoint data failed due to parse JSON error."
 msgstr "A importação dos dados do LatePoint falhou devido a um erro de análise de JSON."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing LatePoint data Failed."
 msgstr "Falha ao importar dados do LatePoint."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Website Emails & SMTP"
 msgstr "E-mails do site & SMTP"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Get emails from your website (forms, etc)"
 msgstr "Receba e-mails do seu site (formulários, etc)"
 
@@ -5070,23 +4987,214 @@ msgstr "Receba e-mails do seu site (formulários, etc)"
 msgid "Invalid notice ID."
 msgstr "ID de aviso inválido."
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Appointment & Bookings"
 msgstr "Compromissos e Reservas"
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 msgid "Easily manage bookings for your services"
 msgstr "Gerencie facilmente as reservas dos seus serviços"
 
+#: admin/bsf-analytics/class-bsf-analytics.php:238
+msgid "Help us improve %1$s and our other products!<br><br>With your permission, we'd like to collect <strong>non-sensitive information</strong> from your website — like your PHP version and which features you use — so we can fix bugs faster, make smarter decisions, and build features that actually matter to you. <em>No personal info. Ever.</em>"
+msgstr "Ajude-nos a melhorar %1$s e nossos outros produtos!<br><br>Com sua permissão, gostaríamos de coletar <strong>informações não sensíveis</strong> do seu site — como sua versão do PHP e quais recursos você usa — para que possamos corrigir bugs mais rapidamente, tomar decisões mais inteligentes e desenvolver recursos que realmente importam para você. <em>Nenhuma informação pessoal. Nunca.</em>"
+
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:114
+msgid "Missing required parameter."
+msgstr "Parâmetro obrigatório ausente."
+
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:121
+msgid "Usage tracking updated successfully."
+msgstr "Rastreamento de uso atualizado com sucesso."
+
+#: inc/lib/starter-templates-importer/importer/batch/st-batch-processing-elementor.php:86
+msgid "Batch process completed."
+msgstr "Processo em lote concluído."
+
+#: inc/lib/zip-ai/classes/helper.php:195
+msgid "Empty response from API."
+msgstr "Resposta vazia da API."
+
+#: inc/lib/zip-ai/classes/helper.php:196
+msgid "empty_response"
+msgstr "resposta_vazia"
+
+#: inc/lib/zip-ai/classes/helper.php:227
+msgid "Encountered an error while processing your request. Please try again."
+msgstr "Ocorreu um erro ao processar sua solicitação. Por favor, tente novamente."
+
+#: inc/lib/zip-ai/classes/sidebar-configurations.php:285
+msgid "Authentication failed. Invalid or missing bearer token."
+msgstr "Falha na autenticação. Token de portador inválido ou ausente."
+
+#: inc/lib/zip-ai/classes/sidebar-configurations.php:287
+msgid "You've run out of credits."
+msgstr "Você ficou sem créditos."
+
+#: inc/lib/zip-ai/classes/sidebar-configurations.php:289
+msgid "To continue using the assistant and access its full features, please purchase more credits."
+msgstr "Para continuar usando o assistente e acessar todos os seus recursos, por favor, compre mais créditos."
+
+#: inc/lib/zip-ai/classes/sidebar-configurations.php:291
+msgid "Buy more credits"
+msgstr "Compre mais créditos"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Sign up for a free ZipWP account to import and customize your website!"
+msgstr "Inscreva-se para uma conta gratuita no ZipWP para importar e personalizar seu site!"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Customize your website with ease"
+msgstr "Personalize seu site com facilidade"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Launch faster than ever"
+msgstr "Lance mais rápido do que nunca"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Need help? We're a message away"
+msgstr "Precisa de ajuda? Estamos a uma mensagem de distância"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Create ZipWP Account"
+msgstr "Criar Conta ZipWP"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Elementor (Beta)"
+msgstr "Elementor (Beta)"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
+msgid "Upload"
+msgstr "Carregar"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+msgid "Clear all"
+msgstr "Limpar tudo"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+msgid "or drop your images here"
+msgstr "ou solte suas imagens aqui"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:208
+msgid "(Max 20)"
+msgstr "(Máximo 20)"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:220
+msgid "Batch process failed."
+msgstr "Processo em lote falhou."
+
+#: inc/classes/class-astra-sites.php:1671
+msgid "Get Premium Templates"
+msgstr "Obtenha Modelos Premium"
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:73
+msgid "Signature"
+msgstr "Assinatura"
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+msgid "Show Other Builders"
+msgstr "Mostrar Outros Construtores"
+
+#: inc/classes/class-astra-sites.php:409
+msgid "Invalid nonce"
+msgstr "Nonce inválido"
+
+#: inc/classes/class-astra-sites.php:415
+msgid "Invalid source"
+msgstr "Fonte inválida"
+
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:142
+msgid "To complete your store setup and start selling, you must connect WooPayments now. Without it, your customers won't be able to pay."
+msgstr "Para completar a configuração da sua loja e começar a vender, você deve conectar o WooPayments agora. Sem isso, seus clientes não poderão pagar."
+
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:322
+msgid "You’re One Step Away from Accepting Payments with WooPayments — Fast, Easy & Free!"
+msgstr "Você está a um passo de aceitar pagamentos com o WooPayments — Rápido, Fácil e Gratuito!"
+
+#. translators: %s: WooPayments for WooCommerce text with strong tag
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:325
+msgid "Your store is ready to sell! Connect %s now to securely accept credit cards, Apple Pay, and more — with zero setup fees and instant integration."
+msgstr "Sua loja está pronta para vender! Conecte %s agora para aceitar cartões de crédito, Apple Pay e mais de forma segura — sem taxas de configuração e com integração instantânea."
+
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:329
+msgid "WooPayments"
+msgstr "WooPayments"
+
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:332
+msgid "Start Accepting Payments"
+msgstr "Comece a Aceitar Pagamentos"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:174
+msgid "Select Different Design"
+msgstr "Selecionar Design Diferente"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "contact support"
+msgstr "contatar suporte"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "Start Over?"
+msgstr "Recomeçar?"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "Starting over will reset your previous session and consume an additional AI credit."
+msgstr "Recomeçar irá redefinir sua sessão anterior e consumir um crédito de IA adicional."
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "Would you like to continue, or return to your previous session?"
+msgstr "Gostaria de continuar ou voltar para sua sessão anterior?"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "Previous Session Details"
+msgstr "Detalhes da Sessão Anterior"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "Copy details to clipboard"
+msgstr "Copiar detalhes para a área de transferência"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "Error:"
+msgstr "Erro:"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "Business Name:"
+msgstr "Nome do Negócio:"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "Description:"
+msgstr "Descrição:"
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:182
+msgid "UUID:"
+msgstr "UUID:"
+
+#. translators: %1$s: Contact us link
+#: inc/lib/ai-builder/inc/assets/build/main.js:183
+msgid "If the issue persists after multiple attempts, please %1$s for assistance. Copy and share the above details with our support team to help us resolve the issue quickly."
+msgstr "Se o problema persistir após várias tentativas, por favor %1$s para assistência. Copie e compartilhe os detalhes acima com nossa equipe de suporte para nos ajudar a resolver o problema rapidamente."
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+msgid "Analytics"
+msgstr "Análise"
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
+msgid "Collect non-sensitive information from your website, such as the PHP version and features used, to help us fix bugs faster, make smarter decisions, and build features that actually matter to you."
+msgstr "Coletar informações não sensíveis do seu site, como a versão do PHP e recursos usados, para nos ajudar a corrigir bugs mais rapidamente, tomar decisões mais inteligentes e criar recursos que realmente importam para você."
+
+#. translators: %s: Starter Templates or White Label name.
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
+msgid "Contribute to %s"
+msgstr "Contribuir para %s"
+
 #. translators: %1$s Memory Limit, %2$s Recommended memory limit.
 #: inc/classes/class-astra-sites-importer-log.php:302
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:306
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:302
 msgctxt "Recommended Memory Limit"
 msgid "Current memory limit %1$s. We recommend setting memory to at least %2$s."
 msgstr "Limite de memória atual %1$s. Recomendamos definir a memória para pelo menos %2$s."
 
 #: inc/classes/class-astra-sites-importer-log.php:383
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:387
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:383
 msgctxt "PHP Version"
 msgid "We recommend to use php 5.4 or higher"
 msgstr "Recomendamos usar php 5.4 ou superior"

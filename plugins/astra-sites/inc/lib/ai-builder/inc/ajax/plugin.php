@@ -12,18 +12,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use AiBuilder\Inc\Ajax\AjaxBase;
-use AiBuilder\Inc\Traits\Instance;
 use AiBuilder\Inc\Classes\Importer\Ai_Builder_Error_Handler;
-use STImporter\Importer\ST_Importer;
-use AiBuilder\Inc\Traits\Helper;
 use AiBuilder\Inc\Classes\Zipwp\Ai_Builder_ZipWP_Integration;
+use AiBuilder\Inc\Traits\Helper;
+use AiBuilder\Inc\Traits\Instance;
+use STImporter\Importer\ST_Importer;
 use STImporter\Importer\ST_Importer_Helper;
+
 /**
  * Class Flows.
  */
 class Plugin extends AjaxBase {
-
 	use Instance;
 
 	/**
@@ -129,7 +128,6 @@ class Plugin extends AjaxBase {
 		} else {
 			wp_send_json_error( __( 'Required function not found', 'astra-sites' ) );
 		}
-
 	}
 
 	/**
@@ -189,7 +187,6 @@ class Plugin extends AjaxBase {
 				'status' => true,
 			)
 		);
-
 	}
 
 	/**
@@ -224,10 +221,10 @@ class Plugin extends AjaxBase {
 			);
 		}
 
-		$id                = ( isset( $_POST['id'] ) ) ? intval( $_POST['id'] ) : 0;
+		$id                = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0;
 		$user_agent_string = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ) : '';
-		$error             = ( isset( $_POST['error'] ) ) ? json_decode( stripslashes( $_POST['error'] ), true ) : array();
-		$local_storage     = ( isset( $_POST['local_storage'] ) ) ? json_decode( stripslashes( $_POST['local_storage'] ), true ) : array();
+		$error             = isset( $_POST['error'] ) ? json_decode( stripslashes( $_POST['error'] ), true ) : array();
+		$local_storage     = isset( $_POST['local_storage'] ) ? json_decode( stripslashes( $_POST['local_storage'] ), true ) : array();
 
 		$ai_import_logger = get_option( 'ai_import_logger', array() );
 
@@ -246,14 +243,14 @@ class Plugin extends AjaxBase {
 			'timeout'  => 3,
 			'blocking' => true,
 			'body'     => array(
-				'url'        => esc_url( site_url() ),
-				'err'        => stripslashes( $_POST['error'] ),
-				'id'         => $_POST['id'],
-				'logfile'    => $this->get_log_file_path(),
-				'version'    => AI_BUILDER_VER,
-				'abspath'    => ABSPATH,
-				'user_agent' => $user_agent_string,
-				'server'     => array(
+				'url'           => esc_url( site_url() ),
+				'err'           => stripslashes( $_POST['error'] ),
+				'id'            => $_POST['id'],
+				'logfile'       => $this->get_log_file_path(),
+				'version'       => AI_BUILDER_VER,
+				'abspath'       => ABSPATH,
+				'user_agent'    => $user_agent_string,
+				'server'        => array(
 					'php_version'            => Helper::get_php_version(),
 					'php_post_max_size'      => ini_get( 'post_max_size' ),
 					'php_max_execution_time' => ini_get( 'max_execution_time' ),
@@ -261,6 +258,9 @@ class Plugin extends AjaxBase {
 					'php_memory_limit'       => ini_get( 'memory_limit' ),
 					'php_max_input_vars'     => ini_get( 'max_input_vars' ), // phpcs:ignore:PHPCompatibility.IniDirectives.NewIniDirectives.max_input_varsFound
 				),
+				'builder_type'  => isset( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : '',
+				'page_builder'  => isset( $_POST['page_builder'] ) ? sanitize_text_field( $_POST['page_builder'] ) : '',
+				'template_type' => isset( $_POST['template_type'] ) ? sanitize_text_field( $_POST['template_type'] ) : '',
 			),
 		);
 
@@ -278,7 +278,7 @@ class Plugin extends AjaxBase {
 		}
 
 		$uuids = array_map(
-			function( $site ) {
+			static function( $site ) {
 				return $site['uuid'];
 			},
 			$failed_sites

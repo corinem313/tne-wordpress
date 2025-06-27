@@ -46,6 +46,7 @@ export const defaultOnboardingAIState = {
 		activeColorPalette: null,
 		activeTypography: null,
 		defaultColorPalette: null,
+		pageBuilder: '',
 	},
 	websiteInfo: aiStepValues?.websiteInfo || {},
 	websiteVersionList: [],
@@ -56,6 +57,12 @@ export const defaultOnboardingAIState = {
 		open: false,
 	},
 	continueProgressModal: {
+		open: false,
+	},
+	confirmationStartOverModal: {
+		open: false,
+	},
+	signupLoginModal: {
 		open: false,
 	},
 	planInformationModal: {
@@ -203,6 +210,16 @@ const reducer = ( state = initialState, action ) => {
 			return {
 				...state,
 				continueProgressModal: action.payload,
+			};
+		case actionTypes.SET_CONFIRMATION_START_OVER_MODAL:
+			return {
+				...state,
+				confirmationStartOverModal: action.payload,
+			};
+		case actionTypes.SET_SIGNUP_LOGIN_MODAL:
+			return {
+				...state,
+				signupLoginModal: action.payload,
 			};
 		case actionTypes.SET_WEBSITE_TYPE_AI_STEP:
 			return {
@@ -483,6 +500,14 @@ const reducer = ( state = initialState, action ) => {
 			return {
 				...state,
 				stepData: { ...action.payload.stepData },
+			};
+		case actionTypes.SET_SELECTED_PAGE_BUILDER:
+			return {
+				...state,
+				stepData: {
+					...state.stepData,
+					pageBuilder: action.payload,
+				},
 			};
 		default:
 			return state;

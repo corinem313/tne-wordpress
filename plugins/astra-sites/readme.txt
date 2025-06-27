@@ -1,11 +1,11 @@
-=== Starter Templates — Elementor & WordPress Templates ===
+=== Starter Templates – AI-Powered Templates for Elementor & Gutenberg ===
 Contributors: brainstormforce
 Donate link: https://wpastra.com/pro/
 Tags: Elementor,Templates,Gutenberg,Block Editor,Astra Starter Sites
 Requires at least: 6.6
 Requires PHP: 7.4
-Tested up to: 6.7.2
-Stable tag: 4.4.18
+Tested up to: 6.8
+Stable tag: 4.4.26
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -239,6 +239,52 @@ Once your website is generated, you have complete control over its content and l
 6. Use the power of AI with a single click to write copy, proofread, translate content into different languages. Adjust content length and tone seamlessly for maximum appeal.
 
 == Changelog ==
+
+v4.4.26 - 18-June-2025
+- Fix:
+    - AI Builder: Resolved an issue where Elementor Page Builder option remained visible even when the it's disabled from settings page.
+
+v4.4.25 - 13-June-2025
+- Improvement:
+    - AI Builder: Enhanced user experience with clearer modal actions and a more streamlined interface.
+
+v4.4.24 - 09-June-2025
+- Improvement:
+    - Improved integration with WooPayments for a smoother setup experience.
+- Fix:
+    - Resolved an issue with saving block editor after import.
+
+v4.4.23 - 02-June-2025
+- New
+    - Added compatibility with WooPayments plugin.
+    - Added compatibility with Ultimate Addons for Elementor Lite and Pro plugins.
+
+v4.4.22 - 29-May-2025
+- Improvement:
+    - AI Builder: Improved the pricing flow for a smoother and more intuitive user experience.
+
+v4.4.21 - 26-May-2025
+- New:
+    - Added compatibility with the Spectra Pro plugin.
+    - Introducing the compatibility for new Signature templates.
+- Improvement:
+    - Improved compatibility with Spectra Popup Builder post types.
+    - Displayed the "Show Other Builders" option in the Builders dropdown when any supported page builder is disabled.
+- Fix:
+    - AI Builder: Resolved an issue where the premium access box was not displaying correctly for disconnected ZipWP users.
+
+v4.4.20 - 13-May-2025
+- Improvement:
+    - AI Builder: Optimized API for templates loading functionality in batches.
+    - Revised Features Selection on Classic Templates Onboarding.
+    - Refined the condition to detect Gutenberg pages more efficiently.
+
+v4.4.19 - 14-April-2025
+- New:
+    - Added compatibility with the Variation Swatches for WooCommerce plugin.
+    - Introduced support for AI-generated Elementor templates.
+- Improvement:
+    - Ensured compatibility with WordPress 6.8.
 
 v4.4.18 - 24-March-2025
 - New:
