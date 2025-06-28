@@ -52,6 +52,50 @@ add_action('acf/include_fields', function() {
         'title' => 'Client Profile Fields',
         'fields' => array(
             array(
+                'key' => 'field_67dc824a1fdba',
+                'label' => 'First Name',
+                'name' => 'first_name',
+                'aria-label' => '',
+                'type' => 'text',
+                'instructions' => '',
+                'required' => 1,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '50',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'default_value' => '',
+                'allow_in_bindings' => 0,
+                'placeholder' => '',
+                'prepend' => '',
+                'append' => '',
+                'maxlength' => '',
+                'show_in_rest' => 1,
+            ),
+            array(
+                'key' => 'field_67dc824a1fdb9',
+                'label' => 'Last Name',
+                'name' => 'last_name',
+                'aria-label' => '',
+                'type' => 'text',
+                'instructions' => '',
+                'required' => 1,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '50',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'default_value' => '',
+                'allow_in_bindings' => 0,
+                'placeholder' => '',
+                'prepend' => '',
+                'append' => '',
+                'maxlength' => '',
+                'show_in_rest' => 1,
+            ),
+            array(
                 'key' => 'field_67dc824a1fdbb',
                 'label' => 'Email',
                 'name' => 'email',
@@ -78,8 +122,8 @@ add_action('acf/include_fields', function() {
                 'name' => 'password',
                 'aria-label' => '',
                 'type' => 'password',
-                'instructions' => '',
-                'required' => 1,
+                'instructions' => 'Note: Password will be set via email when the client profile is created.',
+                'required' => 0,
                 'conditional_logic' => 0,
                 'wrapper' => array(
                     'width' => '',
@@ -113,6 +157,105 @@ add_action('acf/include_fields', function() {
                 'multiple' => 0,
                 'return_format' => 'id',
                 'ui' => 1,
+                'show_in_rest' => 1,
+            ),
+            array(
+                'key' => 'field_67dc824a1fdc1',
+                'label' => 'Gender',
+                'name' => 'gender',
+                'aria-label' => '',
+                'type' => 'select',
+                'instructions' => '',
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '50',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'choices' => array(
+                    'male' => 'Male',
+                    'female' => 'Female',
+                    'prefer_not_to_say' => 'Prefer not to say',
+                ),
+                'default_value' => '',
+                'allow_null' => 1,
+                'multiple' => 0,
+                'ui' => 1,
+                'return_format' => 'value',
+                'ajax' => 0,
+                'placeholder' => '',
+                'allow_in_bindings' => 0,
+                'show_in_rest' => 1,
+            ),
+            array(
+                'key' => 'field_67dc824a1fdc2',
+                'label' => 'Year of Birth',
+                'name' => 'year_of_birth',
+                'aria-label' => '',
+                'type' => 'number',
+                'instructions' => '',
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '50',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'default_value' => '',
+                'allow_in_bindings' => 0,
+                'placeholder' => 'e.g., 1990',
+                'prepend' => '',
+                'append' => '',
+                'min' => date('Y') - 90,
+                'max' => date('Y') - 10,
+                'step' => 1,
+                'show_in_rest' => 1,
+            ),
+            array(
+                'key' => 'field_67dc824a1fdc3',
+                'label' => 'Weight (lbs)',
+                'name' => 'weight',
+                'aria-label' => '',
+                'type' => 'number',
+                'instructions' => 'Enter weight in pounds',
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '50',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'default_value' => '',
+                'allow_in_bindings' => 0,
+                'placeholder' => 'e.g., 145',
+                'prepend' => '',
+                'append' => 'lbs',
+                'min' => 50,
+                'max' => 1000,
+                'step' => 0.1,
+                'show_in_rest' => 1,
+            ),
+            array(
+                'key' => 'field_67dc824a1fdc4',
+                'label' => 'Height (ft)',
+                'name' => 'height',
+                'aria-label' => '',
+                'type' => 'text',
+                'instructions' => 'Enter height (e.g., 5\'6", 6\'0", 5\'11")',
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '50',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'default_value' => '',
+                'allow_in_bindings' => 0,
+                'placeholder' => 'e.g., 5\'6"',
+                'prepend' => '',
+                'append' => 'ft',
+                'maxlength' => '',
                 'show_in_rest' => 1,
             ),
         ),
@@ -156,7 +299,14 @@ add_filter('rest_prepare_crnm_user_profile', function($response, $post, $request
     if (isset($response->data['acf'])) {
         // Create a new array with only the fields we want to expose
         $allowed_fields = array(
+            'first_name' => $response->data['acf']['first_name'] ?? null,
+            'last_name' => $response->data['acf']['last_name'] ?? null,
             'email' => $response->data['acf']['email'] ?? null,
+            'trainer' => $response->data['acf']['trainer'] ?? null,
+            'gender' => $response->data['acf']['gender'] ?? null,
+            'year_of_birth' => $response->data['acf']['year_of_birth'] ?? null,
+            'weight' => $response->data['acf']['weight'] ?? null,
+            'height' => $response->data['acf']['height'] ?? null,
             // Add your new field here, for example:
             // 'phone' => $response->data['acf']['phone'] ?? null,
             // 'address' => $response->data['acf']['address'] ?? null,
@@ -174,7 +324,7 @@ function crnm_create_client_user($post_id) {
     }
 
     // Check if a user was already created for this client
-    $existing_user_id = get_post_meta($post_id, '_client_user_id', true);
+    $existing_user_id = get_post_meta($post_id, 'client_user_id', true);
     if ($existing_user_id) {
         return;
     }
@@ -182,28 +332,100 @@ function crnm_create_client_user($post_id) {
     // Get the client's email and password from ACF fields
     $email = get_field('email', $post_id);
     $password = get_field('password', $post_id);
+    $first_name = get_field('first_name', $post_id);
+    $last_name = get_field('last_name', $post_id);
 
-    if (!$email || !$password) {
+    if (!$email) {
         return;
     }
 
-    // Create the user
+    // Create the user with a temporary password
+    $temp_password = wp_generate_password(12, false);
     $user_id = wp_create_user(
         sanitize_user($email),
-        $password,
+        $temp_password,
         $email
     );
 
     if (!is_wp_error($user_id)) {
-        // Set the user role to client
+        // Set the user role to frontend_user
         $user = new WP_User($user_id);
-        $user->set_role('client');
+        $user->set_role('frontend_user');
+
+        // Set the first name and last name if provided
+        if ($first_name) {
+            update_user_meta($user_id, 'first_name', $first_name);
+        }
+        if ($last_name) {
+            update_user_meta($user_id, 'last_name', $last_name);
+        }
 
         // Store the user ID in post meta for future reference
-        update_post_meta($post_id, '_client_user_id', $user_id);
+        update_post_meta($post_id, 'client_user_id', $user_id);
+
+        // Send password reset email
+        crnm_send_client_password_reset_email($user_id, $email, $first_name, $last_name);
     }
 }
 add_action('acf/save_post', 'crnm_create_client_user', 20);
+
+// Handle password reset page
+function crnm_handle_password_reset() {
+    if (!is_page('reset-password')) {
+        return;
+    }
+
+    $errors = new WP_Error();
+    $success = false;
+
+    // Check if we have the required parameters
+    if (isset($_GET['key']) && isset($_GET['login'])) {
+        $key = sanitize_text_field($_GET['key']);
+        $login = sanitize_text_field($_GET['login']);
+        
+        // Verify the reset key
+        $user = check_password_reset_key($key, $login);
+        
+        if (is_wp_error($user)) {
+            if ($user->get_error_code() === 'expired_key') {
+                $errors->add('expired_key', 'Your password reset link has expired. Please request a new one.');
+            } else {
+                $errors->add('invalid_key', 'Your password reset link appears to be invalid.');
+            }
+        } else {
+            // Process password reset form submission
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pass1']) && isset($_POST['pass2'])) {
+                $pass1 = sanitize_text_field($_POST['pass1']);
+                $pass2 = sanitize_text_field($_POST['pass2']);
+                
+                // Validate passwords
+                if (empty($pass1)) {
+                    $errors->add('empty_password', 'Please enter a password.');
+                } elseif ($pass1 !== $pass2) {
+                    $errors->add('password_mismatch', 'The passwords do not match.');
+                } elseif (strlen($pass1) < 6) {
+                    $errors->add('password_too_short', 'Password must be at least 6 characters long.');
+                } else {
+                    // Reset the password
+                    reset_password($user, $pass1);
+                    $success = true;
+                    
+                    // Redirect to prevent form resubmission
+                    wp_redirect(add_query_arg('success', '1', home_url('/reset-password/')));
+                    exit;
+                }
+            }
+        }
+    } else {
+        $errors->add('missing_params', 'Invalid password reset link.');
+    }
+
+    // Store errors in session for display
+    if ($errors->has_errors()) {
+        set_transient('crnm_password_reset_errors', $errors->get_error_messages(), 60);
+    }
+}
+add_action('template_redirect', 'crnm_handle_password_reset');
 
 // Handle REST API insert for client profile
 add_action('rest_after_insert_crnm_user_profile', function ($post, $request, $creating) {
@@ -216,8 +438,18 @@ add_action('rest_after_insert_crnm_user_profile', function ($post, $request, $cr
             update_field('date', $fields['date'], $post->ID);
         }
 
+        if (isset($fields['first_name'])) {
+            update_field('first_name', $fields['first_name'], $post->ID);
+        }
+
+        if (isset($fields['last_name'])) {
+            update_field('last_name', $fields['last_name'], $post->ID);
+        }
+
         $email = $fields['email'] ?? null;
         $password = $fields['password'] ?? null;
+        $first_name = $fields['first_name'] ?? null;
+        $last_name = $fields['last_name'] ?? null;
 
         if (isset($fields['email'])) {
             update_field('email', $email, $post->ID);
@@ -231,8 +463,24 @@ add_action('rest_after_insert_crnm_user_profile', function ($post, $request, $cr
             update_field('trainer', $fields['trainer'], $post->ID);
         }
 
-        // Trigger the user profile save function with the email and password
-        crnm_save_user_profile($post->ID, $email, $password);
+        if (isset($fields['gender'])) {
+            update_field('gender', $fields['gender'], $post->ID);
+        }
+
+        if (isset($fields['year_of_birth'])) {
+            update_field('year_of_birth', $fields['year_of_birth'], $post->ID);
+        }
+
+        if (isset($fields['weight'])) {
+            update_field('weight', $fields['weight'], $post->ID);
+        }
+
+        if (isset($fields['height'])) {
+            update_field('height', $fields['height'], $post->ID);
+        }
+
+        // Trigger the user profile save function with all the necessary data
+        crnm_save_user_profile($post->ID, $email, $password, $first_name, $last_name);
     }
 }, 10, 3);
 

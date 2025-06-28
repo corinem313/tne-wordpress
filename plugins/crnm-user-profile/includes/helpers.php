@@ -14,7 +14,7 @@ function crnm_get_full_user_profile($user_id) {
         'posts_per_page' => 1,
         'meta_query'     => [
             [
-                'key'     => 'user_id', // Match the stored WordPress user ID
+                'key'     => 'client_user_id', // Match the stored WordPress user ID
                 'value'   => $user_id,
                 'compare' => '='
             ]

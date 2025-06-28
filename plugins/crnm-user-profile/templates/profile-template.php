@@ -1,12 +1,14 @@
 <?php
 $user_id = get_query_var('user_profile');
 
-if (!is_user_logged_in() || (get_current_user_id() != $user_id && !current_user_can('administrator'))) {
+if (!is_user_logged_in() || (get_current_user_id() != $user_id && current_user_can('administrator'))) {
     wp_redirect(home_url());
     exit;
 }
+
 require_once CRNM_UP_PATH . 'includes/helpers.php';
 $user_profile = crnm_get_full_user_profile($user_id);
+
 if (!$user_profile) {
     wp_redirect(home_url());
     exit;

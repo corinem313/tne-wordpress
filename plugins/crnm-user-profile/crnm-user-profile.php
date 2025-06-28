@@ -17,6 +17,7 @@ define('CRNM_UP_URL', plugin_dir_url(__FILE__));
 require_once CRNM_UP_PATH . 'includes/post-type.php';
 require_once CRNM_UP_PATH . 'includes/profile-page.php';
 require_once CRNM_UP_PATH . 'includes/user-registration.php';
+require_once CRNM_UP_PATH . 'includes/email-configuration.php';
 require_once CRNM_UP_PATH . 'includes/api-endpoints.php';
 require_once CRNM_UP_PATH . 'includes/authentication.php';
 require_once CRNM_UP_PATH . 'includes/helpers.php';
@@ -45,11 +46,32 @@ function crnm_create_login_page() {
 }
 register_activation_hook(__FILE__, 'crnm_create_login_page');
 
+function crnm_create_reset_password_page() {
+  $page = get_page_by_path('reset-password');
+  if (!$page) {
+      wp_insert_post([
+          'post_title'    => 'Reset Password',
+          'post_name'     => 'reset-password',
+          'post_status'   => 'publish',
+          'post_type'     => 'page',
+          'post_content'  => '[crnm_reset_password_form]', // Custom shortcode
+      ]);
+  }
+}
+register_activation_hook(__FILE__, 'crnm_create_reset_password_page');
+
 function crnm_login_form_shortcode() {
   ob_start();
   include CRNM_UP_PATH . 'templates/login-form.php';
   return ob_get_clean();
 }
 add_shortcode('crnm_login_form', 'crnm_login_form_shortcode');
+
+function crnm_reset_password_form_shortcode() {
+  ob_start();
+  include CRNM_UP_PATH . 'templates/reset-password.php';
+  return ob_get_clean();
+}
+add_shortcode('crnm_reset_password_form', 'crnm_reset_password_form_shortcode');
 
 

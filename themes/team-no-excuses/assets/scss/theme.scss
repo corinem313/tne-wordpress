@@ -10,6 +10,10 @@ body:not(.scrolled) {
   }
 }
 
+html {
+  margin-top: 0 !important;
+}
+
 
 
 .tooltip {
@@ -58,10 +62,6 @@ body:not(.scrolled) {
   width: 100%;
   left: 0;
   z-index: 1;
-
-  body.logged-in & {
-    top: 32px;
-  }
   .header-container {
     transition: .5s ease-in-out;
   }
