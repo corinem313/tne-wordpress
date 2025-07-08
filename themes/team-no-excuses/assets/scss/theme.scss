@@ -502,3 +502,498 @@ body:not(.wp-admin) .section-hidden {
     }
   }
 }
+
+
+// Variables
+$primary-color: #f97316;
+$secondary-color: #ef4444;
+$text-primary: #111827;
+$text-secondary: #6b7280;
+$background: #f9fafb;
+$white: #ffffff;
+$border-color: #e5e7eb;
+$success: #10b981;
+$warning: #f59e0b;
+$danger: #ef4444;
+
+// User Profile Scoped Styles
+.user-profile {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: $text-primary;
+    line-height: 1.6;
+
+    // Reset styles within scope
+    * {
+        box-sizing: border-box;
+    }
+
+    &__app {
+        min-height: 100vh;
+        background-color: $background;
+    }
+
+    // Header
+    &__header {
+        background: $white;
+        border-bottom: 1px solid $border-color;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    &__header-content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        max-width: 64rem;
+        margin: 0 auto;
+    }
+
+    &__back-btn {
+        background: none;
+        border: none;
+        padding: 0.5rem;
+        border-radius: 0.375rem;
+        cursor: pointer;
+        color: $text-secondary;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: $background;
+        }
+
+        i {
+            font-size: 1.25rem;
+        }
+    }
+
+    &__header-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    // Main content
+    &__main-content {
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    // Card component
+    &__card {
+        background: $white;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid $border-color;
+        transition: box-shadow 0.2s;
+
+        &:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    // Client info card
+    &__client-info-card {
+        padding: 1.5rem;
+    }
+
+    &__client-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+
+        @media (min-width: 640px) {
+            flex-direction: row;
+            text-align: left;
+        }
+    }
+
+    &__avatar-section {
+        position: relative;
+    }
+
+    &__avatar-container {
+        position: relative;
+    }
+
+    &__avatar {
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid $primary-color;
+    }
+
+    &__status-indicator {
+        position: absolute;
+        bottom: -0.25rem;
+        right: -0.25rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        background: $success;
+        border-radius: 50%;
+        border: 2px solid $white;
+    }
+
+    &__client-details {
+        flex: 1;
+        text-align: center;
+
+        @media (min-width: 640px) {
+            text-align: left;
+        }
+    }
+
+    &__client-name {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem 0;
+    }
+
+    &__member-since {
+        color: $text-secondary;
+        margin: 0 0 1rem 0;
+    }
+
+    &__stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+
+        @media (min-width: 640px) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    &__stat-item {
+        text-align: center;
+    }
+
+    &__stat-icon {
+        color: $primary-color;
+        margin-bottom: 0.25rem;
+        font-size: 1.25rem;
+    }
+
+    &__stat-label {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        margin: 0 0 0.25rem 0;
+    }
+
+    &__stat-value {
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin: 0;
+        text-transform: capitalize;
+    }
+
+    // Tabs
+    &__tabs-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    &__tabs-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: $white;
+        border-radius: 0.5rem;
+        border: 1px solid $border-color;
+        overflow: hidden;
+    }
+
+    &__tab-trigger {
+        padding: 0.75rem 1rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+        color: $text-secondary;
+
+        &--active {
+            background: $primary-color;
+            color: $white;
+        }
+
+        &:not(&--active):hover {
+            background: $background;
+        }
+    }
+
+    &__tab-content {
+        display: none;
+
+        &--active {
+            display: block;
+        }
+    }
+
+    // Section headers
+    &__section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        gap: 0.5rem;
+    }
+
+    &__section-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+    }
+
+    &__section-icon {
+        color: $primary-color;
+    }
+
+    &__badge {
+        background: $background;
+        color: $text-secondary;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    // Workout cards
+    &__workouts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    &__workout-card {
+        padding: 1rem;
+    }
+
+    &__workout-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.75rem;
+        gap: 1rem;
+    }
+
+    &__workout-info {
+        flex: 1;
+    }
+
+    &__workout-type {
+        font-weight: 600;
+        color: $text-primary;
+        margin: 0 0 0.25rem 0;
+    }
+
+    &__workout-date {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        margin: 0;
+    }
+
+    &__workout-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+
+    &__intensity-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: $white;
+
+        &--high {
+            background: $danger;
+        }
+
+        &--medium {
+            background: $warning;
+        }
+
+        &--low {
+            background: $success;
+        }
+    }
+
+    &__duration {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.875rem;
+        color: $text-secondary;
+    }
+
+    &__exercises-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    &__exercise-tag {
+        background: $background;
+        border: 1px solid $border-color;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        font-size: 0.75rem;
+        color: $text-secondary;
+    }
+
+    // Progress cards
+    &__progress-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    &__progress-card {
+        padding: 1rem;
+    }
+
+    &__progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    &__progress-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    &__progress-stats {
+        font-size: 0.875rem;
+        color: $text-secondary;
+    }
+
+    &__progress-bar-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    &__progress-bar {
+        width: 100%;
+        height: 0.75rem;
+        background: $background;
+        border-radius: 9999px;
+        overflow: hidden;
+    }
+
+    &__progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, $primary-color, $secondary-color);
+        border-radius: 9999px;
+        transition: width 0.3s ease;
+        width: 0%;
+    }
+
+    &__progress-text {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        margin: 0;
+    }
+
+    // Achievement card
+    &__achievement-card {
+        background: linear-gradient(135deg, #fff7ed, #fef2f2);
+        border-color: #fed7aa;
+        padding: 1rem;
+    }
+
+    &__achievement-content {
+        text-align: center;
+    }
+
+    &__achievement-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    &__achievement-title {
+        font-weight: 600;
+        color: $text-primary;
+        margin: 0 0 0.25rem 0;
+    }
+
+    &__achievement-text {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        margin: 0;
+    }
+
+    // Coming soon card
+    &__coming-soon {
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+
+    &__coming-soon-icon {
+        margin-bottom: 1rem;
+
+        i {
+            font-size: 3rem;
+            color: $primary-color;
+            opacity: 0.8;
+        }
+    }
+
+    &__coming-soon-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: $text-primary;
+        margin: 0 0 0.75rem 0;
+    }
+
+    &__coming-soon-text {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        line-height: 1.6;
+        margin: 0;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    // Responsive design
+    @media (max-width: 640px) {
+        &__main-content {
+            padding: 0.75rem;
+            gap: 1rem;
+        }
+
+        &__client-info-card {
+            padding: 1rem;
+        }
+
+        &__client-name {
+            font-size: 1.5rem;
+        }
+
+        &__workout-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        &__workout-meta {
+            align-self: flex-end;
+        }
+    }
+}

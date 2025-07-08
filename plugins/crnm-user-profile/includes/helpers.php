@@ -8,6 +8,85 @@ function crnm_login_redirect($redirect_to, $request, $user) {
 }
 add_filter('login_redirect', 'crnm_login_redirect', 10, 3);
 
+/**
+ * Helper function to process workout posts and return formatted workout data
+ * 
+ * @param int $post_id The post ID to process
+ * @return array Formatted workout data
+ */
+function crnm_process_workout_post($post_id) {
+    // Get ACF fields
+    $acf_fields = get_fields($post_id);
+
+    // Debug date value and convert if needed
+    $date_value = get_post_meta($post_id, 'date', true);
+    
+    // If date is in YYYY-MM-DD format, convert to YYYYMMDD
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date_value)) {
+        $date_value = str_replace('-', '', $date_value);
+        update_post_meta($post_id, 'date', $date_value);
+    }
+    
+    // Expand routine information in training data
+    if (isset($acf_fields['training']) && is_array($acf_fields['training'])) {
+        $expanded_training = [];
+        foreach ($acf_fields['training'] as $training_item) {
+            $expanded_routines = [];
+            if (isset($training_item['routine']) && is_array($training_item['routine'])) {
+                foreach ($training_item['routine'] as $routine_item) {
+                    $exercise_id = $routine_item['exercise'];
+                    $exercise_post = get_post($exercise_id);
+                    $exercise_title = $exercise_post ? $exercise_post->post_title : '';
+                    $exercise_description = $exercise_post ? get_field('description', $exercise_id) : '';
+                    $muscle_terms = $exercise_post ? wp_get_post_terms($exercise_id, 'muscle') : [];
+                    $muscle = !empty($muscle_terms) ? $muscle_terms[0]->name : '';
+                    $muscle_id = !empty($muscle_terms) ? $muscle_terms[0]->term_id : 0;
+                    $expanded_routines[] = [
+                        'exercise'    => $exercise_title,
+                        'description' => $exercise_description,
+                        'muscle'      => $muscle,
+                        'muscleId'    => $muscle_id,
+                        'weight'      => $routine_item['weight'] ?? '',
+                        'reps'        => $routine_item['reps'] ?? '',
+                        'custom_reps' => $routine_item['custom_reps'] ?? '',
+                    ];
+                }
+            }
+            $expanded_training[] = [
+                'routine'     => $expanded_routines,
+                'sets'        => $training_item['sets'] ?? '',
+                'description' => $training_item['description'] ?? '',
+                'rest_time'   => $training_item['rest_time'] ?? '',
+            ];
+        }
+        $acf_fields['training'] = $expanded_training;
+    }
+
+    $acf_fields['id'] = $post_id;
+
+    $muscles = [];
+    if (isset($acf_fields['muscles']) && is_array($acf_fields['muscles'])) {
+        foreach ($acf_fields['muscles'] as $muscle) {
+            $muscles[] = array(
+                'id' => $muscle->term_id,
+                'name' => $muscle->name,
+                'slug' => $muscle->slug,
+                'priority' => intval(get_field('priority', 'muscle_' . $muscle->term_id)),
+            );
+        }
+    }
+
+    return [
+        'date'     => $acf_fields['date'],
+        'client'   => $acf_fields['client'],
+        'completed' => $acf_fields['completed'] ?: false,
+        'in_person' => $acf_fields['in_person'] ?: false,
+        'muscles' => !!$acf_fields['in_person'] ? $muscles : [],
+        'training' => $acf_fields['training'] ?: [],
+        'id'       => $post_id,
+    ];
+}
+
 function crnm_get_full_user_profile($user_id) {
     $query = new WP_Query([
         'post_type'      => 'crnm_user_profile', // Query the User Profile CPT

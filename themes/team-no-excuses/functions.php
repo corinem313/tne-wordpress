@@ -117,6 +117,8 @@ function my_acf_init() {
 								)
 						),
 				));
+
+
     }
 }
 function crnm_custom_block_render( $block ) {
@@ -127,6 +129,8 @@ function crnm_custom_block_render( $block ) {
 			include( get_theme_file_path("/blocks/content-{$slug}.php") );
 	}
 }
+
+
 
 // Enqueue Slick Carousel Library
 function crnm_enqueue_slick_assets() {

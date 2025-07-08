@@ -60,6 +60,30 @@ function crnm_create_reset_password_page() {
 }
 register_activation_hook(__FILE__, 'crnm_create_reset_password_page');
 
+// Profile pages are handled dynamically via rewrite rules
+// No static page creation needed
+
+function crnm_flush_rewrite_rules() {
+    // Add our custom rewrite rules
+    add_rewrite_rule('^profile/([0-9]+)/?', 'index.php?user_profile=$matches[1]', 'top');
+    flush_rewrite_rules();
+}
+
+function crnm_cleanup_old_profile_pages() {
+    // Clean up any existing static profile pages that were created by the old code
+    $page = get_page_by_path('profile');
+    if ($page) {
+        wp_delete_post($page->ID, true);
+    }
+}
+register_activation_hook(__FILE__, 'crnm_flush_rewrite_rules');
+register_activation_hook(__FILE__, 'crnm_cleanup_old_profile_pages');
+
+function crnm_cleanup_rewrite_rules() {
+    flush_rewrite_rules();
+}
+register_deactivation_hook(__FILE__, 'crnm_cleanup_rewrite_rules');
+
 function crnm_login_form_shortcode() {
   ob_start();
   include CRNM_UP_PATH . 'templates/login-form.php';
@@ -73,5 +97,8 @@ function crnm_reset_password_form_shortcode() {
   return ob_get_clean();
 }
 add_shortcode('crnm_reset_password_form', 'crnm_reset_password_form_shortcode');
+
+// Profile template is loaded directly via template_include filter
+// No shortcode needed
 
 
