@@ -1,5 +1,8 @@
 <?php
 
+// Include APNs Token Authentication class
+require_once plugin_dir_path(__FILE__) . 'APNsTokenAuth.php';
+
 add_action('rest_api_init', 'crnm_register_api_endpoints');
 
 function crnm_register_api_endpoints() {
@@ -69,6 +72,20 @@ function crnm_register_api_endpoints() {
         'methods' => 'GET',
         'callback' => 'crnm_get_all_trainers',
         'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
+    // Register device token endpoint
+    register_rest_route('crnm/v1', '/device-token', [
+        'methods' => 'POST',
+        'callback' => 'register_device_token',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
+    // Send notification endpoint
+    register_rest_route('crnm/v1', '/send-notification', [
+        'methods' => 'POST',
+        'callback' => 'send_push_notification',
+        'permission_callback' => '__return_true'
     ]);
 }
 
@@ -465,4 +482,90 @@ function wp_rest_login($request) {
         'user' => $user_data,
         'message' => 'Login successful',
     );
+}
+
+
+/**
+ * Register device token
+ * 
+ * @param WP_REST_Request $request The request object
+ * @return WP_REST_Response|WP_Error The response object
+ */
+function register_device_token($request) {
+    $params = $request->get_params();
+    
+    $user_id = sanitize_text_field($params['user_id']);
+    $wp_user_id = sanitize_text_field($params['wp_user_id']);
+    $device_token = sanitize_text_field($params['device_token']);
+    $user_role = sanitize_text_field($params['user_role']);
+    
+    // Store device token in database
+    $result = update_user_meta($wp_user_id, 'device_token', $device_token);
+    update_user_meta($wp_user_id, 'user_role', $user_role);
+    
+    if ($result) {
+        return array(
+            'success' => true,
+            'message' => 'Device token registered successfully'
+        );
+    } else {
+        return new WP_Error('token_registration_failed', 'Failed to register device token', array('status' => 500));
+    }
+}
+
+/**
+ * Send push notification
+ * 
+ * @param WP_REST_Request $request The request object
+ * @return WP_REST_Response|WP_Error The response object
+ */
+function send_push_notification($request) {
+    $params = $request->get_params();
+    
+    $user_id = sanitize_text_field($params['user_id']);
+    $notification_type = sanitize_text_field($params['notification_type']);
+    $title = sanitize_text_field($params['title']);
+    $body = sanitize_text_field($params['body']);
+    $data = $params['data'];
+    
+    // Get device token from database
+    $device_token = get_user_meta($user_id, 'device_token', true);
+    
+    if (!$device_token) {
+        return new WP_Error('no_device_token', 'No device token found for user', array('status' => 404));
+    }
+    
+    // Send APNs notification
+    $result = send_apns_notification($device_token, $title, $body, $data);
+    
+    if ($result) {
+        return array(
+            'success' => true,
+            'message' => 'Notification sent successfully'
+        );
+    } else {
+        return new WP_Error('notification_failed', 'Failed to send notification', array('status' => 500));
+    }
+}
+
+/**
+ * Send APNs notification using token-based authentication
+ * 
+ * @param string $device_token The device token
+ * @param string $title The title of the notification
+ * @param string $body The body of the notification
+ * @param array $data The data to send with the notification
+ * @return bool True if the notification was sent successfully, false otherwise
+ */
+function send_apns_notification($device_token, $title, $body, $data) {
+    // Initialize APNs Token Authentication
+    $apns = new APNsTokenAuth(
+        'WMV9KNRBTW',           // Replace with your 10-character key ID
+        'MQMU5969LW',          // Replace with your team ID
+        'com.corinem.PersonalTrainerManager', // Your bundle ID
+        plugin_dir_path(__FILE__) . '../assets/apns-credentials/AuthKey_WMV9KNRBTW.p8'  // Path to your .p8 file
+    );
+    
+    // Send notification using the APNsTokenAuth class
+    return $apns->sendNotification($device_token, $title, $body, $data);
 }

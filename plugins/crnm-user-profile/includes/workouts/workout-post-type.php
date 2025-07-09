@@ -709,3 +709,81 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
     $response->set_data( $data );
     return $response;
 }, 10, 3);
+
+/**
+ * Trigger notification when a workout is created
+ */
+function trigger_workout_notification($post_id, $post, $update) {
+	// Only trigger for new workouts
+	if ($update || $post->post_type !== 'workout') {
+		return;
+	}
+	
+	// Get workout details
+	$client_id = get_field('client', $post_id);
+	$workout_date = get_field('date', $post_id);
+	
+	// Get client's device token
+	$device_token = get_user_meta($client_id, 'device_token', true);
+	
+	if ($device_token) {
+			// Send notification to client
+			$notification_data = array(
+					'type' => 'new_workout',
+					'workout_id' => $post_id,
+					'date' => $workout_date
+			);
+			
+			send_apns_notification(
+					$device_token,
+					'New Workout Assigned',
+					"Your trainer has created a new workout for $workout_date",
+					$notification_data
+			);
+	}
+}
+add_action('wp_insert_post', 'trigger_workout_notification', 10, 3);
+
+
+/**
+ * Trigger notification when a workout is completed
+ */
+function trigger_workout_completion_notification($post_id) {
+	// Only trigger for workout posts
+	if (get_post_type($post_id) !== 'workout') {
+			return;
+	}
+	
+	// Check if workout was marked as completed
+	$completed = get_field('completed', $post_id);
+	$was_completed = get_field('completed', $post_id, false); // Get old value
+	
+	if ($completed && !$was_completed) {
+			// Get trainer ID from client
+			$client_id = get_field('client', $post_id);
+			$trainer_id = get_field('trainer', $client_id);
+			
+			// Get trainer's device token
+			$device_token = get_user_meta($trainer_id, 'device_token', true);
+			
+			if ($device_token) {
+					// Get client name
+					$client_name = get_the_title($client_id);
+					
+					// Send notification to trainer
+					$notification_data = array(
+							'type' => 'workout_completed',
+							'client_id' => $client_id,
+							'workout_id' => $post_id
+					);
+					
+					send_apns_notification(
+							$device_token,
+							'Workout Completed',
+							"$client_name has completed their workout",
+							$notification_data
+					);
+			}
+	}
+}
+add_action('acf/save_post', 'trigger_workout_completion_notification', 10, 1);
