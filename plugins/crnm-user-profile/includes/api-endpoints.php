@@ -523,7 +523,10 @@ function register_device_token($request) {
     }
     
     // Validate user role
-    $valid_roles = array('trainer', 'client');
+    $valid_roles = array('trainer', 'frontend_user');
+    if ($user_role === 'client') {
+        $user_role = 'frontend_user';
+    }
     if (!in_array($user_role, $valid_roles)) {
         return new WP_Error('invalid_user_role', 'Invalid user role. Must be either "trainer" or "client"', array('status' => 400));
     }
@@ -533,15 +536,41 @@ function register_device_token($request) {
         return new WP_Error('invalid_device_token', 'Device token appears to be invalid (incorrect length)', array('status' => 400));
     }
     
+    // Check if values already exist and are identical
+    $existing_token = get_user_meta($wp_user_id, 'device_token', true);
+    $existing_role = get_user_meta($wp_user_id, 'user_role', true);
+    
+    // If values are already identical, return success immediately
+    if ($existing_token === $device_token && $existing_role === $user_role) {
+        return array(
+            'success' => true,
+            'message' => 'Device token already registered with identical values',
+            'data' => array(
+                'user_id' => $user_id,
+                'wp_user_id' => $wp_user_id,
+                'user_role' => $user_role,
+                'token_length' => strlen($device_token),
+                'status' => 'unchanged'
+            )
+        );
+    }
+    
     // Store device token in database
     $token_result = update_user_meta($wp_user_id, 'device_token', $device_token);
     $role_result = update_user_meta($wp_user_id, 'user_role', $user_role);
     
-    if ($token_result === false) {
+    // Debug logging
+    error_log("Device token registration debug - WP User ID: $wp_user_id, Token result: " . var_export($token_result, true) . ", Role result: " . var_export($role_result, true));
+    
+    // Verify the values were actually stored
+    $stored_token = get_user_meta($wp_user_id, 'device_token', true);
+    $stored_role = get_user_meta($wp_user_id, 'user_role', true);
+    
+    if ($stored_token !== $device_token) {
         return new WP_Error('token_storage_failed', 'Failed to store device token in database', array('status' => 500));
     }
     
-    if ($role_result === false) {
+    if ($stored_role !== $user_role) {
         return new WP_Error('role_storage_failed', 'Failed to store user role in database', array('status' => 500));
     }
     
