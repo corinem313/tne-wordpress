@@ -494,23 +494,67 @@ function wp_rest_login($request) {
 function register_device_token($request) {
     $params = $request->get_params();
     
+    // Validate required parameters
+    if (empty($params['user_id'])) {
+        return new WP_Error('missing_user_id', 'User ID is required', array('status' => 400));
+    }
+    
+    if (empty($params['wp_user_id'])) {
+        return new WP_Error('missing_wp_user_id', 'WordPress User ID is required', array('status' => 400));
+    }
+    
+    if (empty($params['device_token'])) {
+        return new WP_Error('missing_device_token', 'Device token is required', array('status' => 400));
+    }
+    
+    if (empty($params['user_role'])) {
+        return new WP_Error('missing_user_role', 'User role is required', array('status' => 400));
+    }
+    
     $user_id = sanitize_text_field($params['user_id']);
     $wp_user_id = sanitize_text_field($params['wp_user_id']);
     $device_token = sanitize_text_field($params['device_token']);
     $user_role = sanitize_text_field($params['user_role']);
     
-    // Store device token in database
-    $result = update_user_meta($wp_user_id, 'device_token', $device_token);
-    update_user_meta($wp_user_id, 'user_role', $user_role);
-    
-    if ($result) {
-        return array(
-            'success' => true,
-            'message' => 'Device token registered successfully'
-        );
-    } else {
-        return new WP_Error('token_registration_failed', 'Failed to register device token', array('status' => 500));
+    // Validate that the WordPress user exists
+    $user = get_user_by('ID', $wp_user_id);
+    if (!$user) {
+        return new WP_Error('invalid_wp_user_id', 'WordPress user not found', array('status' => 404));
     }
+    
+    // Validate user role
+    $valid_roles = array('trainer', 'client');
+    if (!in_array($user_role, $valid_roles)) {
+        return new WP_Error('invalid_user_role', 'Invalid user role. Must be either "trainer" or "client"', array('status' => 400));
+    }
+    
+    // Validate device token format (basic validation for APNs tokens)
+    if (strlen($device_token) < 64 || strlen($device_token) > 200) {
+        return new WP_Error('invalid_device_token', 'Device token appears to be invalid (incorrect length)', array('status' => 400));
+    }
+    
+    // Store device token in database
+    $token_result = update_user_meta($wp_user_id, 'device_token', $device_token);
+    $role_result = update_user_meta($wp_user_id, 'user_role', $user_role);
+    
+    if ($token_result === false) {
+        return new WP_Error('token_storage_failed', 'Failed to store device token in database', array('status' => 500));
+    }
+    
+    if ($role_result === false) {
+        return new WP_Error('role_storage_failed', 'Failed to store user role in database', array('status' => 500));
+    }
+    
+    return array(
+        'success' => true,
+        'message' => 'Device token registered successfully',
+        'data' => array(
+            'user_id' => $user_id,
+            'wp_user_id' => $wp_user_id,
+            'user_role' => $user_role,
+            'token_length' => strlen($device_token)
+        )
+    );
 }
 
 /**
