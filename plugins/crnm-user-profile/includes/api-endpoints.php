@@ -483,13 +483,25 @@ function wp_rest_login($request) {
         $trainer_info = null;
         
         if (isset($acf_fields['trainer']) && !empty($acf_fields['trainer'])) {
-            $trainer_id = $acf_fields['trainer'];
-            $trainer = get_post($trainer_id);
+            $trainer_post_id = $acf_fields['trainer'];
+            $trainer = get_post($trainer_post_id);
             if ($trainer) {
+                // Get the WordPress user ID for the trainer
+                $trainer_wp_user_id = get_field('wp_user_id', $trainer_post_id);
+                if (!$trainer_wp_user_id) {
+                    // Fallback: try to find WordPress user by email
+                    $trainer_email = get_field('email', $trainer_post_id);
+                    if ($trainer_email) {
+                        $trainer_user = get_user_by('email', $trainer_email);
+                        $trainer_wp_user_id = $trainer_user ? $trainer_user->ID : null;
+                    }
+                }
+                
                 $trainer_info = [
-                    'id' => $trainer_id,
+                    'id' => $trainer_post_id,
+                    'wp_user_id' => $trainer_wp_user_id,
                     'name' => $trainer->post_title,
-                    'email' => get_field('email', $trainer_id)
+                    'email' => get_field('email', $trainer_post_id)
                 ];
             }
         }
