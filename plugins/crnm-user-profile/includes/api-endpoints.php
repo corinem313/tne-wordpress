@@ -477,6 +477,26 @@ function wp_rest_login($request) {
         'roles' => $user->roles[0] === 'trainer' ? ['trainer'] : ['client']
     );
     
+    // If user is a client, get trainer information
+    if ($user->roles[0] !== 'trainer') {
+        $acf_fields = get_fields($user_post_id);
+        $trainer_info = null;
+        
+        if (isset($acf_fields['trainer']) && !empty($acf_fields['trainer'])) {
+            $trainer_id = $acf_fields['trainer'];
+            $trainer = get_post($trainer_id);
+            if ($trainer) {
+                $trainer_info = [
+                    'id' => $trainer_id,
+                    'name' => $trainer->post_title,
+                    'email' => get_field('email', $trainer_id)
+                ];
+            }
+        }
+        
+        $user_data['trainer'] = $trainer_info;
+    }
+    
     return array(
         'success' => true,
         'user' => $user_data,
