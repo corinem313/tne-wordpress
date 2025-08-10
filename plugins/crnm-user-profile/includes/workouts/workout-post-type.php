@@ -721,10 +721,19 @@ function trigger_workout_notification($post_id, $post, $update) {
 	
 	// Get workout details
 	$client_id = get_field('client', $post_id);
+	// Get the client WordPress user ID by the email ACF field
+	$client_email = get_field('email', $client_id);
+	$client_wp_user_id = null;
+	if ($client_email) {
+		$client_user = get_user_by('email', $client_email);
+		if ($client_user) {
+			$client_wp_user_id = $client_user->ID;
+		}
+	}
 	$workout_date = get_field('date', $post_id);
 	
 	// Get client's device token
-	$device_token = get_user_meta($client_id, 'device_token', true);
+	$device_token = get_user_meta($client_wp_user_id, 'device_token', true);
 	
 	if ($device_token) {
 			// Send notification to client
@@ -762,6 +771,17 @@ function trigger_workout_completion_notification($post_id) {
 			// Get trainer ID from client
 			$client_id = get_field('client', $post_id);
 			$trainer_id = get_field('trainer', $client_id);
+			// Get the trainer WordPress user ID by the email ACF field
+			$trainer_wp_user_id = null;
+			if ($trainer_id) {
+				$trainer_email = get_field('email', $trainer_id);
+				if ($trainer_email) {
+					$trainer_user = get_user_by('email', $trainer_email);
+					if ($trainer_user) {
+						$trainer_wp_user_id = $trainer_user->ID;
+					}
+				}
+			}
 			
 			// Get trainer's device token
 			$device_token = get_user_meta($trainer_id, 'device_token', true);
