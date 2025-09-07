@@ -3,8 +3,8 @@ Contributors: aioseo, smub, benjaminprojas
 Tags: SEO, Google Search Console, XML Sitemap, meta description, schema
 Tested up to: 6.8
 Requires at least: 5.4
-Requires PHP: 7.1
-Stable tag: 4.8.3.2
+Requires PHP: 7.2
+Stable tag: 4.8.7
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -18,7 +18,7 @@ All in One SEO is the original WordPress SEO plugin started in 2007. Today, over
 
 Our users consistently rate [AIOSEO](https://aioseo.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteplugin 'All in One SEO for WordPress') as the most comprehensive WordPress SEO plugin and marketing toolkit. It's the fastest way to optimize WordPress SEO settings, add schema markup, create XML sitemap, add local SEO, track SEO keyword rankings, automate internal linking, perform SEO audits, add Author SEO (EEAT), monitor SEO revisions, connect Google search console, and basically everything a SEO Pro would use to rank higher in search engines. 
 
-We have AI SEO features that helps you optimize SEO rankings using ChatGPT (OpenAI) and artificial intelligence.
+We have AI SEO features that help you optimize your posts for SEO by automatically generating SEO titles, meta descriptions, FAQs, key points, social media posts, and more.
 
 > <strong>AIOSEO Pro</strong><br />
 > This is the lite version of the All in One WordPress SEO Pro plugin that comes with all the powerful SEO features you will ever need to rank higher in search engines including **smart SEO schema markup, advanced SEO modules, powerful SEO sitemap suite, local SEO module, SEO keyword ranking tracking, automatic internal linking, WooCommerce SEO**, and tons more. [Click here to purchase the best premium WordPress SEO plugin now!](https://aioseo.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteplugin 'All in One SEO for WordPress')
@@ -37,8 +37,8 @@ Our SEO setup wizard optimizes your website's SEO settings based on your unique 
 * **Smart Schema Markup (aka Rich Snippets)** 
 Get better click through rate (CTR) and Google rich featured snippets using advanced SEO schema markups like FAQ schema, product schema, recipe schema markup, and dozens more using our custom [Schema Generator](https://aioseo.com/features/rich-snippets-schema/?utm_source=wprepo&utm_medium=link&utm_campaign=liteplugin 'Schema Generator').
 
-* **AI Title and Description Generator** 
-Save time by automatically generating SEO titles and meta descriptions using OpenAI ChatGPT.
+* **AI Content Generator** 
+Save time by automatically generating SEO titles, meta descriptions, FAQs, key points, social media posts, and more using our [AI Content Generator](https://aioseo.com/features/ai-content-generator/?utm_source=wprepo&utm_medium=link&utm_campaign=liteplugin 'AI Content Generator').
 
 * **Unlimited SEO Keywords** 
 Optimize for unlimited SEO keywords using our SEO content analyzer. Our TruSEO score gives you detailed content & readability analysis, so you can get higher SEO rankings.
@@ -51,6 +51,9 @@ Automate internal links between your pages using our smart [internal linking alg
 
 * **Local Business SEO**
 Improve your local SEO presence with local business schema, support for multiple local store locations, business opening hours, Google Maps integration, contact info (business email, business phone, business address, etc), and more with our [Local SEO module](https://aioseo.com/features/local-seo/?utm_source=wprepo&utm_medium=link&utm_campaign=liteplugin 'Local SEO').
+
+* **Site Audit**
+Get a detailed report of SEO issues for all posts and terms on your site, discover why these issues are important and how you can fix them.
 
 * **SEO Revisions**
 Keep a [historical record of SEO changes](https://aioseo.com/seo-revisions/?utm_source=wprepo&utm_medium=link&utm_campaign=liteplugin 'SEO Revisions'), monitor the impact of changes, and restore previous versions in one click.
@@ -69,6 +72,9 @@ Automatic 404 error monitor helps you track and redirect 404 errors, so you don'
 
 * **Author SEO**
 Add [custom author profile pages, author bio box, and relevant author schema](https://aioseo.com/features/author-seo-google-e-e-a-t/?utm_source=wprepo&utm_medium=link&utm_campaign=liteplugin 'Author SEO (E-E-A-T)') to boost Google EEAT score to help with Google's Helpful Content Update (HCU).
+
+* **LLMs.txt Generator**
+Generate an llms.txt file to help AI engines discover your site's content more easily so your content can rank in AI search results.
 
 * **SEO Audit Checklist**
 Improve your SEO ranking with our comprehensive SEO audit checklist.
@@ -156,9 +162,6 @@ Improve your mobile SEO rankings with Google AMP SEO.
 * **Semrush SEO integration**
 See additional SEO keywords with Semrush SEO integration.
 
-* **OpenAI Integration**
-Use ChatGPT to write SEO titles and meta descriptions to improve SEO rankings.
-
 * **Microsoft Clarity Integration**
 See visitor interactions with heatmaps and session recordings.
 
@@ -171,12 +174,20 @@ Better Elementor SEO for landing pages.
 * **Divi SEO**
 Better Divi SEO for landing pages.
 
+* **Avada SEO**
+Better Avada SEO for landing pages.
+
+* **WP Bakery SEO**
+Better WP Bakery SEO for landing pages.
+
 * **SeedProd SEO**
 Optimize SeedProd landing pages for SEO.
 
+* **SiteOrigin SEO**
+Better SiteOrigin SEO for landing pages.
+
 * **Open Graph Support**
 Improve SEO rankings with open graph meta data.
-
 
 ### WordPress SEO Plugin Importer ###
 
@@ -222,6 +233,68 @@ AIOSEO&reg; is a registered trademark of Semper Plugins LLC. When writing about 
 * AISEO (incorrect)
 
 == Changelog ==
+
+**New in Version 4.8.7**
+
+* Updated: Hardened API routes to prevent unauthorized access.
+* Updated: Added support for tracking breadcrumb setting changes in SEO Revisions.
+* Updated: Added support for WooCommerce GTIN field to Product schema.
+* Updated: Added support for .avif images to Image Sitemap and Image SEO addon.
+* Updated: Review limit for Product schema can now be modified via a new filter hook.
+* Updated: Use site URL instead of home URL for llms.txt to handle WP installs in subdirectories.
+* Updated: Remove all user meta when AIOSEO is uninstalled.
+* Updated: Improved performance of Cornerstone Content filtering.
+* Fixed: Product shipping details schema clearing cart content in rare case where logged-in user adds a product to the cart and then edits a product in the admin panel.
+* Fixed: ProfilePage schema sometimes invalid due to incorrect author URL.
+* Fixed: Hide AIOSEO custom link fields inside the Edit Link modal in WPBakery visual builder to prevent plugin conflict.
+* Fixed: AIOSEO Settings not successfully saving before post is published in WPBakery visual builder.
+* Fixed: The SEO title and description were not persisting if the post content is too large.
+* Fixed: Theme conflict with Neve where the EDD Checkout block does not show if Run Shortcodes is enabled.
+* Fixed: Breadcrumb block not updating when changing the post title.
+* Fixed: If WooCommerce brand is selected as primary category, it is now correctly used in the URL.
+* Fixed: Headline Analyzer layout breaks when entering very long headlines.
+
+**New in Version 4.8.6.1**
+
+* Updated: Prevent potential plugin conflicts due to the loading of dependencies multiple times.
+* Updated: Local SEO render options for Opening Hours are now hidden when feature is disabled.
+* Fixed: Loading spinner for SEO Revisions in sidebar menu not aligned.
+
+**New in Version 4.8.6**
+
+* New: Site Audit - Get a detailed report of SEO issues for all posts and terms on your site, discover why these issues are important and how you can fix them. 🔨
+* Fixed: Multisite subsite requests to Search Statistics server sometimes fail due to missing license.
+* Fixed: Rare PHP error when breadcrumbs cannot be determined for non-standard pages.
+
+**New in Version 4.8.5**
+
+* Updated: Author SEO (E-E-A-T) addon and Writing Assistant data are now fully removed when uninstalling the plugin.
+* Updated: Product Schema now favours WooCommerce brand field over its own custom field.
+* Updated: PHP version notices are now only shown to Administrators.
+* Fixed: Breadcrumbs taxonomy preview now correctly refreshes when user toggles between using the default settings
+* Fixed: WooCommerce Brand smart tag not correctly converted to expected value in previews.
+* Fixed: AIOSEO Details column now correctly reloads after quick-editing a post.
+* Fixed: Image URLs are no longer forcefully converted to lowercase in the Image Sitemap.
+* Fixed: Focus Keyword now saves correctly again for Divi built posts.
+* Fixed: Image SEO no longer breaks Divi built posts in rare cases.
+* Fixed: Multisite subsites no longer incorrectly inherit the "Block AI Crawlers" and "Block Crawling of Internal Site Search URLs" setting values from the main site in the network. 
+* Fixed: Notifications no longer contain encoded HTML entities
+* Fixed: Default options for new redirects not localized.
+* Fixed: PHP error in rare cases when breadcrumb link is a WP_Error.
+* Fixed: PHP error due to plugin conflict with MasterStudy LMS.
+
+**New in Version 4.8.4.1**
+
+* Fixed: PHP error for multisites when AI credits don't manage to update correctly.
+
+**New in Version 4.8.4**
+
+* New: AI Content - Use our new smart AI features to automatically generate FAQs, Key Points, social media posts and more, that perfectly fit your articles. 🤖
+* New: LLMs.txt File - The new llms.txt file helps AI engines discover your site's content more easily so your content can rank in AI search results.
+* Updated: Index Status Report now fetches index data from Google on-the-fly when it is missing or expired.
+* Fixed: Image SEO addon no longer incorrectly encodes HTML in captions.
+* Fixed: PHP notice when trying to format price of products in Product schema where no price is set.
+* Fixed: Added back missing $crumb param to aioseo_breadcrumbs_template filter hook for compatibility.
 
 **New in Version 4.8.3.2**
 
@@ -274,54 +347,6 @@ AIOSEO&reg; is a registered trademark of Semper Plugins LLC. When writing about 
 * Fixed: PHP warning when using Divi and custom schema markup.
 * Fixed: PHP notice in Author SEO (E-E-A-T) addon due to translations loaded too early.
 * Fixed: SEO Site Score widget sometimes not displaying results.
-
-**New in Version 4.8.2**
-
-* New: Index Status Report - Quickly identify which posts are indexed by Google and why others aren’t—with granular details on crawl status, fetch results, robots.txt and structured data.
-* Updated: Improved Table of Contents block rendering performance.
-* Updated: Hardened limit and order clauses in database queries.
-* Fixed: WP 6.8 deprecation warning for default Table of Contents and FAQ block styles.
-* Fixed: Potential page freeze issue when converting Table of Contents block from Group to Columns via block toolbar.
-* Fixed: Console error in Table of Contents block when switching between Visual and Code Editor in Block Editor.
-
-**New in Version 4.8.1.1**
-
-* Fixed: CSS style conflict with Woocommerce Memberships and Abandoned Carts.
-
-**New in Version 4.8.1**
-
-* Updated: DiscussionForumPosting schema is now output for bbPress forum topics and replies as well.
-* Updated: Improved the SEO Email Report header layout for dates in different languages.
-* Updated: Expiration date format in AIOSEO General Settings now reflects WordPress date format setting.
-* Updated: Various Keyword Rank Tracker UI/UX improvements.
-* Updated: The LinkedIn field in the Setup Wizard is now shown by default.
-* Updated: "Show post type archive link" setting for products has been removed from their breadcrumb template.
-* Updated: AIOSEO no longer loads its page builder integration for non-public Thrive Architect post types.
-* Fixed: Removed support for sitelinks schema as it is no longer supported by Google.
-* Fixed: YouTube embedded videos with additional parameters in the URL not being detected by the Video Sitemap addon.
-* Fixed: Uninstalling AIOSEO did not remove user role entries from the database as intended.
-* Fixed: Limit Modified Date feature sometimes not working for WooCommerce Products.
-* Fixed: Load admin bar assets on the frontend when logged in only if the admin bar is enabled for that user.
-* Fixed: Prevent unneeded popup warning on the user profile edit page when leaving without making edits.
-* Fixed: Restoring SEO revisions now updates meta keys to ensure localization.
-* Fixed: WPML translation to support admin pages in addition to Author/Reviewer Blocks.
-* Fixed: Additional keyphrases tooltip cutting off in page builders.
-* Fixed: Category in the permalink and breadcrumb did not match when the primary category is removed.
-* Fixed: "See Full Bio" link not correctly displaying for reviewers without posts, even when a custom author bio URL is set.
-* Fixed: Keyphrase in URL analysis didn't update correctly for auto-draft posts.
-* Fixed: Search Statistics now disconnects automatically if there's an authentication error.
-* Fixed: Phrase text missing from the Link Assistant's Link Suggestions table.
-* Fixed: SERP Preview update when changing primary term for a WooCommerce product.
-* Fixed: Updated SERP title to reflect selected primary term for the category when changed.
-* Fixed: SiteOrigin integration style conflict to prevent overlap with other modals.
-* Fixed: Images using the Post SEO Title smart tag were sometimes not parsed correctly.
-* Fixed: URL count for the root sitemap sometimes not entirely accurate.
-* Fixed: Robots.txt settings not correctly synced between multisite network and main site.
-
-**New in Version 4.8.0**
-
-* New: Crawl Optimization Improvements - We've added even more features to Crawl Cleanup to help you block unwanted bots from indexing your site and prevent spammers from abusing your internal site search results.
-* Fixed: TruSEO Highlighter not always working correctly when post content contains an empty or reusable block.
 
 **See our [changelog on aioseo.com](https://aioseo.com/changelog/?utm_source=wprepo&utm_medium=link&utm_campaign=aioseo) for previous releases.**
 
@@ -404,6 +429,6 @@ Additionally, AIOSEO can also provide you with data on the most frequently used 
 
 == Upgrade Notice ==
 
-= 4.8.3.2 =
+= 4.8.7 =
 
 This update adds major improvements and bug fixes.

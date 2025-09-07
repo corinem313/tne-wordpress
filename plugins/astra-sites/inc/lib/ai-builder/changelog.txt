@@ -1,3 +1,42 @@
+v1.2.53 - 13th August 2025
+- Improvement:
+    - Added "Finish Setup" redirection link to the import success page.
+
+v1.2.52 - 5th August 2025
+- Improvement: Improved UI for plugin installation notice.
+- Improvement: Misc enhancements aligned with recent updates to the WooPayments.
+
+v1.2.51 - 29th July 2025
+- Fix: Prevent UAELite from redirecting during Elementor page and block imports.
+
+v1.2.50 - 24th July 2025
+- Improvement: Added UTM parameters to ZipWP login and signup links.
+
+v1.2.49 - 24th July 2025
+- Fixed: Added default features data when "Skip & Start Building" is selected, ensuring correct plugin installation count via ST.
+
+v1.2.48 - 16th July 2025
+- Improvement: Introduced a filter to customize the support site link.
+- Improvement: Enhanced error display with improved modal presentation.
+
+v1.2.47 - 14th July 2025
+- New: Added compatibility with the Elementor plugin.
+
+v1.2.46 - 11th July 2025
+- Improvement: Added a confirmation popup for credit usage when clicking "Start Building".
+- Improvement: Refine the plugin installation notice UI.
+
+v1.2.45 - 07-July-2025
+- Improvement: Added a clear plugin installation notice in the feature selection step to improve transparency.
+
+v1.2.44 - 03-July-2025
+- New: Added SureRank plugin compatibility in AI onboarding.
+
+v1.2.43 - 27-June-2025
+- Improvement: Improved code for better readability and performance.
+- Improvement: Updated UI to align with ZipWP Onboarding for a consistent user experience.
+- Fix: Resolved WooCommerce-dependent plugin activation logic to reduce import failures.
+
 v1.2.42 - 17-June-2025
 - Fix: Removed unintended premium badge for the White Label AI Builder.
 

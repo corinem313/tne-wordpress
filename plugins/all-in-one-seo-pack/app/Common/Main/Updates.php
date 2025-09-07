@@ -264,6 +264,18 @@ class Updates {
 			aioseo()->core->cache->delete( 'analyze_site_body' );
 		}
 
+		if ( version_compare( $lastActiveVersion, '4.8.4', '<' ) ) {
+			$this->addAiColumn();
+		}
+
+		if ( version_compare( $lastActiveVersion, '4.8.4.1', '<' ) ) {
+			aioseo()->ai->updateCredits( true );
+		}
+
+		if ( version_compare( $lastActiveVersion, '4.8.7', '<' ) ) {
+			$this->addColumnIndexForCornerstoneContent();
+		}
+
 		do_action( 'aioseo_run_updates', $lastActiveVersion );
 
 		// Always clear the cache if the last active version is different from our current.
@@ -2001,6 +2013,30 @@ class Updates {
 	}
 
 	/**
+	* Adds the AI column to our posts table.
+	*
+	* @since 4.8.4
+	*
+	* @return void
+	*/
+	public function addAiColumn() {
+		if ( ! aioseo()->core->db->columnExists( 'aioseo_posts', 'ai' ) ) {
+			$tableName = aioseo()->core->db->db->prefix . 'aioseo_posts';
+			if ( aioseo()->core->db->columnExists( 'aioseo_posts', 'open_ai' ) ) {
+				aioseo()->core->db->execute(
+					"ALTER TABLE {$tableName}
+					ADD ai longtext DEFAULT NULL AFTER open_ai"
+				);
+			} else {
+				aioseo()->core->db->execute(
+					"ALTER TABLE {$tableName}
+					ADD ai longtext DEFAULT NULL AFTER options"
+				);
+			}
+		}
+	}
+
+	/**
 	 * Returns the raw options from the database.
 	 *
 	 * @since 4.8.3
@@ -2015,5 +2051,27 @@ class Updates {
 		}
 
 		return $internalOptions;
+	}
+
+	/**
+	 * Adds the column index for the cornerstone content table.
+	 *
+	 * @since 4.8.7
+	 *
+	 * @return void
+	 */
+	private function addColumnIndexForCornerstoneContent() {
+		if (
+			! aioseo()->core->db->columnExists( 'aioseo_posts', 'pillar_content' ) ||
+			aioseo()->core->db->indexExists( 'aioseo_posts', 'ndx_aioseo_posts_pillar_content' )
+		) {
+			return;
+		}
+
+		$tableName = aioseo()->core->db->db->prefix . 'aioseo_posts';
+		aioseo()->core->db->execute(
+			"ALTER TABLE {$tableName}
+			ADD INDEX ndx_aioseo_posts_pillar_content (pillar_content)"
+		);
 	}
 }
