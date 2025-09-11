@@ -404,6 +404,7 @@ function crnm_get_workouts_by_client_v2($request) {
 function crnm_get_workouts_by_client($request) {
     // Get client_id from query parameters
     $client_id = $request->get_param('client_id');
+    $includeExerciseId = $request->get_param('includeExerciseId');
     $latest = $request->get_param('latest') === 'true';
     
     if (!$client_id) {
