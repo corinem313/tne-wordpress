@@ -14,7 +14,7 @@ add_filter('login_redirect', 'crnm_login_redirect', 10, 3);
  * @param int $post_id The post ID to process
  * @return array Formatted workout data
  */
-function crnm_process_workout_post($post_id) {
+function crnm_process_workout_post($post_id, $includeExerciseId) {
     // Get ACF fields
     $acf_fields = get_fields($post_id);
 
@@ -41,7 +41,7 @@ function crnm_process_workout_post($post_id) {
                     $muscle_terms = $exercise_post ? wp_get_post_terms($exercise_id, 'muscle') : [];
                     $muscle = !empty($muscle_terms) ? $muscle_terms[0]->name : '';
                     $muscle_id = !empty($muscle_terms) ? $muscle_terms[0]->term_id : 0;
-                    $expanded_routines[] = [
+                    $routine_data = [
                         'exercise'    => $exercise_title,
                         'description' => $exercise_description,
                         'muscle'      => $muscle,
@@ -50,6 +50,10 @@ function crnm_process_workout_post($post_id) {
                         'reps'        => $routine_item['reps'] ?? '',
                         'custom_reps' => $routine_item['custom_reps'] ?? '',
                     ];
+                    if ($includeExerciseId) {
+                        $routine_data['exerciseId'] = $exercise_id;
+                    }
+                    $expanded_routines[] = $routine_data;
                 }
             }
             $expanded_training[] = [

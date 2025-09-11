@@ -358,6 +358,7 @@ function crnm_get_workouts_by_client_v2($request) {
     // Get client_id from query parameters
     $client_id = $request->get_param('client_id');
     $trainer_id = $request->get_param('trainer_id');
+    $includeExerciseId = $request->get_param('includeExerciseId');
     $latest = $request->get_param('latest') === 'true';
     
     if (!$client_id) {
@@ -392,7 +393,7 @@ function crnm_get_workouts_by_client_v2($request) {
         while ($query->have_posts()) {
             $query->the_post();
             $post_id = get_the_ID();
-            $workouts[] = crnm_process_workout_post($post_id);
+            $workouts[] = crnm_process_workout_post($post_id, $includeExerciseId);
         }
     }
 
@@ -432,7 +433,7 @@ function crnm_get_workouts_by_client($request) {
         while ($query->have_posts()) {
             $query->the_post();
             $post_id = get_the_ID();
-            $workouts[] = crnm_process_workout_post($post_id);
+            $workouts[] = crnm_process_workout_post($post_id, $includeExerciseId);
         }
     }
 
