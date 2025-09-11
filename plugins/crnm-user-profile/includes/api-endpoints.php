@@ -53,6 +53,13 @@ function crnm_register_api_endpoints() {
         'permission_callback' => '__return_true' // Allow all access for testing
     ]);
 
+    // Endpoint for getting a single routine by ID
+    register_rest_route('crnm/v1', '/routines/(?P<id>\\d+)', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_routine_by_id',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
     // Endpoint for getting workouts by client
     register_rest_route('crnm/v1', '/workouts', [
         'methods' => 'GET',
@@ -280,6 +287,71 @@ function crnm_get_all_routines() {
 
     wp_reset_postdata();
     return $routines;
+}
+
+function crnm_get_routine_by_id($request) {
+    $post_id = isset($request['id']) ? intval($request['id']) : 0;
+
+    if (!$post_id) {
+        return new WP_Error('missing_id', 'Routine ID is required', ['status' => 400]);
+    }
+
+    $post = get_post($post_id);
+
+    if (!$post || $post->post_type !== 'routine' || $post->post_status !== 'publish') {
+        return new WP_Error('not_found', 'Routine not found', ['status' => 404]);
+    }
+
+    // Get ACF fields
+    $acf_fields = get_fields($post_id);
+
+    // Filter ACF fields to only include specific fields
+    $filtered_acf = [];
+
+    if (isset($acf_fields['description'])) {
+        $filtered_acf['description'] = $acf_fields['description'];
+    }
+
+    if (isset($acf_fields['image']) && is_array($acf_fields['image']) && isset($acf_fields['image']['url'])) {
+        $filtered_acf['image'] = $acf_fields['image']['url'];
+    } elseif (isset($acf_fields['image']) && is_string($acf_fields['image'])) {
+        $filtered_acf['image'] = $acf_fields['image'];
+    }
+
+    if (isset($acf_fields['video_url'])) {
+        $filtered_acf['video_url'] = $acf_fields['video_url'];
+    }
+
+    if (isset($acf_fields['alt_image']) && is_array($acf_fields['alt_image']) && isset($acf_fields['alt_image']['url'])) {
+        $filtered_acf['alt_image'] = $acf_fields['alt_image']['url'];
+    } elseif (isset($acf_fields['alt_image']) && is_string($acf_fields['alt_image'])) {
+        $filtered_acf['alt_image'] = $acf_fields['alt_image'];
+    }
+
+    if (isset($acf_fields['alt_video_url'])) {
+        $filtered_acf['alt_video_url'] = $acf_fields['alt_video_url'];
+    }
+
+    // Get muscle term
+    $muscle_terms = wp_get_post_terms($post_id, 'muscle');
+    $muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
+
+    $routine = [
+        'id' => $post_id,
+        'date' => get_the_date('', $post_id),
+        'slug' => get_post_field('post_name', $post_id),
+        'type' => get_post_type($post_id),
+        'title' => get_the_title($post_id),
+        'muscle' => $muscle ? [
+            'id' => $muscle->term_id,
+            'name' => $muscle->name,
+            'slug' => $muscle->slug,
+            'priority' => intval(get_field('priority', 'muscle_' . $muscle->term_id)),
+        ] : null,
+        'acf' => $filtered_acf
+    ];
+
+    return $routine;
 }
 
 function crnm_get_workouts_by_client_v2($request) {
