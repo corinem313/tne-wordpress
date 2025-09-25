@@ -575,6 +575,68 @@ add_action('rest_api_init', function() {
     ));
 });
 
+// Customize REST API response for routine posts
+add_filter('rest_prepare_routine', function($response, $post, $request) {
+
+		// Get muscle term
+		$muscle_terms = wp_get_post_terms($post->ID, 'muscle');
+		$muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
+
+		$filtered_acf = [];
+            
+		// Add description if it exists
+		$description = get_field('description', $post->ID);
+		if (isset($description)) {
+				$filtered_acf['description'] = $description;
+		}
+		
+		// Add image URL if it exists
+		$image = get_field('image', $post->ID);
+		if (isset($image) && is_array($image) && isset($image['url'])) {
+				$filtered_acf['image'] = $image['url'];
+		} elseif (isset($image) && is_string($image)) {
+				$filtered_acf['image'] = $image;
+		}
+		
+		// Add video URL if it exists
+		$video_url = get_field('video_url', $post->ID);
+		if (isset($video_url)) {
+				$filtered_acf['video_url'] = $video_url;
+		}
+		
+		// Add alt_image URL if it exists
+		$alt_image = get_field('alt_image', $post->ID);
+		if (isset($alt_image) && is_array($alt_image) && isset($alt_image['url'])) {
+				$filtered_acf['alt_image'] = $alt_image['url'];
+		} elseif (isset($alt_image) && is_string($alt_image)) {
+				$filtered_acf['alt_image'] = $alt_image;
+		}
+		
+		// Add alt_video_url if it exists
+		$alt_video_url = get_field('alt_video_url', $post->ID);
+		if (isset($alt_video_url)) {
+				$filtered_acf['alt_video_url'] = $alt_video_url;
+		}
+
+    $data = [
+			'id' => $post->ID,
+			'date' => get_the_date(),
+			'slug' => get_post_field('post_name'),
+			'type' => get_post_type(),
+			'title' => get_the_title(),
+			'muscle' => [
+				'id' => $muscle->term_id,
+				'name' => $muscle->name,
+				'slug' => $muscle->slug,
+				'priority' => intval(get_field('priority', 'muscle_' . $muscle->term_id)),
+			],
+			'acf' => $filtered_acf
+		];
+    
+    $response->set_data($data);
+    return $response;
+}, 10, 3);
+
 // Handle custom exercise values in the REST API
 add_filter('rest_pre_dispatch', function($result, $server, $request) {
     if ($request->get_method() === 'POST' && $request->get_route() === '/wp/v2/workout') {
