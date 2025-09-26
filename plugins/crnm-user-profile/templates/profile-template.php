@@ -145,7 +145,7 @@ wp_print_head_scripts();
                 </div>
 
 
-                <?php if (true) {  // TODO: Remove this once we have a real workout history 
+                <?php if (false) {  // TODO: Remove this once we have a real workout history 
 
                     // Get workouts for this user
                     $workouts_query = new WP_Query(array(

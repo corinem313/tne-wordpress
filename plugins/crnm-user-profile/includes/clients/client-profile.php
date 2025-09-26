@@ -297,21 +297,57 @@ add_action('acf/include_fields', function() {
 // Filter to control which ACF fields are exposed in REST API
 add_filter('rest_prepare_crnm_user_profile', function($response, $post, $request) {
     if (isset($response->data['acf'])) {
-        // Create a new array with only the fields we want to expose
-        $allowed_fields = array(
-            'first_name' => $response->data['acf']['first_name'] ?? null,
-            'last_name' => $response->data['acf']['last_name'] ?? null,
-            'email' => $response->data['acf']['email'] ?? null,
-            'trainer' => $response->data['acf']['trainer'] ?? null,
-            'gender' => $response->data['acf']['gender'] ?? null,
-            'year_of_birth' => $response->data['acf']['year_of_birth'] ?? null,
-            'weight' => $response->data['acf']['weight'] ?? null,
-            'height' => $response->data['acf']['height'] ?? null,
+        $post_id = $post->ID;
+        
+        // Get ACF fields
+        $acf_fields = get_fields($post_id);
+        
+        // Remove password field from ACF fields
+        if (isset($acf_fields['password'])) {
+            unset($acf_fields['password']);
+        }
+
+        // Get trainer information if assigned
+        $trainer_info = null;
+        if (isset($acf_fields['trainer']) && !empty($acf_fields['trainer'])) {
+            $trainer_id = $acf_fields['trainer'];
+            $trainer = get_post($trainer_id);
+            if ($trainer) {
+                $trainer_info = [
+                    'id' => $trainer_id,
+                    'name' => $trainer->post_title,
+                    'email' => get_field('email', $trainer_id)
+                ];
+            }
+        }
+        
+        // Create filtered ACF fields with only allowed fields
+        $allowed_acf_fields = array(
+            'first_name' => $acf_fields['first_name'] ?? null,
+            'last_name' => $acf_fields['last_name'] ?? null,
+            'email' => $acf_fields['email'] ?? null,
+            'trainer' => $acf_fields['trainer'] ?? null,
+            'gender' => $acf_fields['gender'] ?? null,
+            'year_of_birth' => $acf_fields['year_of_birth'] ?? null,
+            'weight' => $acf_fields['weight'] ?? null,
+            'height' => $acf_fields['height'] ?? null,
             // Add your new field here, for example:
-            // 'phone' => $response->data['acf']['phone'] ?? null,
-            // 'address' => $response->data['acf']['address'] ?? null,
+            // 'phone' => $acf_fields['phone'] ?? null,
+            // 'address' => $acf_fields['address'] ?? null,
         );
-        $response->data['acf'] = $allowed_fields;
+        
+        // Create client array similar to crnm_get_all_clients structure
+        $client_data = [
+            'id' => $post_id,
+            'title' => get_the_title($post_id),
+            'date' => get_the_date('', $post_id),
+            'type' => get_post_type($post_id),
+            'acf' => $allowed_acf_fields,
+            'trainer' => $trainer_info
+        ];
+        
+        // Replace the entire response data with our custom structure
+        $response->set_data($client_data);
     }
     return $response;
 }, 10, 3);
