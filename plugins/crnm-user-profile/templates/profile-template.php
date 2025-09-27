@@ -132,6 +132,27 @@ wp_print_head_scripts();
                     </div>
                 </div>
 
+                <!-- iOS App -->
+                <div class="user-profile__card user-profile__app-banner">
+                    <div class="user-profile__app-banner-content">
+                        <div class="user-profile__app-banner-icon">
+                        <i class="fa-brands fa-app-store"></i>
+                        </div>
+                        <div class="user-profile__app-banner-text">
+                            <h3 class="user-profile__app-banner-title"><?php _e('Get TNoxus, the Team No Excuses app', 'crnm_tne'); ?></h3>
+                            <p class="user-profile__app-banner-description">
+                                <?php _e('Take your workouts anywhere with our mobile app. Track progress, access workouts, and stay motivated on the go.', 'crnm_tne'); ?>
+                            </p>
+                        </div>
+                        <div class="user-profile__app-banner-button">
+                            <a href="https://apps.apple.com/us/app/tnoxus/id6747602327" class="user-profile__download-button">
+                                <i class="fa-light fa-arrow-up-right-from-square"></i>
+                                <?php _e('Download on App Store', 'crnm_tne'); ?>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="user-profile__card">
                     <div class="user-profile__coming-soon">
                         <div class="user-profile__coming-soon-icon">
