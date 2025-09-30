@@ -676,12 +676,20 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
     $expanded_training = [];
     foreach ( $rows as $training_item ) {
         $expanded_routines = [];
-        if ( isset( $training_item['routine'] ) && is_array( $training_item['routine'] ) ) {
+        
+        // Skip if routine array is empty
+        if ( isset( $training_item['routine'] ) && is_array( $training_item['routine'] ) && !empty( $training_item['routine'] ) ) {
             foreach ( $training_item['routine'] as $routine_item ) {
                 $exercise_id = $routine_item['exercise'];
                 $exercise_post = get_post( $exercise_id );
                 $exercise_title = $exercise_post ? $exercise_post->post_title : '';
                 $exercise_description = $exercise_post ? get_field('description', $exercise_id) : '';
+                
+                // Skip exercises with empty/null descriptions
+                if ( empty( $exercise_description ) || is_null( $exercise_description ) ) {
+                    continue;
+                }
+                
                 $muscle_terms = $exercise_post ? wp_get_post_terms( $exercise_id, 'muscle' ) : [];
                 $muscle = ! empty( $muscle_terms ) ? $muscle_terms[0]->name : '';
                 $muscle_id = ! empty( $muscle_terms ) ? $muscle_terms[0]->term_id : 0;
@@ -696,12 +704,16 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
                 ];
             }
         }
-        $expanded_training[] = [
-            'routine'     => $expanded_routines,
-            'sets'        => $training_item['sets'] ?? '',
-            'description' => $training_item['description'] ?? '',
-            'rest_time'   => $training_item['rest_time'] ?? '',
-        ];
+        
+        // Only add routine to training if it has valid exercises
+        if ( !empty( $expanded_routines ) ) {
+            $expanded_training[] = [
+                'routine'     => $expanded_routines,
+                'sets'        => $training_item['sets'] ?? '',
+                'description' => $training_item['description'] ?? '',
+                'rest_time'   => $training_item['rest_time'] ?? '',
+            ];
+        }
     }
     $data['training'] = $expanded_training;
 
