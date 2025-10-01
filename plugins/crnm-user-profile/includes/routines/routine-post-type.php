@@ -637,45 +637,72 @@ add_filter('rest_prepare_routine', function($response, $post, $request) {
     return $response;
 }, 10, 3);
 
-// Handle custom exercise values in the REST API
-add_filter('rest_pre_dispatch', function($result, $server, $request) {
-    if ($request->get_method() === 'POST' && $request->get_route() === '/wp/v2/workout') {
-        $params = $request->get_params();
+// Auto-populate missing Muscle and Description fields for routine posts
+add_action('save_post_routine', 'crnm_auto_populate_routine_fields', 20, 3);
+add_action('acf/save_post', 'crnm_auto_populate_routine_fields_acf', 20, 1);
+
+function crnm_auto_populate_routine_fields($post_id, $post, $update) {
+    // Only run for routine posts
+    if ($post->post_type !== 'routine') {
+        return;
+    }
+    
+    // Skip if this is a revision or autosave
+    if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {
+        return;
+    }
+    
+    // Skip if this is an update and we don't want to override existing data
+    if ($update) {
+        return;
+    }
+    
+    crnm_set_default_routine_fields($post_id);
+}
+
+function crnm_auto_populate_routine_fields_acf($post_id) {
+    // Only run for routine posts
+    if (get_post_type($post_id) !== 'routine') {
+        return;
+    }
+    
+    // Skip if this is a revision or autosave
+    if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {
+        return;
+    }
+    
+    crnm_set_default_routine_fields($post_id);
+}
+
+function crnm_set_default_routine_fields($post_id) {
+    $updated = false;
+    
+    // Check and set default muscle if empty
+    $muscle = get_field('muscle', $post_id);
+    if (empty($muscle)) {
+        // Get the "tbd" muscle term
+        $tbd_term = get_term_by('slug', 'tbd', 'muscle');
+				$tbd_term_id = $tbd_term->term_id;
         
-        // Check if this is a custom exercise value
-        if (!empty($params['exercise']) && !is_numeric($params['exercise'])) {
-            // Create a new routine post with the custom exercise value
-            $post_data = array(
-                'post_title' => sanitize_text_field($params['exercise']),
-                'post_type' => 'routine',
-                'post_status' => 'publish'
-            );
-            
-            $post_id = wp_insert_post($post_data);
-            
-            if (!is_wp_error($post_id)) {
-                // Update the exercise field
-                update_field('exercise', $params['exercise'], $post_id);
-                
-                // If muscle is provided, update it
-                if (!empty($params['muscle'])) {
-                    update_field('muscle', $params['muscle'], $post_id);
-                }
-                
-                // If description is provided, update it
-                if (!empty($params['description'])) {
-                    update_field('description', $params['description'], $post_id);
-                }
-                
-                // Return the newly created post
-                $post = get_post($post_id);
-                return rest_ensure_response($post);
-            }
+        if (isset($tbd_term_id)) {
+            update_field('muscle', $tbd_term_id, $post_id);
+            $updated = true;
+            error_log("DEBUG: Set default muscle (TBD) for routine post ID: $post_id");
         }
     }
     
-    return $result;
-}, 10, 3);
+    // Check and set default description if empty
+    $description = get_field('description', $post_id);
+    if (empty($description)) {
+        update_field('description', 'To be determined', $post_id);
+        $updated = true;
+        error_log("DEBUG: Set default description for routine post ID: $post_id");
+    }
+    
+    if ($updated) {
+        error_log("DEBUG: Auto-populated missing fields for routine post ID: $post_id");
+    }
+}
 
 // Add Priority column to Muscle taxonomy
 function crnm_add_muscle_priority_column($columns) {
