@@ -695,6 +695,7 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
                 $muscle_id = ! empty( $muscle_terms ) ? $muscle_terms[0]->term_id : 0;
                 $expanded_routines[] = [
                     'exercise'    => $exercise_title,
+                    'exerciseId'  => $exercise_id,
                     'description' => $exercise_description,
                     'muscle'      => $muscle,
                     'muscleId'    => $muscle_id,
