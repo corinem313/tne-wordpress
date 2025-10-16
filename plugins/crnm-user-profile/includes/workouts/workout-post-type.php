@@ -605,6 +605,44 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
     if (!empty($fields)) {
         if (isset($fields['date'])) {
             update_field('date', $fields['date'], $post->ID);
+            
+            // Update post date based on ACF date field
+            $workout_date = $fields['date'];
+            if ($workout_date) {
+                // Convert the date to proper format for WordPress
+                // ACF date field returns format: m/d/Y (e.g., "12/25/2024")
+                $date_parts = explode('/', $workout_date);
+                if (count($date_parts) === 3) {
+                    $month = $date_parts[0];
+                    $day = $date_parts[1];
+                    $year = $date_parts[2];
+                    
+                    // Create MySQL datetime format
+                    $post_date = sprintf('%04d-%02d-%02d 00:00:00', $year, $month, $day);
+                    $post_date_gmt = get_gmt_from_date($post_date);
+                    
+                    // Determine if this is a future date
+                    $current_time = current_time('timestamp');
+                    $workout_timestamp = strtotime($post_date);
+                    $is_future = $workout_timestamp > $current_time;
+                    
+                    // Set appropriate post status
+                    $post_status = $is_future ? 'future' : 'publish';
+                    
+                    // Update the post date and status
+                    $result = wp_update_post(array(
+                        'ID' => $post->ID,
+                        'post_date' => $post_date,
+                        'post_date_gmt' => $post_date_gmt,
+                        'post_status' => $post_status,
+                        'edit_date' => true
+                    ));
+                    
+                    if (is_wp_error($result)) {
+                        error_log("CRNM REST API Workout Date Update Error: " . $result->get_error_message());
+                    }
+                }
+            }
         }
 
         if (isset($fields['client'])) {
@@ -644,6 +682,7 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
         }
     }
 }, 10, 3);
+
 
 /**
  * Customize REST API response for workout posts
@@ -820,3 +859,89 @@ function trigger_workout_completion_notification($post_id) {
 	}
 }
 add_action('acf/save_post', 'trigger_workout_completion_notification', 10, 1);
+
+/**
+ * Update workout post date based on ACF date field
+ */
+function crnm_update_workout_post_date($post_id) {
+    // Only process workout posts
+    if (get_post_type($post_id) !== 'workout') {
+        return;
+    }
+    
+    // Get the date field value
+    $workout_date = get_field('date', $post_id);
+    
+    if ($workout_date) {
+        // Handle different possible date formats
+        $post_date = null;
+        
+        // Try different date parsing approaches
+        if (strpos($workout_date, '/') !== false) {
+            // Format: m/d/Y (e.g., "10/20/2025")
+            $date_parts = explode('/', $workout_date);
+            if (count($date_parts) === 3) {
+                $month = $date_parts[0];
+                $day = $date_parts[1];
+                $year = $date_parts[2];
+                $post_date = sprintf('%04d-%02d-%02d 00:00:00', $year, $month, $day);
+            }
+        } elseif (strpos($workout_date, '-') !== false) {
+            // Format: Y-m-d (e.g., "2025-10-20")
+            $post_date = $workout_date . ' 00:00:00';
+        } else {
+            // Try strtotime as fallback
+            $timestamp = strtotime($workout_date);
+            if ($timestamp !== false) {
+                $post_date = date('Y-m-d H:i:s', $timestamp);
+            }
+        }
+        
+        if ($post_date) {
+            $post_date_gmt = get_gmt_from_date($post_date);
+            
+            // Determine if this is a future date
+            $current_time = current_time('timestamp');
+            $workout_timestamp = strtotime($post_date);
+            $is_future = $workout_timestamp > $current_time;
+            
+            // Set appropriate post status
+            $post_status = $is_future ? 'future' : 'publish';
+            
+            // Update the post date and status
+            $update_data = array(
+                'ID' => $post_id,
+                'post_date' => $post_date,
+                'post_date_gmt' => $post_date_gmt,
+                'post_status' => $post_status,
+                'edit_date' => true
+            );
+            
+            $result = wp_update_post($update_data);
+            
+            if (is_wp_error($result)) {
+                error_log("CRNM Workout Date Update Error: " . $result->get_error_message());
+            }
+        }
+    }
+}
+add_action('acf/save_post', 'crnm_update_workout_post_date', 5, 1);
+
+// Also hook into wp_insert_post to catch any cases where ACF save_post might not fire
+add_action('wp_insert_post', 'crnm_update_workout_post_date_on_insert', 10, 3);
+
+/**
+ * Update workout post date on post insert/update
+ */
+function crnm_update_workout_post_date_on_insert($post_id, $post, $update) {
+    // Only process workout posts and only on creation (not updates to avoid conflicts)
+    if (get_post_type($post_id) !== 'workout' || $update) {
+        return;
+    }
+    
+    // Small delay to ensure ACF fields are saved
+    wp_schedule_single_event(time() + 1, 'crnm_delayed_workout_date_update', array($post_id));
+}
+
+// Handle the delayed update
+add_action('crnm_delayed_workout_date_update', 'crnm_update_workout_post_date');

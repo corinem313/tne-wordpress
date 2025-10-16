@@ -373,7 +373,7 @@ function crnm_get_workouts_by_client_v2($request) {
         'post_type' => 'workout',
         'author' => $trainer_id,
         'posts_per_page' => $latest ? 7 : -1,
-        'post_status' => 'publish',
+        'post_status' => ['publish', 'future'],
         'meta_query' => [
             [
                 'key' => 'client',
@@ -381,14 +381,13 @@ function crnm_get_workouts_by_client_v2($request) {
                 'compare' => '='
             ]
         ],
-        'orderby' => 'meta_value_num',
-        'meta_key' => 'date',
+        'orderby' => 'date',
         'order' => 'DESC'
     ];
 
     $query = new WP_Query($args);
     $workouts = [];
-
+    
     if ($query->have_posts()) {
         while ($query->have_posts()) {
             $query->the_post();
@@ -414,7 +413,7 @@ function crnm_get_workouts_by_client($request) {
     $args = [
         'post_type' => 'workout',
         'posts_per_page' => $latest ? 7 : -1,
-        'post_status' => 'publish',
+        'post_status' => ['publish', 'future'],
         'meta_query' => [
             [
                 'key' => 'client',
@@ -422,8 +421,7 @@ function crnm_get_workouts_by_client($request) {
                 'compare' => '='
             ]
         ],
-        'orderby' => 'meta_value_num',
-        'meta_key' => 'date',
+        'orderby' => 'date',
         'order' => 'DESC'
     ];
 
