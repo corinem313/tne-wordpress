@@ -206,6 +206,27 @@ add_action( 'acf/include_fields', function() {
 	'title' => 'Routine Fields',
 	'fields' => array(
 		array(
+			'key' => 'field_spanish_routine',
+			'label' => 'Spanish',
+			'name' => 'spanish',
+			'aria-label' => '',
+			'type' => 'text',
+			'instructions' => 'Thies optional field is used to add a Spanish translation of the routine.',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'default_value' => '',
+			'maxlength' => '',
+			'allow_in_bindings' => 0,
+			'placeholder' => '',
+			'prepend' => '',
+			'append' => '',
+		),
+		array(
 			'key' => 'field_67cf9d2c4e521',
 			'label' => 'Muscle',
 			'name' => 'muscle',
@@ -556,6 +577,10 @@ add_action('rest_after_insert_routine', function ($post, $request, $creating) {
 		if (isset($fields['description'])) {
 			update_field('description', $fields['description'], $post->ID);
 		}
+
+		if (isset($fields['spanish'])) {
+			update_field('spanish', $fields['spanish'], $post->ID);
+		}
 	}
 }, 10, 3);
 
@@ -617,6 +642,9 @@ add_filter('rest_prepare_routine', function($response, $post, $request) {
 		if (isset($alt_video_url)) {
 				$filtered_acf['alt_video_url'] = $alt_video_url;
 		}
+		
+		// Add spanish translation
+		$spanish = get_field('spanish', $post->ID);
 
     $data = [
 			'id' => $post->ID,
@@ -624,6 +652,7 @@ add_filter('rest_prepare_routine', function($response, $post, $request) {
 			'slug' => get_post_field('post_name'),
 			'type' => get_post_type(),
 			'title' => get_the_title(),
+			'spanish' => $spanish ?: '',
 			'muscle' => [
 				'id' => $muscle->term_id,
 				'name' => $muscle->name,
