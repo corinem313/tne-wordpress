@@ -81,6 +81,13 @@ function crnm_register_api_endpoints() {
         'permission_callback' => '__return_true' // Allow all access for testing
     ]);
 
+    // Endpoint for getting all trainers
+    register_rest_route('crnm/v1', '/schedules', [
+        'methods' => 'POST',
+        'callback' => 'crnm_get_all_schedules',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
     // Register device token endpoint
     register_rest_route('crnm/v1', '/device-token', [
         'methods' => 'POST',
@@ -440,6 +447,63 @@ function crnm_get_workouts_by_client($request) {
     return $workouts;
 }
 
+
+
+function crnm_get_all_schedules($request) {
+    $params = $request->get_params();
+    $trainer_id = $params['trainer_id'];
+    $date = $params['date'];
+    $includeExerciseId = $params['includeExerciseId'] ?? false;
+
+    if (!$trainer_id) {
+        return new WP_Error('missing_trainer_id', 'Trainer ID is required', ['status' => 400]);
+    }
+    
+    if (!$date) {
+        return new WP_Error('missing_date', 'Date is required', ['status' => 400]);
+    }
+
+    $args = [
+        'post_type' => 'workout',
+        'author' => $trainer_id,
+        'posts_per_page' => -1,
+        'post_status' => ['publish', 'future'],
+        'date_query' => [
+            [
+                'year' => date('Y', strtotime($date)),
+                'month' => date('n', strtotime($date)),
+                'day' => date('j', strtotime($date))
+            ]
+        ],
+        'orderby' => 'date',
+        'order' => 'DESC'
+    ];
+
+    $query = new WP_Query($args);
+    $workouts = [];
+    
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+            $date = get_field('date', $post_id);
+            $time = get_field('time', $post_id);
+            $client_id = get_field('client', $post_id);
+            $client_name = $client_id ? get_the_title($client_id) : '';
+
+            $workouts[] = [
+                'date' => $date,
+                'time' => $time,
+                'client' => $client_name
+            ];
+        }
+    }
+
+    wp_reset_postdata();
+    return $workouts;
+}
+
+
 function crnm_get_all_trainers() {
     $args = [
         'post_type' => 'crnm_trainer',
@@ -479,6 +543,7 @@ function crnm_get_all_trainers() {
     wp_reset_postdata();
     return $trainers;
 }
+
 
 /**
  * Login using WordPress's wp_signon function

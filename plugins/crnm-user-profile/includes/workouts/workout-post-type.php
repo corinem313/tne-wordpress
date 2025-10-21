@@ -67,6 +67,76 @@ add_action( 'acf/include_fields', function() {
 			'allow_in_bindings' => 0,
 		),
 		array(
+			'key' => 'field_6806653e66a16',
+			'label' => 'Time',
+			'name' => 'time',
+			'aria-label' => '',
+			'type' => 'select',
+			'instructions' => '',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'choices' => array(
+				'4:00AM' => '4:00AM',
+				'4:30AM' => '4:30AM',
+				'5:00AM' => '5:00AM',
+				'5:30AM' => '5:30AM',
+				'6:00AM' => '6:00AM',
+				'6:30AM' => '6:30AM',
+				'7:00 AM' => '7:00 AM',
+				'7:30 AM' => '7:30 AM',
+				'8:00 AM' => '8:00 AM',
+				'8:30 AM' => '8:30 AM',
+				'9:00 AM' => '9:00 AM',
+				'9:30 AM' => '9:30 AM',
+				'10:00 AM' => '10:00 AM',
+				'10:30 AM' => '10:30 AM',
+				'11:00 AM' => '11:00 AM',
+				'11:30 AM' => '11:30 AM',
+				'12:00 PM' => '12:00 PM',
+				'12:30 PM' => '12:30 PM',
+				'1:00 PM' => '1:00 PM',
+				'1:30 PM' => '1:30 PM',
+				'2:00 PM' => '2:00 PM',
+				'2:30 PM' => '2:30 PM',
+				'3:00 PM' => '3:00 PM',
+				'3:30 PM' => '3:30 PM',
+				'4:00 PM' => '4:00 PM',
+				'4:30 PM' => '4:30 PM',
+				'5:00 PM' => '5:00 PM',
+				'5:30 PM' => '5:30 PM',
+				'6:00 PM' => '6:00 PM',
+				'6:30 PM' => '6:30 PM',
+				'7:00 PM' => '7:00 PM',
+				'7:30 PM' => '7:30 PM',
+				'8:00 PM' => '8:00 PM',
+				'8:30 PM' => '8:30 PM',
+				'9:00 PM' => '9:00 PM',
+				'9:30 PM' => '9:30 PM',
+				'10:00 PM' => '10:00 PM',
+				'10:30 PM' => '10:30 PM',
+				'11:00 PM' => '11:00 PM',
+				'11:30 PM' => '11:30 PM',
+			),
+			'default_value' => '',
+			'return_format' => 'value',
+			'multiple' => 0,
+			'acfe_settings' => '',
+			'acfe_validate' => '',
+			'allow_null' => 1,
+			'acfe_permissions' => '',
+			'allow_in_bindings' => 0,
+			'ui' => 0,
+			'ajax' => 0,
+			'placeholder' => '',
+			'allow_custom' => 0,
+			'search_placeholder' => '',
+		),
+		array(
 			'key' => 'field_6806653e66a13',
 			'label' => 'Client',
 			'name' => 'client',
@@ -549,6 +619,7 @@ function crnm_add_workout_columns($columns) {
     // $new_columns['title']  = __('Workout Title');
     $new_columns['client'] = __('Client');
     $new_columns['workout_date']   = __('Workout Date');
+    $new_columns['workout_time']   = __('Time');
     $new_columns['completed'] = __('Completed');
     $new_columns['in_person'] = __('In Person');
     $new_columns['trainer'] = __('Trainer');
@@ -577,6 +648,9 @@ function crnm_render_workout_columns($column, $post_id) {
         } else {
             echo '—';
         }
+    } elseif ($column === 'workout_time') {
+        $time = get_field('time', $post_id);
+        echo $time ? esc_html($time) : '—';
     } elseif ($column === 'completed') {
         $completed = get_field('completed', $post_id);
         echo $completed ? '✓' : '—';
@@ -661,6 +735,10 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
             update_field('muscles', $fields['muscles'], $post->ID);
         }
 
+        // if (isset($fields['time'])) {
+        //     update_field('time', $fields['time'], $post->ID);
+        // }
+
         if (isset($fields['training']) && is_array($fields['training'])) {
             $formatted_training = [];
             foreach ($fields['training'] as $row) {
@@ -703,6 +781,7 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
 		}
     $data = [
         'date'     => get_field('date', $post->ID),
+        // 'time'     => get_field('time', $post->ID),
         'client'   => get_field('client', $post->ID),
         'training' => [],
 				'completed' => get_field('completed', $post->ID) ?: false,
