@@ -493,7 +493,7 @@ function crnm_get_all_schedules($request) {
 
             $workouts[] = [
                 'date' => $date,
-                'time' => $time,
+                'time' => $time ?? '',
                 'client' => $client_name
             ];
         }

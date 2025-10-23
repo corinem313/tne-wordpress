@@ -735,9 +735,9 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
             update_field('muscles', $fields['muscles'], $post->ID);
         }
 
-        // if (isset($fields['time'])) {
-        //     update_field('time', $fields['time'], $post->ID);
-        // }
+        if (isset($fields['time'])) {
+            update_field('time', $fields['time'], $post->ID);
+        }
 
         if (isset($fields['training']) && is_array($fields['training'])) {
             $formatted_training = [];
@@ -781,7 +781,7 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
 		}
     $data = [
         'date'     => get_field('date', $post->ID),
-        // 'time'     => get_field('time', $post->ID),
+        'time'     => get_field('time', $post->ID),
         'client'   => get_field('client', $post->ID),
         'training' => [],
 				'completed' => get_field('completed', $post->ID) ?: false,

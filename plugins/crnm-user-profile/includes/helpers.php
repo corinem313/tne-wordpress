@@ -94,6 +94,7 @@ function crnm_process_workout_post($post_id, $includeExerciseId) {
 
     return [
         'date'     => $acf_fields['date'],
+        'time'     => $acf_fields['time'] ?? '',
         'client'   => $acf_fields['client'],
         'completed' => $acf_fields['completed'] ?: false,
         'in_person' => $acf_fields['in_person'] ?: false,
@@ -127,4 +128,26 @@ function crnm_get_full_user_profile($user_id) {
     }
 
     return null;
+}
+
+function tne_hmac_sign($secret, $body) {
+    return hash_hmac('sha256', $body, $secret);
+}
+
+
+// Notify the CloudFlare Worker
+function tne_notify_worker($endpoint, $payload) {
+    $body = wp_json_encode($payload);
+    $secret = defined('WP_WEBHOOK_HMAC_SECRET') ? WP_WEBHOOK_HMAC_SECRET : 'set_me_in_wp_config';
+    $sig = tne_hmac_sign($secret, $body);
+
+    $res = wp_remote_post($endpoint, [
+        'headers' => [
+        'Content-Type' => 'application/json',
+        'x-tne-signature' => $sig,
+        ],
+        'body'    => $body,
+        'timeout' => 15,
+    ]);
+    return $res;
 }
