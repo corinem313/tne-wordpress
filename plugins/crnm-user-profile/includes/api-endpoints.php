@@ -240,7 +240,7 @@ function crnm_get_all_routines() {
             
             // Filter ACF fields to only include specific fields
             $filtered_acf = [];
-            
+                   
             // Add description if it exists
             if (isset($acf_fields['description'])) {
                 $filtered_acf['description'] = $acf_fields['description'];
@@ -281,6 +281,7 @@ function crnm_get_all_routines() {
                 'slug' => get_post_field('post_name'),
                 'type' => get_post_type(),
                 'title' => get_the_title(),
+                'spanish' => $acf_fields['spanish'] ?: '',
                 'muscle' => $muscle ? [
                     'id' => $muscle->term_id,
                     'name' => $muscle->name,
@@ -349,6 +350,7 @@ function crnm_get_routine_by_id($request) {
         'slug' => get_post_field('post_name', $post_id),
         'type' => get_post_type($post_id),
         'title' => get_the_title($post_id),
+        'spanish' => $acf_fields['spanish'] ?: '',
         'muscle' => $muscle ? [
             'id' => $muscle->term_id,
             'name' => $muscle->name,
