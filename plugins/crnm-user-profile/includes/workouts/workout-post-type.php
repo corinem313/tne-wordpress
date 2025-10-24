@@ -867,19 +867,21 @@ function trigger_workout_notification($post_id, $post, $update) {
 	$device_token = get_user_meta($client_wp_user_id, 'device_token', true);
 	
 	if ($device_token) {
-			// Send notification to client
-			$notification_data = array(
-					'type' => 'new_workout',
-					'workout_id' => $post_id,
-					'date' => $workout_date
+			// Send notification to client via CloudFlare Worker
+			$payload = array(
+					'clientId' => (string) $client_wp_user_id,
+					'deviceTokens' => array($device_token),
+					'message' => "Your trainer has created a new workout for $workout_date",
+					'badge' => 1,
+					'notificationType' => 'new_workout',
+					'postId' => (string) $post_id
 			);
+
+			// Log to a specific file for easier tracking
+			$log_message = "[" . date('Y-m-d H:i:s') . "] Payload New Workout Notification: " . var_export($payload, true) . "\n";
+			file_put_contents(WP_CONTENT_DIR . '/tne-notifications.log', $log_message, FILE_APPEND | LOCK_EX);
 			
-			send_apns_notification(
-					$device_token,
-					'New Workout Assigned',
-					"Your trainer has created a new workout for $workout_date",
-					$notification_data
-			);
+			tne_notify_worker(CLOUDFLARE_WORKER_URL, $payload);
 	}
 }
 add_action('wp_insert_post', 'trigger_workout_notification', 10, 3);
@@ -921,19 +923,21 @@ function trigger_workout_completion_notification($post_id) {
 					// Get client name
 					$client_name = get_the_title($client_id);
 					
-					// Send notification to trainer
-					$notification_data = array(
-							'type' => 'workout_completed',
-							'client_id' => $client_id,
-							'workout_id' => $post_id
+					// Send notification to trainer via CloudFlare Worker
+					$payload = array(
+							'clientId' => (string) $trainer_wp_user_id,
+							'deviceTokens' => array($device_token),
+							'message' => "$client_name has completed their workout",
+							'badge' => 1,
+							'notificationType' => 'workout_completed',
+							'postId' => (string) $post_id
 					);
 					
-					send_apns_notification(
-							$device_token,
-							'Workout Completed',
-							"$client_name has completed their workout",
-							$notification_data
-					);
+					// Log to a specific file for easier tracking
+					$log_message = "[" . date('Y-m-d H:i:s') . "] Payload Workout Completion Notification: " . var_export($payload, true) . "\n";
+					file_put_contents(WP_CONTENT_DIR . '/tne-notifications.log', $log_message, FILE_APPEND | LOCK_EX);
+					
+					tne_notify_worker(CLOUDFLARE_WORKER_URL, $payload);
 			}
 	}
 }
