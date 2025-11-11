@@ -51,6 +51,16 @@ function crnm_add_trainer_role() {
             'delete_workouts' => true,
             'delete_others_workouts' => false,
             'delete_published_workouts' => true,
+            // Add specific capabilities for routines
+            'read_routine' => true,
+            'edit_routine' => true,
+            'edit_routines' => true,
+            'edit_others_routines' => true,
+            'publish_routines' => true,
+            'delete_routine' => true,
+            'delete_routines' => true,
+            'delete_others_routines' => true,
+            'delete_published_routines' => true,
         )
     );
 }
@@ -302,7 +312,6 @@ function crnm_hide_post_types_from_trainer() {
         // Remove access to Pages
         remove_menu_page('edit.php?post_type=page');
         remove_menu_page('edit.php?post_type=crnm_trainer');
-        remove_menu_page('edit.php?post_type=routine');
         // Remove access to Media
         remove_menu_page('upload.php');
         // Remove access to Comments
@@ -322,6 +331,7 @@ function crnm_filter_trainer_content($query) {
     }
     
     // Only modify queries for our custom post types
+    // Note: routines are excluded so trainers can see and edit all routines
     if (in_array($query->get('post_type'), array('crnm_user_profile', 'workout'))) {
         $query->set('author', get_current_user_id());
     }
@@ -337,7 +347,7 @@ function crnm_redirect_trainer_restricted_pages() {
     global $pagenow;
     
     // List of restricted post types
-    $restricted_post_types = array('post', 'page', 'crnm_trainer', 'routine');
+    $restricted_post_types = array('post', 'page', 'crnm_trainer');
     
     // Check if we're on a restricted post type
     $current_post_type = isset($_GET['post_type']) ? $_GET['post_type'] : '';

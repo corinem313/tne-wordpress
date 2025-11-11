@@ -38,7 +38,7 @@ add_action( 'init', function() {
 	'show_in_rest' => true,
 	'rest_base' => 'routines',
 	'rest_controller_class' => 'WP_REST_Posts_Controller',
-	'capability_type' => 'post',
+	'capability_type' => ['routine', 'routines'],
 	'map_meta_cap' => true,
 	'menu_icon' => 'dashicons-index-card',
 	'supports' => array(
@@ -52,33 +52,43 @@ add_action( 'init', function() {
 } );
 
 // Add custom capability check for routines
-add_filter('rest_authorization_required_cap', function($cap, $post_type, $post_id, $user_id) {
-    if ($post_type === 'routine') {
-        // For administrators, allow all operations
-        if (user_can($user_id, 'administrator')) {
-            return true;
-        }
+// add_filter('rest_authorization_required_cap', function($cap, $post_type, $post_id, $user_id) {
+//     if ($post_type === 'routine') {
+//         // For administrators, allow all operations
+//         if (user_can($user_id, 'administrator')) {
+//             return true;
+//         }
         
-        // For other users, use standard post capabilities
-        return $cap;
-    }
-    return $cap;
-}, 10, 4);
+//         // For trainers with routine capabilities, allow access
+//         if (user_can($user_id, 'edit_routines')) {
+//             return true;
+//         }
+        
+//         // For other users, use standard post capabilities
+//         return $cap;
+//     }
+//     return $cap;
+// }, 10, 4);
 
 // Add custom authentication check for routines
-add_filter('rest_authentication_errors', function($result) {
-    // If a previous authentication check was applied, pass that result along
-    if (true === $result || is_wp_error($result)) {
-        return $result;
-    }
+// add_filter('rest_authentication_errors', function($result) {
+//     // If a previous authentication check was applied, pass that result along
+//     if (true === $result || is_wp_error($result)) {
+//         return $result;
+//     }
     
-    // If the user is an administrator, allow access
-    if (current_user_can('administrator')) {
-        return true;
-    }
+//     // If the user is an administrator, allow access
+//     if (current_user_can('administrator')) {
+//         return true;
+//     }
     
-    return $result;
-});
+//     // If the user is a trainer with routine capabilities, allow access
+//     if (current_user_can('edit_routines')) {
+//         return true;
+//     }
+    
+//     return $result;
+// });
 
 add_action( 'init', function() {
 	register_taxonomy( 'muscle', array(
