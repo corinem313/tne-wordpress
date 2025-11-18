@@ -759,6 +759,10 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
             update_field('training', $formatted_training, $post->ID);
         }
     }
+    
+    // Trigger notification after all fields are saved
+    error_log("REST API: Triggering notification for post ID: " . $post->ID);
+    trigger_workout_notification($post->ID);
 }, 10, 3);
 
 
@@ -844,12 +848,36 @@ add_filter('rest_prepare_workout', function( $response, $post, $request ) {
 /**
  * Trigger notification when a workout is created
  */
-function trigger_workout_notification($post_id, $post, $update) {
-	// Only trigger for new workouts
-	if ($update || $post->post_type !== 'workout') {
+function trigger_workout_notification($post_id) {
+	// Check if this is an autosave or a revision
+	if (wp_is_post_autosave($post_id) || wp_is_post_revision($post_id)) {
+		error_log("THIS IS AN AUTOSAVE OR A REVISION");
 		return;
 	}
 	
+	// Only trigger for workout post type
+	if (get_post_type($post_id) !== 'workout') {
+		error_log("THIS IS NOT A WORKOUT POST TYPE");
+		return;
+	}
+	
+	// Check if this is a new post (not an update) by looking at post date vs current time
+	$post = get_post($post_id);
+	if (!$post || !in_array($post->post_status, ['publish', 'future'])) {
+		error_log("THIS IS NOT A NEW POST");
+		return;
+	}
+	
+	$post_date = strtotime($post->post_date);
+	$current_time = current_time('timestamp');
+	$time_diff = $current_time - $post_date;
+	
+	// If the post was created more than 5 minutes ago, it's likely an update
+	if ($time_diff > 300) {
+		error_log("THIS IS NOT A NEW POST");
+		return;
+	}
+
 	// Get workout details
 	$client_id = get_field('client', $post_id);
 	// Get the client WordPress user ID by the email ACF field
@@ -878,13 +906,12 @@ function trigger_workout_notification($post_id, $post, $update) {
 			);
 
 			// Log to a specific file for easier tracking
-			$log_message = "[" . date('Y-m-d H:i:s') . "] Payload New Workout Notification: " . var_export($payload, true) . "\n";
-			file_put_contents(WP_CONTENT_DIR . '/tne-notifications.log', $log_message, FILE_APPEND | LOCK_EX);
+			error_log("Sending notification to client: " . var_export($payload, true));
 			
 			tne_notify_worker(CLOUDFLARE_WORKER_URL, $payload);
 	}
 }
-add_action('wp_insert_post', 'trigger_workout_notification', 10, 3);
+// Note: Notification is triggered directly in rest_after_insert_workout hook for REST API requests
 
 
 /**

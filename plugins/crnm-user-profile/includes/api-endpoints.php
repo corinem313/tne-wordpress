@@ -254,8 +254,8 @@ function crnm_get_all_routines() {
             }
             
             // Add video URL if it exists
-            if (isset($acf_fields['video_url'])) {
-                $filtered_acf['video_url'] = $acf_fields['video_url'];
+            if (isset($acf_fields['video'])) {
+                $filtered_acf['video_url'] = $acf_fields['video'];
             }
             
             // Add alt_image URL if it exists

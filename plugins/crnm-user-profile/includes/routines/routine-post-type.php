@@ -320,6 +320,24 @@ add_action( 'acf/include_fields', function() {
 			'preview_size' => 'medium',
 		),
 		array(
+			'key' => 'field_video_app',
+			'label' => 'App Video',
+			'name' => 'video',
+			'aria-label' => '',
+			'type' => 'url',
+			'instructions' => 'Video URL for the app',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'default_value' => '',
+			'allow_in_bindings' => 0,
+			'placeholder' => '',
+		),
+		array(
 			'key' => 'field_67cf97dbcb201',
 			'label' => 'Video URL',
 			'name' => 'video_url',
@@ -634,7 +652,7 @@ add_filter('rest_prepare_routine', function($response, $post, $request) {
 		}
 		
 		// Add video URL if it exists
-		$video_url = get_field('video_url', $post->ID);
+		$video_url = get_field('video', $post->ID);
 		if (isset($video_url)) {
 				$filtered_acf['video_url'] = $video_url;
 		}
