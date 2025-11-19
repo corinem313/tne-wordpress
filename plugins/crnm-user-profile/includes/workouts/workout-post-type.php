@@ -944,7 +944,7 @@ function trigger_workout_completion_notification($post_id) {
 			}
 			
 			// Get trainer's device token
-			$device_token = get_user_meta($trainer_id, 'device_token', true);
+			$device_token = get_user_meta($trainer_wp_user_id, 'device_token', true);
 			
 			if ($device_token) {
 					// Get client name
