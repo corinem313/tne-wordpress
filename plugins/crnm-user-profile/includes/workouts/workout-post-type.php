@@ -898,7 +898,6 @@ function trigger_workout_notification($post_id) {
 			// Send notification to client via CloudFlare Worker
 			$payload = array(
 					'clientId' => (string) $client_wp_user_id,
-					'deviceTokens' => !empty($device_token) ? array($device_token) : [],
 					'message' => "Your trainer has created a new workout for $workout_date",
 					'badge' => 1,
 					'notificationType' => 'new_workout',
@@ -953,7 +952,6 @@ function trigger_workout_completion_notification($post_id) {
 					// Send notification to trainer via CloudFlare Worker
 					$payload = array(
 							'clientId' => (string) $trainer_wp_user_id,
-							'deviceTokens' => !empty($device_token) ? array($device_token) : [],
 							'message' => "$client_name has completed their workout",
 							'badge' => 1,
 							'notificationType' => 'workout_completed',
