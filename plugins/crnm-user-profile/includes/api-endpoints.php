@@ -326,8 +326,8 @@ function crnm_get_routine_by_id($request) {
         $filtered_acf['image'] = $acf_fields['image'];
     }
 
-    if (isset($acf_fields['video_url'])) {
-        $filtered_acf['video_url'] = $acf_fields['video_url'];
+    if (isset($acf_fields['video'])) {
+        $filtered_acf['video_url'] = $acf_fields['video'];
     }
 
     if (isset($acf_fields['alt_image']) && is_array($acf_fields['alt_image']) && isset($acf_fields['alt_image']['url'])) {
