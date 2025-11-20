@@ -137,17 +137,48 @@ function tne_hmac_sign($secret, $body) {
 
 // Notify the CloudFlare Worker
 function tne_notify_worker($endpoint, $payload) {
-    $body = wp_json_encode($payload);
+    // Use JSON_UNESCAPED_SLASHES and JSON_UNESCAPED_UNICODE to match JavaScript JSON.stringify behavior
+    $body = wp_json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     $secret = defined('WP_WEBHOOK_HMAC_SECRET') ? WP_WEBHOOK_HMAC_SECRET : 'set_me_in_wp_config';
     $sig = tne_hmac_sign($secret, $body);
 
+    error_log("tne_notify_worker: Sending to endpoint: " . $endpoint);
+    error_log("tne_notify_worker: Signature: " . $sig);
+    error_log("tne_notify_worker: Body: " . $body);
+
     $res = wp_remote_post($endpoint, [
+        'method' => 'POST',
         'headers' => [
-        'Content-Type' => 'application/json',
-        'x-tne-signature' => $sig,
+            'Content-Type' => 'application/json',
+            'x-tne-signature' => $sig,
         ],
         'body'    => $body,
         'timeout' => 15,
+        'sslverify' => true,
+        'blocking' => true,
     ]);
+
+    // Check for errors
+    if (is_wp_error($res)) {
+        error_log("tne_notify_worker: WP_Error - " . $res->get_error_message());
+        error_log("tne_notify_worker: WP_Error code: " . $res->get_error_code());
+        if ($res->get_error_data()) {
+            error_log("tne_notify_worker: WP_Error data: " . print_r($res->get_error_data(), true));
+        }
+        return $res;
+    }
+
+    $response_code = wp_remote_retrieve_response_code($res);
+    $response_body = wp_remote_retrieve_body($res);
+    $response_headers = wp_remote_retrieve_headers($res);
+
+    error_log("tne_notify_worker: Response code: " . $response_code);
+    error_log("tne_notify_worker: Response body: " . $response_body);
+    error_log("tne_notify_worker: Response headers: " . print_r($response_headers, true));
+
+    if ($response_code < 200 || $response_code >= 300) {
+        error_log("tne_notify_worker: Request failed with status code: " . $response_code);
+    }
+
     return $res;
 }
