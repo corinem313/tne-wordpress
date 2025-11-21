@@ -914,19 +914,79 @@ function trigger_workout_notification($post_id) {
 
 
 /**
+ * Store the old completed value before ACF updates it
+ * This allows us to detect when the value changes from false to true
+ */
+function store_old_completed_value($value, $post_id, $field) {
+	// Only for the completed field on workout posts
+	if ($field['name'] !== 'completed' || get_post_type($post_id) !== 'workout') {
+		return $value;
+	}
+	
+	// Store the old value in a transient for comparison
+	// Use a string key to distinguish between "not set" and "false"
+	$old_value = (bool) get_post_meta($post_id, 'completed', true);
+	$new_value = (bool) $value;
+	
+	// Log when this function is triggered
+	error_log(sprintf(
+		'[store_old_completed_value] Triggered for post ID: %d | Old value: %s | New value: %s | Field: %s',
+		$post_id,
+		$old_value ? 'true' : 'false',
+		$new_value ? 'true' : 'false',
+		$field['name']
+	));
+	
+	set_transient('workout_completed_old_' . $post_id, $old_value ? '1' : '0', 60); // Expire in 60 seconds
+	set_transient('workout_completed_set_' . $post_id, true, 60); // Flag that we've set it
+	
+	return $value;
+}
+add_filter('acf/update_value/name=completed', 'store_old_completed_value', 5, 3);
+
+/**
  * Trigger notification when a workout is completed
  */
 function trigger_workout_completion_notification($post_id) {
+	error_log(sprintf('[trigger_workout_completion_notification] Function triggered for post ID: %d', $post_id));
+	
 	// Only trigger for workout posts
-	if (get_post_type($post_id) !== 'workout') {
-			return;
+	$post_type = get_post_type($post_id);
+	if ($post_type !== 'workout') {
+		error_log(sprintf('[trigger_workout_completion_notification] Skipping - post type is "%s", not "workout"', $post_type));
+		return;
 	}
 	
-	// Check if workout was marked as completed
-	$completed = get_field('completed', $post_id);
-	$was_completed = get_field('completed', $post_id, false); // Get old value
+	// Check if we stored the old value (field was actually updated)
+	$was_set = get_transient('workout_completed_set_' . $post_id);
 	
+	if ($was_set) {
+		// Get the old value we stored before the update
+		$was_completed = get_transient('workout_completed_old_' . $post_id) === '1';
+		
+		error_log(sprintf('[trigger_workout_completion_notification] Transient found - old value was: %s', $was_completed ? 'true' : 'false'));
+		
+		// Clean up the transients
+		delete_transient('workout_completed_old_' . $post_id);
+		delete_transient('workout_completed_set_' . $post_id);
+	} else {
+		// The completed field wasn't updated in this save operation, so skip
+		error_log('[trigger_workout_completion_notification] Skipping - completed field was not updated in this save operation');
+		return;
+	}
+	
+	// Get the new value (already saved by ACF at this point)
+	$completed = (bool) get_field('completed', $post_id);
+	
+	error_log(sprintf(
+		'[trigger_workout_completion_notification] Comparing values - was_completed: %s, now_completed: %s',
+		$was_completed ? 'true' : 'false',
+		$completed ? 'true' : 'false'
+	));
+	
+	// Only trigger if workout was just marked as completed (was false, now true)
 	if ($completed && !$was_completed) {
+		error_log('[trigger_workout_completion_notification] Condition met - workout was just marked as completed');
 			// Get trainer ID from client
 			$client_id = get_field('client', $post_id);
 			$trainer_id = get_field('trainer', $client_id);
@@ -949,6 +1009,13 @@ function trigger_workout_completion_notification($post_id) {
 					// Get client name
 					$client_name = get_the_title($client_id);
 					
+					error_log(sprintf(
+						'[trigger_workout_completion_notification] Preparing notification - Trainer ID: %d, Client: %s (ID: %d)',
+						$trainer_wp_user_id,
+						$client_name,
+						$client_id
+					));
+					
 					// Send notification to trainer via CloudFlare Worker
 					$payload = array(
 							'clientId' => (string) $trainer_wp_user_id,
@@ -962,11 +1029,18 @@ function trigger_workout_completion_notification($post_id) {
 					$log_message = "[" . date('Y-m-d H:i:s') . "] Payload Workout Completion Notification: " . var_export($payload, true) . "\n";
 					file_put_contents(WP_CONTENT_DIR . '/tne-notifications.log', $log_message, FILE_APPEND | LOCK_EX);
 					
+					error_log('[trigger_workout_completion_notification] Sending notification via CloudFlare Worker');
 					tne_notify_worker(CLOUDFLARE_WORKER_URL, $payload);
+			} else {
+				error_log('[trigger_workout_completion_notification] Skipping notification - trainer_wp_user_id not found');
 			}
+	} else {
+		error_log('[trigger_workout_completion_notification] Condition not met - notification will not be sent');
 	}
 }
-add_action('acf/save_post', 'trigger_workout_completion_notification', 10, 1);
+// Hook at priority 5 to run BEFORE ACF saves values (ACF saves at priority 10)
+// This allows us to capture the old value before it's overwritten
+add_action('acf/save_post', 'trigger_workout_completion_notification', 5, 1);
 
 /**
  * Update workout post date based on ACF date field
