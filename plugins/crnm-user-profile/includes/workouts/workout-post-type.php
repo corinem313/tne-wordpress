@@ -940,14 +940,31 @@ function store_old_completed_value($value, $post_id, $field) {
 	set_transient('workout_completed_old_' . $post_id, $old_value ? '1' : '0', 60); // Expire in 60 seconds
 	set_transient('workout_completed_set_' . $post_id, true, 60); // Flag that we've set it
 	
+	error_log(sprintf('[store_old_completed_value] Stored old value and triggering notification check for post ID: %d', $post_id));
+	
+	// Trigger notification check directly on shutdown (after ACF has finished saving)
+	// This works for both admin updates and REST API updates
+	// We use shutdown to ensure ACF has saved the new value to the database
+	// Pass old_value directly, but read new_value from database to ensure it's saved
+	add_action('shutdown', function() use ($post_id, $old_value) {
+		error_log(sprintf('[store_old_completed_value] Shutdown hook - calling notification function directly for post ID: %d', $post_id));
+		// Read the new value from database (ACF should have saved it by now)
+		$new_value = (bool) get_field('completed', $post_id);
+		trigger_workout_completion_notification($post_id, $old_value, $new_value);
+	}, 999);
+	
 	return $value;
 }
 add_filter('acf/update_value/name=completed', 'store_old_completed_value', 5, 3);
 
 /**
  * Trigger notification when a workout is completed
+ * 
+ * @param int $post_id The workout post ID
+ * @param bool|null $old_value Optional: The old completed value (if provided, skips transient lookup)
+ * @param bool|null $new_value Optional: The new completed value (if provided, skips database lookup)
  */
-function trigger_workout_completion_notification($post_id) {
+function trigger_workout_completion_notification($post_id, $old_value = null, $new_value = null) {
 	error_log(sprintf('[trigger_workout_completion_notification] Function triggered for post ID: %d', $post_id));
 	
 	// Only trigger for workout posts
@@ -957,26 +974,39 @@ function trigger_workout_completion_notification($post_id) {
 		return;
 	}
 	
-	// Check if we stored the old value (field was actually updated)
-	$was_set = get_transient('workout_completed_set_' . $post_id);
-	
-	if ($was_set) {
-		// Get the old value we stored before the update
-		$was_completed = get_transient('workout_completed_old_' . $post_id) === '1';
+	// Get old and new values - use provided parameters or fall back to transients/database
+	if ($old_value !== null && $new_value !== null) {
+		// Values provided directly (from store_old_completed_value)
+		$was_completed = (bool) $old_value;
+		$completed = (bool) $new_value;
 		
-		error_log(sprintf('[trigger_workout_completion_notification] Transient found - old value was: %s', $was_completed ? 'true' : 'false'));
+		error_log(sprintf('[trigger_workout_completion_notification] Using provided values - old: %s, new: %s', $was_completed ? 'true' : 'false', $completed ? 'true' : 'false'));
 		
-		// Clean up the transients
+		// Clean up transients if they exist
 		delete_transient('workout_completed_old_' . $post_id);
 		delete_transient('workout_completed_set_' . $post_id);
 	} else {
-		// The completed field wasn't updated in this save operation, so skip
-		error_log('[trigger_workout_completion_notification] Skipping - completed field was not updated in this save operation');
-		return;
+		// Fall back to transient lookup (for acf/save_post hook)
+		$was_set = get_transient('workout_completed_set_' . $post_id);
+		
+		if ($was_set) {
+			// Get the old value we stored before the update
+			$was_completed = get_transient('workout_completed_old_' . $post_id) === '1';
+			
+			error_log(sprintf('[trigger_workout_completion_notification] Transient found - old value was: %s', $was_completed ? 'true' : 'false'));
+			
+			// Clean up the transients
+			delete_transient('workout_completed_old_' . $post_id);
+			delete_transient('workout_completed_set_' . $post_id);
+		} else {
+			// The completed field wasn't updated in this save operation, so skip
+			error_log('[trigger_workout_completion_notification] Skipping - completed field was not updated in this save operation');
+			return;
+		}
+		
+		// Get the new value (already saved by ACF at this point)
+		$completed = (bool) get_field('completed', $post_id);
 	}
-	
-	// Get the new value (already saved by ACF at this point)
-	$completed = (bool) get_field('completed', $post_id);
 	
 	error_log(sprintf(
 		'[trigger_workout_completion_notification] Comparing values - was_completed: %s, now_completed: %s',
@@ -1038,9 +1068,8 @@ function trigger_workout_completion_notification($post_id) {
 		error_log('[trigger_workout_completion_notification] Condition not met - notification will not be sent');
 	}
 }
-// Hook at priority 5 to run BEFORE ACF saves values (ACF saves at priority 10)
-// This allows us to capture the old value before it's overwritten
-add_action('acf/save_post', 'trigger_workout_completion_notification', 5, 1);
+// Note: trigger_workout_completion_notification is called directly from store_old_completed_value
+// via shutdown hook, so no action hooks are needed here
 
 /**
  * Update workout post date based on ACF date field
