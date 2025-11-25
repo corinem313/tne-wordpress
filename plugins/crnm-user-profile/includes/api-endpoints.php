@@ -74,6 +74,13 @@ function crnm_register_api_endpoints() {
         'permission_callback' => '__return_true' // Allow all access for testing
     ]);
 
+    // Endpoint for getting a single workout by ID
+    register_rest_route('crnm/v1', '/workouts/(?P<id>\d+)', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_workout_by_id',
+        'permission_callback' => '__return_true' // Allow all access for testing
+    ]);
+
     // Endpoint for getting all trainers
     register_rest_route('crnm/v1', '/trainers', [
         'methods' => 'GET',
@@ -449,7 +456,26 @@ function crnm_get_workouts_by_client($request) {
     return $workouts;
 }
 
+function crnm_get_workout_by_id($request) {
+    $post_id = isset($request['id']) ? intval($request['id']) : 0;
+    $includeExerciseId = true;
 
+    if (!$post_id) {
+        return new WP_Error('missing_id', 'Workout ID is required', ['status' => 400]);
+    }
+
+    $post = get_post($post_id);
+
+    // Allow both 'publish' and 'future' status (like other workout endpoints)
+    if (!$post || $post->post_type !== 'workout' || !in_array($post->post_status, ['publish', 'future'])) {
+        return new WP_Error('not_found', 'Workout not found', ['status' => 404]);
+    }
+
+    $workout = crnm_process_workout_post($post_id, $includeExerciseId);
+
+    wp_reset_postdata();
+    return $workout;
+}
 
 function crnm_get_all_schedules($request) {
     $params = $request->get_params();
