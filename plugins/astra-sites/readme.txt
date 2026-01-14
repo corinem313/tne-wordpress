@@ -4,8 +4,8 @@ Donate link: https://wpastra.com/pro/
 Tags: Elementor,Templates,Gutenberg,Block Editor,Astra Starter Sites
 Requires at least: 6.6
 Requires PHP: 7.4
-Tested up to: 6.8.1
-Stable tag: 4.4.36
+Tested up to: 6.9
+Stable tag: 4.4.47
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -245,6 +245,85 @@ You can report the issue through our [Bug Bounty Program](https://brainstormforc
 6. Use the power of AI with a single click to write copy, proofread, translate content into different languages. Adjust content length and tone seamlessly for maximum appeal.
 
 == Changelog ==
+v4.4.47 - 13-January-2025
+- Improvement:
+    - Enhanced plugin data import process with additional checks and retry mechanism to prevent potential errors and ensure smoother imports.
+- Fix:
+    - AI Builder: Resolved a plugin activation error for Modern Cart for WooCommerce by ensuring it loads after WooCommerce is activated.
+    - Design Kit: Fixed cache conflicts in lazy-loaded chunks during the version rollbacks.
+
+v4.4.46 - 07-January-2026
+- Improvement:
+    - AI Builder: Added Sales Funnels option for WooCommerce enabled AI templates.
+    - Improved the template import experience.
+
+v4.4.45 - 31-December-2025
+- Improvement:
+    - Enhanced the import process to prevent duplicate content in rare cases.
+    - Improved the feature plugin list UI to avoid duplicate entries.
+    - Importer: Added support for the SureCart checkout form block during batch processing.
+    - Design Kit: Added compatibility for reorganized Astra Color Palette.
+- Fix:
+    - Fixed an issue where widgets were missing during CLI imports.
+    - Resolved the eCommerce option selection issue in template preview.
+    - Handled memory-limit check function errors more gracefully.
+    - Free Images: Fixed the Media Uploader “Select” button text issue caused by media frame conflicts with other plugins.
+
+v4.4.44 - 08-December2025
+- New:
+    - AI Builder: Added switch team and disconnect AI links in the Zip Plan info modal.
+- Improvement:
+    - Enabled distribution of Spectra v3 templates for fresh installations.
+    - Enhanced the SureCart product creation flow to use template products when available, providing a smoother setup experience.
+    - Importer: Skip irrelevant site-specific meta keys during import.
+    - Importer: Added WPForms plugin compatibility for Elementor templates.
+- Fix:
+    - AI Builder: Resolved an issue where the search box stopped working after clearing the keyword and searching again.
+    - Resolved CORS error showing on template preview on the onboarding.
+    - Resolved console error related to Button 'after' prop usage in ImportLoader.
+
+v4.4.43 - 27-November-2025
+- New:
+    - Added support for Astra Sites Exporter plugin.
+    - AI Builder: Enhanced multisite import permissions to allow subsite admins to seamlessly import AI templates.
+- Fix:
+    - Resolved "folder already exists" error during Astra theme installation by gracefully handling existing theme folders.
+    - Resolved CLI import issues.
+
+v4.4.42 - 14-November-2025
+- Fix:
+    - Gracefully handled exceptions that occur during Elementor template imports, preventing potential fatal errors during site option updates.
+    - AI Builder: Resolved an issue where the `ai-builder` route was incorrectly replaced with the `astra-sites`, causing access errors on page refresh.
+- Security Fix:
+    - Addressed a security bug. Props to WordFence for reporting it.
+- Misc:
+    - Sunsetting the discontinued `Checkout Plugins - Stripe for Woocommerce` plugin compatibility.
+
+v4.4.41 - 04-November-2025
+- Improvement:
+    - Added a toggle on the templates listing page to switch between Spectra legacy v2 and beta v3 templates.
+    - Added compatibility for importing Spectra v3 templates (Beta).
+    - AI Builder: Automatically use Unsplash image engine for Russian users as Pexels is blocked in Russia.
+
+v4.4.40 - 01-October-2025
+- Fix:
+    - Resolved a console error occurred on the Starter Templates page.
+
+v4.4.39 - 01-October-2025
+- Improvement:
+    - Enhanced import error handling to ensure more successful imports.
+    - Multisite support enabling sub-site admins to import classic templates.
+    - AI Builder: Fixed page creation conflict with SureCart plugin during import.
+
+v4.4.38 - 12-September-2025
+- Fix:
+    - AI Builder: Resolved an issue where the import process was getting stuck midway on non-English sites.
+
+v4.4.37 - 10-September-2025
+- Improvement:
+    - AI Builder: Applied missing internationalization to strings in site creation status messages.
+- Fix:
+    - Free Images: Fixed the issue where the Free Images tab was missing in the Beaver Builder editor.
 
 v4.4.36 - 25-August-2025
 - New:

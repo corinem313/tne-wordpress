@@ -48,6 +48,8 @@ class Scripts {
 
 		// custom template styles.
 		add_action( 'wp_enqueue_scripts', array( $this, 'presto_player_custom_template_styles' ) );
+
+		add_action( 'wp_enqueue_scripts', array( $this, 'registerPopupScript' ) );
 	}
 
 	/**
@@ -239,22 +241,25 @@ class Scripts {
 			apply_filters(
 				'presto_player_admin_script_options',
 				array(
-					'plugin_url'          => esc_url_raw( trailingslashit( PRESTO_PLAYER_PLUGIN_URL ) ),
-					'root'                => esc_url_raw( get_rest_url() ),
-					'nonce'               => wp_create_nonce( 'wp_rest' ),
-					'ajaxurl'             => admin_url( 'admin-ajax.php' ),
-					'isAdmin'             => is_admin(),
-					'proVersion'          => Plugin::proVersion(),
-					'isPremium'           => Plugin::isPro(),
-					'isSetup'             => array(
+					'plugin_url'            => esc_url_raw( trailingslashit( PRESTO_PLAYER_PLUGIN_URL ) ),
+					'root'                  => esc_url_raw( get_rest_url() ),
+					'nonce'                 => wp_create_nonce( 'wp_rest' ),
+					'ajaxurl'               => admin_url( 'admin-ajax.php' ),
+					'isAdmin'               => is_admin(),
+					'proVersion'            => Plugin::proVersion(),
+					'isPremium'             => Plugin::isPro(),
+					'hasRequiredProVersion' => array(
+						'popups' => Plugin::hasRequiredProVersion( 'popups' ),
+					),
+					'isSetup'               => array(
 						'bunny' => false,
 					),
-					'wpVersionString'     => 'wp/v2/',
-					'prestoVersionString' => 'presto-player/v1/',
-					'defaults'            => array(
+					'wpVersionString'       => 'wp/v2/',
+					'prestoVersionString'   => 'presto-player/v1/',
+					'defaults'              => array(
 						'color' => Setting::getDefaultColor(),
 					),
-					'i18n'                => Translation::geti18n(),
+					'i18n'                  => Translation::geti18n(),
 				)
 			)
 		);
@@ -493,5 +498,21 @@ class Scripts {
 				$assets['version']
 			);
 		}
+	}
+
+	/**
+	 * Enqueue the popup block script.
+	 *
+	 * @return void
+	 */
+	public function registerPopupScript() {
+		$assets = include trailingslashit( PRESTO_PLAYER_PLUGIN_DIR ) . 'dist/presto-player-popup.asset.php';
+		wp_register_script_module(
+			'presto-player-popup',
+			trailingslashit( PRESTO_PLAYER_PLUGIN_URL ) . 'dist/presto-player-popup.js',
+			$assets['dependencies'],
+			$assets['version'],
+			array( 'in_footer' => true )
+		);
 	}
 }

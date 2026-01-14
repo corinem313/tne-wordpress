@@ -2,8 +2,8 @@
 Contributors: gkits, binsaifullah, milon0, jafor2, jobyaer23
 Tags: Accordion, FAQs, accordion block, faq block, gutenberg block
 Requires at least: 6.6
-Tested up to: 6.8
-Stable tag: 1.3.8
+Tested up to: 6.9
+Stable tag: 1.4.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -118,6 +118,18 @@ Yes, you can easily use your theme’s color palette for a consistent design acr
 == Screenshots ==
 
 == Changelog ==
+= 1.4.2 =
+* assets load optimized for classic & hybrid theme
+
+= 1.4.1 = 
+* Subheading and heading icon issues are fixed 
+
+= 1.4.0 =
+* Compatibility check with the latest pro version 
+
+= 1.3.9 = 
+* Added: Heading icon style is added 
+
 = 1.3.8 =
 * Fixed: Uncaught TypeError: Cannot read properties of undefined (reading 'length')
 

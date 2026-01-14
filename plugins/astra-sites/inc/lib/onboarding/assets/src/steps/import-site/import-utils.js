@@ -203,17 +203,15 @@ export const checkRequiredPlugins = async ( storedState ) => {
 	} )
 		.then( ( response ) => response.json() )
 		.then( ( response ) => {
-			if ( response.success ) {
-				const rPlugins = response.data?.required_plugins;
-				const notInstalledPlugin = rPlugins.notinstalled || '';
-				const notActivePlugins = rPlugins.inactive || '';
-				dispatch( {
-					type: 'set',
-					requiredPlugins: response.data,
-					notInstalledList: notInstalledPlugin,
-					notActivatedList: notActivePlugins,
-				} );
-			}
+			const rPlugins = response.data?.required_plugins;
+			const notInstalledPlugin = rPlugins.notinstalled || '';
+			const notActivePlugins = rPlugins.inactive || '';
+			dispatch( {
+				type: 'set',
+				requiredPlugins: response.data,
+				notInstalledList: notInstalledPlugin,
+				notActivatedList: notActivePlugins,
+			} );
 		} );
 };
 
@@ -400,10 +398,44 @@ export const installAstra = ( storedState ) => {
 			importStatus: __( 'Installing Astra Theme…', 'astra-sites' ),
 		} );
 
-		wp.updates.installTheme( {
-			slug: themeSlug,
-			ajax_nonce: astraSitesVars?._ajax_nonce,
-		} );
+		wp.updates
+			.installTheme( {
+				slug: themeSlug,
+				ajax_nonce: astraSitesVars?._ajax_nonce,
+			} )
+			.catch( ( error ) => {
+				console.log( error );
+				// Check if error is due to folder already existing
+				const isFolderExistsError =
+					error?.errorCode === 'folder_exists' ||
+					( error?.errorMessage &&
+						error.errorMessage.toLowerCase().includes( 'folder' ) &&
+						error.errorMessage.toLowerCase().includes( 'exist' ) );
+
+				if ( isFolderExistsError ) {
+					// Theme is already installed, proceed to activate
+					dispatch( {
+						importStatus: __(
+							'Astra Theme Already Installed.',
+							'astra-sites'
+						),
+					} );
+					activateAstra( dispatch );
+				} else {
+					dispatch( {
+						importError: true,
+						importErrorMessages: {
+							primaryText:
+								error?.errorMessage ??
+								__(
+									'Theme installation failed.',
+									'astra-sites'
+								),
+							tryAgain: true,
+						},
+					} );
+				}
+			} );
 
 		// eslint-disable-next-line no-undef
 		jQuery( document ).on( 'wp-theme-install-success', function () {

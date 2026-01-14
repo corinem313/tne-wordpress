@@ -147,8 +147,10 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			add_action( 'astra_notice_before_markup', array( $this, 'notice_assets' ) );
 			add_action( 'load-index.php', array( $this, 'admin_dashboard_notices' ) );
 			add_action( 'admin_notices', array( $this, 'check_filesystem_access_notice' ) );
-			add_filter( 'ai_builder_textdomain', array( $this, 'updat_ai_builder_textdomain' ), 10, 1 );
+			add_filter( 'ai_builder_textdomain', array( $this, 'get_astra_sites_textdomain' ), 10, 1 );
 			add_filter( 'ai_builder_languages_directory', array( $this, 'change_languages_directory' ), 10, 1 );
+			add_filter( 'one_onboarding_textdomain', array( $this, 'get_astra_sites_textdomain' ) );
+			add_filter( 'one_onboarding_languages_directory', array( $this, 'change_languages_directory' ) );
 
 			// AJAX.
 			$this->ajax = array(
@@ -185,6 +187,10 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			add_filter( 'wp_import_insert_term', array( $this, 'store_original_term_id' ), 10, 2 );
 			add_filter( 'getting_started_is_setup_wizard_showing', array( $this, 'maybe_setup_wizard_showing' ) );
 			add_filter( 'getting_started_logo_url', array( $this, 'starter_templates_logo_url' ) );
+
+			// Enable/disable templates force syncing.
+			add_action( 'ast_block_templates_enable_force_sync', array( __CLASS__, 'enable_force_sync' ) );
+			add_filter( 'ast_block_templates_disable_force_sync', 'astra_sites_has_import_started' );
 		}
 
 		/**
@@ -221,13 +227,13 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 		}
 
 		/**
-		 * Set ai builder textdomain.
+		 * Set textdomain as 'astra-sites'.
 		 * 
 		 * @param string $textdomain Textdomain.
 		 * @return string
-		 * @since  4.3.8
+		 * @since  4.4.37
 		 */
-		public function updat_ai_builder_textdomain( $textdomain ) {
+		public function get_astra_sites_textdomain( $textdomain ) {
 			return 'astra-sites';
 		}
 
@@ -366,7 +372,7 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 				return wp_json_encode(
 					array(
 						'data' => array(
-							'message' => __( 'An error occurred due to insufficient memory. Please increase the memory limit on the server to resolve this issue', 'astra-sites' ),
+							'message' => __( "Import failed due to insufficient memory. Please increase the PHP memory_limit on your server and retry. If you're unsure how to do this, contact your hosting provider for assistance.", 'astra-sites' ),
 						),
 					)
 				);
@@ -492,6 +498,45 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			if ( 'ai' === get_option( 'astra_sites_current_import_template_type' ) ) {
 				return $postdata;
 			}
+
+			// Handle Spectra Blocks v3 content during template import.
+			// Goal:
+			// - If Spectra Blocks v3 is active in the demo template, we need to avoid wp_slash() on post content because it breaks block attributes.
+			// - Also, decode any Unicode sequences (\uXXXX) to UTF-8 characters.
+
+			// Get template/demo content if ST Importer is available.
+			$template_data = class_exists( '\STImporter\Importer\ST_Importer_File_System' )
+				? \STImporter\Importer\ST_Importer_File_System::get_instance()->get_demo_content()
+				: array();
+
+			if ( ! empty( $postdata['post_content'] ) && ! empty( $template_data ) && is_array( $template_data ) ) {
+
+				// Get the Spectra Blocks version info and class list.
+				$spectra_blocks_version = isset( $template_data['spectra-blocks-ver'] ) ? $template_data['spectra-blocks-ver'] : array();
+				$class_list             = isset( $template_data['class_list'] ) ? $template_data['class_list'] : array();
+
+				// Check if Spectra Blocks v3 is active in this template.
+				if ( ! empty( $spectra_blocks_version ) && in_array( 'spectra-blocks-ver-v3', $class_list, true ) ) {
+
+					// Define allowed symbols to decode.
+					$allowed = array( '-', '&', '<', '>' );
+
+					$postdata['post_content'] = preg_replace_callback(
+						'/(?:\s|\\\\)?u([0-9a-fA-F]{4})/',
+						function ( $matches ) use ( $allowed ) {
+							$char = mb_convert_encoding( pack( 'H*', $matches[1] ), 'UTF-8', 'UCS-2BE' );
+
+							// Return char only if in allowed list, else keep original escape.
+							return in_array( $char, $allowed, true ) ? $char : $matches[0];
+						},
+						$postdata['post_content']
+					);
+
+					// Return post data without wp_slash to preserve block JSON integrity.
+					return $postdata;
+				}
+			}
+
 			return wp_slash( $postdata );
 		}
 
@@ -684,16 +729,18 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			}
 
 			$error = isset( $_POST['error'] ) ? json_decode( stripslashes( sanitize_text_field( $_POST['error'] ) ), true ) : array();
-			$data  = array(
-				'id' => $id,
-				'import_attempts' => isset( $_POST['try-again-count'] ) ? absint( $_POST['try-again-count'] ) : 0,
-				'import_status'   => isset( $_POST['status'] ) ? sanitize_text_field( $_POST['status'] ) : 'true',
-				'type'            => isset( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : 'astra-sites',
-				'page_builder'    => isset( $_POST['page_builder'] ) ? sanitize_text_field( $_POST['page_builder'] ) : 'gutenberg',
-				'template_type'   => isset( $_POST['template_type'] ) ? sanitize_text_field( $_POST['template_type'] ) : '',
-				'failure_reason'  => is_array( $error ) && isset( $error['primaryText'] ) ? sanitize_text_field( $error['primaryText'] ) : '',
-				'secondary_text'  => is_array( $error ) && isset( $error['secondaryText'] ) ? sanitize_text_field( $error['secondaryText'] ) : '',
-				'error_text'      => is_array( $error ) && isset( $error['errorText'] ) ? sanitize_text_field( $error['errorText'] ) : '',
+			
+			$data = array(
+				'id'                 => $id,
+				'import_attempts'    => isset( $_POST['try-again-count'] ) ? absint( $_POST['try-again-count'] ) : 0,
+				'import_status'      => isset( $_POST['status'] ) ? sanitize_text_field( $_POST['status'] ) : 'true',
+				'type'               => isset( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : 'astra-sites',
+				'page_builder'       => isset( $_POST['page_builder'] ) ? sanitize_text_field( $_POST['page_builder'] ) : 'gutenberg',
+				'template_type'      => isset( $_POST['template_type'] ) ? sanitize_text_field( $_POST['template_type'] ) : '',
+				'failure_reason'     => is_array( $error ) && isset( $error['primaryText'] ) ? sanitize_text_field( $error['primaryText'] ) : '',
+				'secondary_text'     => is_array( $error ) && isset( $error['secondaryText'] ) ? sanitize_text_field( $error['secondaryText'] ) : '',
+				'error_text'         => is_array( $error ) && isset( $error['errorText'] ) ? sanitize_text_field( $error['errorText'] ) : '',
+				'spectra_blocks_ver' => get_option( 'astra_sites_current_spectra_blocks_ver' ),
 			);
 
 			$result = Astra_Sites_Reporting::get_instance()->report( $data );
@@ -837,7 +884,15 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 				)
 			);
 
-			$api_url = add_query_arg( $api_args, trailingslashit( self::get_instance()->get_api_domain() ) . 'wp-json/wp/v2/' . $url );
+			/**
+			 * Filter to modify the API Request URL.
+			 *
+			 * @param string $api_url The complete API request URL.
+			 *
+			 * @since 4.4.43
+			 */
+			$api_url = apply_filters( 'astra_sites_api_request_' . $url, trailingslashit( self::get_instance()->get_api_domain() ) . 'wp-json/wp/v2/' . $url );
+			$api_url = add_query_arg( $api_args, $api_url );
 
 			if ( ! astra_sites_is_valid_url( $api_url ) ) {
 				wp_send_json_error(
@@ -890,6 +945,16 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			if ( 200 === $code ) {
 				Astra_Sites_File_System::get_instance()->update_json_file( 'astra_sites_import_data.json', $demo_data );
 				update_option( 'astra_sites_current_import_template_type', 'classic' );
+
+				$class_list = isset( $demo_data['class_list'] ) ? $demo_data['class_list'] : array();
+				if ( in_array( 'astra-site-page-builder-gutenberg', $class_list, true ) ) {
+					$spectra_blocks_version = isset( $demo_data['spectra-blocks-ver'] ) ? $demo_data['spectra-blocks-ver'] : array();
+					$spectra_blocks_ver     = empty( $spectra_blocks_version ) || ! in_array( 'spectra-blocks-ver-v3', $class_list, true ) ? 'v2' : 'v3';
+					update_option( 'astra_sites_current_spectra_blocks_ver', $spectra_blocks_ver );
+				} else {
+					delete_option( 'astra_sites_current_spectra_blocks_ver' );
+				}
+
 				wp_send_json_success( $demo_data );
 			}
 
@@ -1300,7 +1365,7 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			$image  = '';
 			$result = array();
 
-			$name  = preg_replace( '/\.[^.]+$/', '', $name ) . '-' . $photo_id . '.jpg';
+			$name  = pathinfo( $name, PATHINFO_FILENAME ) . '-' . $photo_id . '.jpg';
 			$image = $this->create_image_from_url( $url, $name, $photo_id );
 
 			if ( is_wp_error( $image ) ) {
@@ -1319,7 +1384,7 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 					update_post_meta( $image, '_astra_sites_imported_post', true );
 				}
 			} else {
-				wp_send_json_error( __( 'Could not download the image.', 'astra-sites' ) );
+				wp_send_json_error( __( 'Failed to download the image. Please verify the URL and your network connection, then try again.', 'astra-sites' ) );
 			}
 
 			// Save downloaded image reference to an option.
@@ -1603,6 +1668,17 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 		}
 
 		/**
+		 * Get the Metrics API URL.
+		 *
+		 * @since  4.4.37
+		 *
+		 * @return string
+		 */
+		public static function get_metrics_api_domain() {
+			return trailingslashit( defined( 'BSF_METRICS_REMOTE_URL' ) ? BSF_METRICS_REMOTE_URL : apply_filters( 'nps_survey_api_domain', 'https://metrics.brainstormforce.com/' ) );
+		}
+
+		/**
 		 * Setter for $api_url
 		 *
 		 * @since  1.0.0
@@ -1786,15 +1862,15 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 					'requiredPlugins'                    => array(),
 					'syncLibraryStart'                   => '<span class="message">' . esc_html__( 'Syncing template library in the background. The process can take anywhere between 2 to 3 minutes. We will notify you once done.', 'astra-sites' ) . '</span>',
 					'xmlRequiredFilesMissing'            => __( 'Some of the files required during the import process are missing.<br/><br/>Please try again after some time.', 'astra-sites' ),
-					'importFailedMessageDueToDebug'      => __( '<p>WordPress debug mode is currently enabled on your website. This has interrupted the import process..</p><p>Kindly disable debug mode and try importing Starter Template again.</p><p>You can add the following code into the wp-config.php file to disable debug mode.</p><p><code>define(\'WP_DEBUG\', false);</code></p>', 'astra-sites' ),
+					'importFailedMessageDueToDebug'      => __( '<p>The import process was interrupted as Debug mode is currently enabled on your site.</p><p>Kindly disable debug mode and try importing Starter Template again.</p><p>You can add the following code into the wp-config.php file to disable debug mode.</p><p><code>define(\'WP_DEBUG\', false);</code></p>', 'astra-sites' ),
 					/* translators: %s is a documentation link. */
-					'importFailedMessage'                => sprintf( __( '<p>We are facing a temporary issue in importing this template.</p><p>Read <a href="%s" target="_blank">article</a> to resolve the issue and continue importing template.</p>', 'astra-sites' ), esc_url( 'https://wpastra.com/docs/fix-starter-template-importing-issues/' ) ),
+					'importFailedMessage'                => sprintf( __( '<p>Template import was interrupted due to a temporary error.</p><p>Read <a href="%s" target="_blank">article</a> to resolve the issue and continue importing template.</p>', 'astra-sites' ), esc_url( 'https://wpastra.com/docs/fix-starter-template-importing-issues/' ) ),
 					/* translators: %s is a documentation link. */
-					'importFailedRequiredPluginsMessage' => sprintf( __( '<p>We are facing a temporary issue in installing the required plugins for this template.</p><p>Read&nbsp;<a href="%s" target="_blank">article</a>&nbsp;to resolve the issue and continue importing template.</p>', 'astra-sites' ), esc_url( 'https://wpastra.com/docs/plugin-installation-failed-multisite/' ) ),
+					'importFailedRequiredPluginsMessage' => sprintf( __( '<p>Failed to install one or more required plugins.</p><p>Read&nbsp;<a href="%s" target="_blank">article</a>&nbsp;to resolve the issue and continue importing template.</p>', 'astra-sites' ), esc_url( 'https://wpastra.com/docs/plugin-installation-failed-multisite/' ) ),
 
 					'strings'                            => array(
 						/* translators: %s are white label strings. */
-						'warningBeforeCloseWindow' => sprintf( __( 'Warning! %1$s Import process is not complete. Don\'t close the window until import process complete. Do you still want to leave the window?', 'astra-sites' ), Astra_Sites_White_Label::get_instance()->get_white_label_name() ),
+						'warningBeforeCloseWindow' => sprintf( __( 'Warning! %1$s Closing this window will cancel the process. Do you still want to leave?', 'astra-sites' ), Astra_Sites_White_Label::get_instance()->get_white_label_name() ),
 						'viewSite'                 => __( 'Done! View Site', 'astra-sites' ),
 						'syncCompleteMessage'      => self::get_instance()->get_sync_complete_message(),
 						/* translators: %s is a template name */
@@ -1835,13 +1911,13 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 					'subscriptionSuccessMessage'         => esc_html__( 'We have sent you a surprise gift on your email address! Please check your inbox!', 'astra-sites' ),
 					'first_import_complete'              => get_option( 'astra_sites_import_complete' ),
 					'server_import_primary_error'        => __( 'Looks like the template you are importing is temporarily not available.', 'astra-sites' ),
-					'client_import_primary_error'        => __( 'We could not start the import process and this is the message from WordPress:', 'astra-sites' ),
+					'client_import_primary_error'        => __( "Couldn't start import process. WordPress returned:", 'astra-sites' ),
 					'cloudflare_import_primary_error'    => __( 'There was an error connecting to the Starter Templates API.', 'astra-sites' ),
 					'xml_import_interrupted_primary'     => __( 'There was an error while importing the content.', 'astra-sites' ),
 					'xml_import_interrupted_secondary'   => __( 'To import content, WordPress needs to store XML file in /wp-content/ folder. Please get in touch with your hosting provider.', 'astra-sites' ),
 					'xml_import_interrupted_error'       => __( 'Looks like your host probably could not store XML file in /wp-content/ folder.', 'astra-sites' ),
 					/* translators: %s HTML tags */
-					'ajax_request_failed_primary'        => sprintf( __( '%1$sWe could not start the import process due to failed AJAX request and this is the message from WordPress:%2$s', 'astra-sites' ), '<p>', '</p>' ),
+					'ajax_request_failed_primary'        => sprintf( __( '%1$sAJAX request failed. WordPress returned:%2$s', 'astra-sites' ), '<p>', '</p>' ),
 					/* translators: %s URL to document. */
 					'ajax_request_failed_secondary'      => sprintf( __( '%1$sRead&nbsp;<a href="%2$s" target="_blank">article</a>&nbsp;to resolve the issue and continue importing template.%3$s', 'astra-sites' ), '<p>', esc_url( 'https://wpastra.com/docs/internal-server-error-starter-templates/' ), '</p>' ),
 					'cta_links' => $this->get_cta_links(),
@@ -1852,7 +1928,7 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 					'cta_premium_popup_link' => $this->get_cta_link( 'get-premium-access-popup' ),
 
 					/* translators: %s URL to document. */
-					'process_failed_primary'        => sprintf( __( '%1$sWe could not complete the import process due to failed AJAX request and this is the message:%2$s', 'astra-sites' ), '<p>', '</p>' ),
+					'process_failed_primary'        => sprintf( __( '%1$sImport process interrupted due to an AJAX error:%2$s', 'astra-sites' ), '<p>', '</p>' ),
 					/* translators: %s URL to document. */
 					'process_failed_secondary'      => sprintf( __( '%1$sPlease report this <a href="%2$s" target="_blank">here</a>.%3$s', 'astra-sites' ), '<p>', esc_url( 'https://wpastra.com/starter-templates-support/?url=#DEMO_URL#&subject=#SUBJECT#' ), '</p>' ),
 					'st_page_url' => esc_url( self::get_starter_templates_url() ),
@@ -1874,16 +1950,76 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 					'dismiss_ai_notice' => Astra_Sites_Page::get_instance()->get_setting( 'dismiss_ai_promotion' ),
 					'showClassicTemplates' => apply_filters( 'astra_sites_show_classic_templates', true ),
 					'showAiBuilder'        => self::should_show_ai_builder(),
+					'customTemplateData'   => self::get_custom_template_data(),
 					'bgSyncInProgress'     => self::is_sync_in_progress(),
 					'userDetails'          => array(
 						'first_name' => get_user_meta( get_current_user_ID(), 'first_name', true ),
 						'last_name'  => get_user_meta( get_current_user_ID(), 'last_name', true ),
-						'email'     => wp_get_current_user()->user_email,
+						'email'      => wp_get_current_user()->user_email,
 					),
+
+					// Spectra Blocks Vars.
+					'spectraBlocks'        => apply_filters(
+						'astra_sites_spectra_blocks_vars',
+						array(
+							'selectorEnabled' => self::should_display_spectra_blocks_version_selector(),
+							'version'         => self::get_spectra_blocks_version(),
+						)
+					),
+					'isWPFreshSite'        => $this->is_wp_fresh_site(),
 				)
 			);
 
 			return $data;
+		}
+
+		/**
+		 * Check if the site is a fresh WordPress installation.
+		 * Detects if only default WordPress content exists (Hello World post, Sample Page, etc.).
+		 *
+		 * @since 4.4.46
+		 * @return bool True if site is fresh, false otherwise.
+		 */
+		public function is_wp_fresh_site() {
+			// Check if first import has already been completed.
+			if ( get_option( 'astra_sites_import_complete', false ) ) {
+				return false;
+			}
+
+			// Count published posts (excluding auto-drafts).
+			$post_count      = wp_count_posts( 'post' );
+			$published_posts = isset( $post_count->publish ) ? $post_count->publish : 0;
+
+			// Count published pages.
+			$page_count      = wp_count_posts( 'page' );
+			$published_pages = isset( $page_count->publish ) ? $page_count->publish : 0;
+
+			// Check if there are only default posts/pages (1 post "Hello World", 1-2 pages like "Sample Page", "Privacy Policy").
+			$has_default_content_only = $published_posts <= 1 && $published_pages <= 2;
+
+			// Check for media attachments (fresh site typically has 0-1 media items).
+			$media_count       = wp_count_posts( 'attachment' );
+			$total_media       = isset( $media_count->inherit ) ? $media_count->inherit : 0;
+			$has_minimal_media = $total_media <= 1;
+
+			// Check if any custom post types exist (excluding built-in ones).
+			$args                  = array(
+				'public'   => true,
+				'_builtin' => false,
+			);
+			$custom_post_types     = get_post_types( $args, 'names' );
+			$has_no_custom_content = true;
+
+			foreach ( $custom_post_types as $post_type ) {
+				$cpt_count = wp_count_posts( $post_type );
+				if ( isset( $cpt_count->publish ) && $cpt_count->publish > 0 ) {
+					$has_no_custom_content = false;
+					break;
+				}
+			}
+
+			// Site is considered fresh if it has default content, minimal media, and no custom content.
+			return $has_default_content_only && $has_minimal_media && $has_no_custom_content;
 		}
 
 		/**
@@ -2100,7 +2236,7 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 				'update-available'     => array(
 					'title'   => esc_html__( 'Update Plugin', 'astra-sites' ),
 					/* translators: %s update page link. */
-					'tooltip' => '<p>' . esc_html__( 'Updates are available for plugins used in this starter template.', 'astra-sites' ) . '</p>##LIST##<p>' . sprintf( __( 'Kindly <a href="%s" target="_blank">update</a> them for a successful import. Skipping this step might break the template design/feature.', 'astra-sites' ), esc_url( network_admin_url( 'update-core.php' ) ) ) . '</p>',
+					'tooltip' => '<p>' . esc_html__( 'Updates are available for one or more plugins used by this starter template.', 'astra-sites' ) . '</p>##LIST##<p>' . sprintf( __( 'Kindly <a href="%s" target="_blank">update</a> them for a successful import. Skipping this step might break the template design/feature.', 'astra-sites' ), esc_url( network_admin_url( 'update-core.php' ) ) ) . '</p>',
 				),
 				'third-party-required' => array(
 					'title'   => esc_html__( 'Required Plugins Missing', 'astra-sites' ),
@@ -2201,7 +2337,10 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 		 */
 		public function get_original_memory_limit() {
 			// This will fetch the original memory_limit from the server (php.ini).
-			$memory_limit = get_cfg_var( 'memory_limit' );
+			$memory_limit = false;
+			if ( function_exists( 'get_cfg_var' ) ) {
+				$memory_limit = get_cfg_var( 'memory_limit' );
+			}
 		
 			// If get_cfg_var() fails, try accessing PHP configuration directly.
 			if ( ! $memory_limit ) {
@@ -2343,7 +2482,14 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 				}
 			}
 
-			return $sites_and_pages;
+			/**
+			 * Filter to modify all sites and pages data.
+			 *
+			 * @param array $sites_and_pages Array of all sites and pages.
+			 *
+			 * @since 4.4.43
+			 */
+			return apply_filters( 'astra_sites_get_all_sites', $sites_and_pages );
 		}
 
 		/**
@@ -2403,6 +2549,9 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			require_once ASTRA_SITES_DIR . 'inc/classes/class-astra-sites-file-system.php';
 			require_once ASTRA_SITES_DIR . 'inc/classes/class-astra-sites-nps-notice.php';
 			require_once ASTRA_SITES_DIR . 'inc/classes/class-astra-sites-analytics.php'; 
+
+			// Astra Onboarding Integration.
+			require_once ASTRA_SITES_DIR . 'inc/classes/class-astra-sites-astra-onboarding.php';
 
 			// libraries 'inc/lib/class-astra-sites-'.
 			require_once ASTRA_SITES_DIR . 'inc/lib/onboarding/class-onboarding.php';
@@ -2669,6 +2818,7 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 							</div>
 						</div>'
 					),
+					'display-with-other-notices' => false,
 				)
 			);
 		}
@@ -2712,7 +2862,7 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 			$query = array();
 
 			if ( isset( $parts['query'] ) ) {
-				parse_str( $parts['query'], $query );
+				$query = wp_parse_args( $parts['query'] );
 			}
 
 			foreach ( $params as $param ) {
@@ -2898,6 +3048,24 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 		}
 
 		/**
+		 * Get custom template data for Custom Templates step.
+		 *
+		 * @since 4.4.43
+		 * @return array Custom template data.
+		 */
+		public static function get_custom_template_data() {
+			/**
+			 * Filter to provide custom template data for Custom Templates step.
+			 *
+			 * @param array $custom_templates Array of custom template data.
+			 *
+			 * @since 4.4.43
+			 * @param array $custom_templates Array of custom template data.
+			 */
+			return apply_filters( 'astra_sites_show_custom_templates', array() );
+		}
+
+		/**
 		 * Determine the appropriate current index (ci) parameter based on page builder flags.
 		 *
 		 * Mirrors the step-skipping logic used in the site-type/index.js (JavaScript).
@@ -2990,6 +3158,109 @@ if ( ! class_exists( 'Astra_Sites' ) ) :
 JS;
 
 			wp_add_inline_script( 'common', $script );
+		}
+
+		/**
+		 * Should display Spectra Blocks version selector
+		 *
+		 * @since 4.4.41
+		 *
+		 * @return bool
+		 */
+		public static function should_display_spectra_blocks_version_selector() {
+			$spectra_blocks_version = self::get_spectra_blocks_version();
+			$legacy_library_enabled = get_option( 'uag_enable_legacy_design_library', 'disabled' ) === 'enabled';
+			$v2_blocks_enabled      = get_option( 'register-v2-blocks', 'no' ) === 'yes';
+
+			// Display selector only if Spectra v3 is enabled and either legacy library or v2 blocks are enabled.
+			$flag = 'v3' === $spectra_blocks_version && ( $legacy_library_enabled || $v2_blocks_enabled );
+
+			/**
+			 * Filter to modify the display of Spectra Blocks version selector.
+			 *
+			 * @param bool $flag Whether to display the version selector.
+			 *
+			 * @since 4.4.41
+			 */
+			return apply_filters( 'astra_sites_display_spectra_blocks_version_selector', $flag );
+		}
+
+		/**
+		 * Get Spectra Blocks Version
+		 *
+		 * Determines the version of the Spectra Blocks plugin (v2 or v3) based on its activation status and defined constants.
+		 *
+		 * @since 4.4.41
+		 *
+		 * @return string Returns 'v2' for Spectra Blocks version 2, 'v3' for version 3, or an empty string if not installed.
+		 */
+		public static function get_spectra_blocks_version() {
+			$spectra_init = 'ultimate-addons-for-gutenberg/ultimate-addons-for-gutenberg.php';
+
+			// If spectra is active, check for Spectra 3 constant to determine version.
+			if ( is_plugin_active( $spectra_init ) ) {
+				return defined( 'SPECTRA_3_FILE' ) ? 'v3' : 'v2';
+			}
+
+			// Load plugin.php functions if not already available.
+			if ( ! function_exists( 'get_plugins' ) ) {
+				if ( ! defined( 'ABSPATH' ) ) {
+					return '';
+				}
+				require_once ABSPATH . '/wp-admin/includes/plugin.php';
+			}
+
+			$all_plugins = get_plugins();
+
+			// If spectra is installed, check its version.
+			if ( isset( $all_plugins[ $spectra_init ] ) ) {
+				$spectra_plugin  = $all_plugins[ $spectra_init ];
+				$spectra_version = isset( $spectra_plugin['Version'] ) ? $spectra_plugin['Version'] : '';
+
+				// Remove any suffix from the version (e.g., '-beta', '-rc1').
+				$spectra_version = preg_replace_callback(
+					'/-.+$/',
+					function() {
+						return '';
+					},
+					$spectra_version
+				);
+
+				// If spectra version is found, check version to determine v2 or v3.
+				if ( $spectra_version ) {
+					return version_compare( $spectra_version, '3.0.0', '<' ) ? 'v2' : 'v3';
+				}
+			}
+
+			// Default to v3 for fresh installs.
+			return 'v3';
+		}
+
+		/**
+		 * Get spectra blocks version for API requests.
+		 *
+		 * @since 4.4.41
+		 * @return string
+		 */
+		public static function get_rest_spectra_blocks_version() {
+			// Get spectra blocks version.
+			if ( self::should_display_spectra_blocks_version_selector() ) {
+				return 'v2,v3';
+			}
+ 
+			return self::get_spectra_blocks_version();
+		}
+
+		/**
+		 * Enable force sync
+		 *
+		 * Sets the site option to force sync templates.
+		 *
+		 * @since 4.4.44
+		 * @return void
+		 */
+		public static function enable_force_sync() {
+			update_site_option( 'astra-sites-force-sync', 'yes' );
 		}
 	}
 
