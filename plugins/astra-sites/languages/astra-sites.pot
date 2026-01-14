@@ -2,24 +2,24 @@
 # This file is distributed under the same license as the Starter Templates plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Starter Templates 4.4.36\n"
+"Project-Id-Version: Starter Templates 4.4.43\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/astra-sites\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-08-25T04:50:30+00:00\n"
+"POT-Creation-Date: 2025-11-27T06:52:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: astra-sites\n"
 
 #. Plugin Name of the plugin
 #: astra-sites.php
-#: astra-sites.php:128
+#: astra-sites.php:133
 #: inc/classes/class-astra-sites-nps-notice.php:80
-#: inc/classes/class-astra-sites.php:2658
-#: inc/lib/onboarding/class-onboarding-loader.php:106
+#: inc/classes/class-astra-sites.php:2738
+#: inc/lib/onboarding/class-onboarding-loader.php:105
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:126
@@ -91,7 +91,7 @@ msgid "Oops! Something went wrong. Please refresh the page and try again."
 msgstr ""
 
 #: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:80
-#: astra-sites.php:140
+#: astra-sites.php:145
 msgid "Quick Feedback"
 msgstr ""
 
@@ -165,10 +165,12 @@ msgid "Please tell us more about the feature."
 msgstr ""
 
 #: admin/bsf-analytics/modules/deactivation-survey/classes/class-deactivation-survey-feedback.php:313
+#: inc/classes/class-astra-sites-astra-onboarding.php:237
+#: inc/lib/one-onboarding/build/main.js:1
 msgid "Other"
 msgstr ""
 
-#: astra-sites.php:142
+#: astra-sites.php:147
 msgid "If you have a moment, please share why you are deactivating Starter Templates:"
 msgstr ""
 
@@ -177,16 +179,195 @@ msgid "Get unlimited access to all premium Starter Templates and more, at a sing
 msgstr ""
 
 #: classes/class-astra-sites-admin.php:116
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
 msgid "Get Essential Toolkit"
 msgstr ""
 
-#: inc/classes/class-astra-sites-analytics.php:132
+#: inc/classes/class-astra-sites-analytics.php:154
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:173
 msgid "Invalid nonce"
 msgstr ""
 
-#: inc/classes/class-astra-sites-analytics.php:138
+#: inc/classes/class-astra-sites-analytics.php:160
 msgid "Invalid source"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:96
+msgid "Global Color & Typography Controls"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:97
+msgid "Set global fonts and colors to save time and keep your website looking polished."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:100
+msgid "Flexible Layout Options"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:101
+msgid "Customize headers, footers, sidebars, blogs, and archive layouts effortlessly."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:104
+msgid "Transparent Header"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:105
+msgid "Create a transparent header for a modern look that keeps the focus on your content."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:109
+msgid "Site Builder"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:110
+msgid "Build fully custom websites with more control over design and layout."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:115
+msgid "Header & Footer Builder"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:116
+msgid "Build headers and footers that give your website a polished, professional look."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:121
+msgid "Modern WooCommerce Stores"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:122
+msgid "Easily create beautiful WooCommerce stores that boost sales and grow your business."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:173
+msgid "Powerful visual website builder made for WordPress. Just click, drag, and create anything, no code, no limits."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:179
+msgid "Just a simple, lightweight SEO assistant that helps your site rise in the rankings."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:185
+msgid "Create forms that feel like a chat. One question at a time keeps users engaged."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:191
+msgid "Send emails that get delivered. SureMails is a simple, lightweight email delivery service."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:205
+msgid "Astra Onboarding"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:208
+msgid "Astra"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:214
+msgid "Build a fast, beautiful WordPress site, effortlessly."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:218
+msgid "Getting Started with"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:222
+msgid "Trusted by 1.8M+ websites worldwide"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:223
+msgid "Blazing fast and lightweight for better performance"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:224
+msgid "Easy customization, no coding or design skills"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:225
+msgid "WooCommerce-ready for quick online store setup"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:230
+msgid "Get helpful updates, new features, and tips to make your website better, while helping us improve Astra."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:232
+msgid "WordPress Themes Directory"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:233
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "Google Search"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:234
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "Social Media"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:235
+#: inc/lib/ai-builder/inc/assets/build/main.js:192
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "YouTube"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:236
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "A friend or colleague"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:240
+msgid "AI and Templates will help me design quickly"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:241
+msgid "I need a fast-loading theme"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:242
+msgid "I need advanced design flexibility without a bloated builder for free"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:243
+msgid "I trust Brainstorm Force for regular updates and support"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:244
+msgid "Other (please specify)"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:248
+#: inc/lib/nps-survey/dist/main.js:1
+#: inc/lib/one-onboarding/build/main.js:22
+msgid "Privacy Policy"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:253
+msgid "Unlock more design control, faster setup, and powerful customization, so you can build a better website, effortlessly."
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:265
+msgid "Customize Your Website"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:266
+#: inc/classes/class-astra-sites-astra-onboarding.php:275
+#: inc/lib/ai-builder/inc/assets/build/main.js:239
+msgid "Visit Dashboard"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:267
+msgid "View Documentation"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:271
+msgid "Customize Your Site"
+msgstr ""
+
+#: inc/classes/class-astra-sites-astra-onboarding.php:279
+msgid "Docs & Help Center"
 msgstr ""
 
 #: inc/classes/class-astra-sites-error-handler.php:110
@@ -218,157 +399,250 @@ msgstr ""
 msgid "You can easily update permissions by adding the following code into the wp-config.php file."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer-log.php:281
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:281
+#: inc/classes/class-astra-sites-importer-log.php:284
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:287
 msgid "Enabled"
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer-log.php:284
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:284
+#: inc/classes/class-astra-sites-importer-log.php:287
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:290
 msgid "Disabled"
 msgstr ""
 
 #. translators: %1$s Memory Limit, %2$s Recommended memory limit.
-#: inc/classes/class-astra-sites-importer-log.php:302
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:302
+#: inc/classes/class-astra-sites-importer-log.php:305
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:308
 #, php-format
 msgctxt "Recommended Memory Limit"
 msgid "Current memory limit %1$s. We recommend setting memory to at least %2$s."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer-log.php:369
-#: inc/classes/class-astra-sites-importer-log.php:426
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:369
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:426
+#: inc/classes/class-astra-sites-importer-log.php:372
+#: inc/classes/class-astra-sites-importer-log.php:429
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:375
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:432
 msgid "Yes"
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer-log.php:372
-#: inc/classes/class-astra-sites-importer-log.php:429
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:372
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:429
+#: inc/classes/class-astra-sites-importer-log.php:375
+#: inc/classes/class-astra-sites-importer-log.php:432
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:378
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:435
 msgid "No"
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer-log.php:383
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:383
+#: inc/classes/class-astra-sites-importer-log.php:386
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:389
 msgctxt "PHP Version"
 msgid "We recommend to use php 5.4 or higher"
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer-log.php:444
-#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:444
+#: inc/classes/class-astra-sites-importer-log.php:447
+#: inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php:450
 msgid "You currently have no scheduled cron events."
 msgstr ""
 
 #: inc/classes/class-astra-sites-importer.php:93
-#: inc/classes/class-astra-sites-importer.php:137
-#: inc/classes/class-astra-sites-importer.php:176
-#: inc/classes/class-astra-sites-importer.php:330
-#: inc/classes/class-astra-sites-importer.php:435
-#: inc/classes/class-astra-sites-importer.php:499
-#: inc/classes/class-astra-sites-importer.php:549
-#: inc/classes/class-astra-sites-page.php:79
-#: inc/classes/class-astra-sites-page.php:265
-#: inc/classes/class-astra-sites.php:277
-#: inc/classes/class-astra-sites.php:749
-#: inc/classes/class-astra-sites.php:1163
-#: inc/classes/class-astra-sites.php:1258
-#: inc/classes/class-astra-sites.php:1289
-#: inc/classes/class-astra-sites.php:1489
-#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:992
-#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:1012
-#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:1030
-#: inc/lib/ai-builder/inc/ajax/importer.php:145
-#: inc/lib/ai-builder/inc/ajax/importer.php:170
-#: inc/lib/ai-builder/inc/ajax/importer.php:222
-#: inc/lib/ai-builder/inc/ajax/importer.php:245
-#: inc/lib/ai-builder/inc/ajax/importer.php:384
-#: inc/lib/ai-builder/inc/ajax/importer.php:436
-#: inc/lib/ai-builder/inc/ajax/importer.php:477
-#: inc/lib/ai-builder/inc/ajax/plugin.php:119
-#: inc/lib/ai-builder/inc/ajax/plugin.php:335
-#: inc/lib/ai-builder/inc/ajax/plugin.php:372
-#: inc/lib/ai-builder/inc/ajax/plugin.php:377
-#: inc/lib/ai-builder/inc/traits/helper.php:663
-#: inc/lib/ai-builder/inc/traits/helper.php:707
-#: inc/lib/ai-builder/inc/traits/helper.php:747
-#: inc/lib/ai-builder/inc/traits/helper.php:780
-#: inc/lib/ai-builder/inc/traits/helper.php:812
-#: inc/lib/ai-builder/inc/traits/helper.php:846
-#: inc/lib/ai-builder/inc/traits/helper.php:882
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:245
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:293
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:337
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:361
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:461
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:811
-#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:327
-#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:454
-#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:479
-#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:522
-#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:816
-#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:851
-#: inc/lib/gutenberg-templates/inc/importer/template-kit-importer.php:43
-#: inc/lib/gutenberg-templates/inc/importer/template-kit-importer.php:109
-#: inc/lib/gutenberg-templates/inc/traits/upgrade.php:35
-#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:69
-#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:110
-#: inc/lib/zipwp-images/classes/zipwp-images-api.php:261
-msgid "You are not allowed to perform this action"
+msgid "Permission denied: You don't have the required capability to delete imported posts. Please contact your site administrator."
 msgstr ""
 
-#. Translators: %s is WP Forms URL.
-#: inc/classes/class-astra-sites-importer.php:342
+#: inc/classes/class-astra-sites-importer.php:133
+msgid "Permission denied: You don't have the required capability to delete imported forms. Please contact your site administrator."
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:168
+msgid "Permission denied: You don't have the required capability to delete imported terms. Please contact your site administrator."
+msgstr ""
+
+#. translators: %s: URL
+#: inc/classes/class-astra-sites-importer.php:327
 #, php-format
-msgid "Invalid WPform Request URL - %s"
+msgid "Invalid URL format - %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:401
-msgid "Invalid JSON file for WP Forms."
+#. translators: %s: URL
+#: inc/classes/class-astra-sites-importer.php:339
+#, php-format
+msgid "Invalid data file URL - %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:404
-#: inc/classes/class-astra-sites-importer.php:407
-msgid "There was an error downloading the WP Forms file."
+#: inc/classes/class-astra-sites-importer.php:351
+#: inc/lib/starter-templates-importer/importer/st-importer.php:298
+msgid "Could not download data file. Please check your internet connection and try again."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:466
-msgid "Invalid file for CartFlows flows"
+#. translators: %s: Error message
+#: inc/classes/class-astra-sites-importer.php:357
+#, php-format
+msgid "File download failed - %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:469
-#: inc/classes/class-astra-sites-importer.php:472
-msgid "There was an error downloading the CartFlows flows file."
+#: inc/classes/class-astra-sites-importer.php:366
+msgid "Downloaded file path is missing in the response."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:475
-msgid "Empty file for CartFlows flows"
+#: inc/classes/class-astra-sites-importer.php:376
+msgid "Downloaded file is missing. Please retry the import."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:518
-msgid "Invalid file for Cart Abandonment Recovery data."
+#: inc/classes/class-astra-sites-importer.php:384
+msgid "Downloaded file is not readable. Please check server file permissions."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:521
-msgid "There was an error downloading the Cart Abandonment Recovery data file."
+#: inc/classes/class-astra-sites-importer.php:393
+msgid "The file must be in JSON format."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:524
-msgid "Empty file for Cart Abandonment Recovery data."
+#: inc/classes/class-astra-sites-importer.php:408
+msgid "Could not read the file from the server."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:572
-msgid "Invalid file for Latepoint tables"
+#: inc/classes/class-astra-sites-importer.php:415
+msgid "The file is empty."
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:575
-#: inc/classes/class-astra-sites-importer.php:578
-msgid "There was an error downloading the Latepoint tables file."
+#. translators: %s: JSON error
+#: inc/classes/class-astra-sites-importer.php:428
+#, php-format
+msgid "Invalid JSON format - %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites-importer.php:581
-msgid "Empty file for Latepoint tables"
+#: inc/classes/class-astra-sites-importer.php:453
+msgid "Permission denied: You don't have the required capability to import forms. Please contact your site administrator."
+msgstr ""
+
+#. translators: %s is Elementor plugin name.
+#: inc/classes/class-astra-sites-importer.php:467
+#, php-format
+msgid "WPForms import failed: Template ID is missing. Unable to proceed with %s import."
+msgstr ""
+
+#. translators: %s is the error message.
+#: inc/classes/class-astra-sites-importer.php:485
+#: inc/classes/class-astra-sites-importer.php:742
+#, php-format
+msgid "WPForms import failed: %s"
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:494
+msgid "No WP Forms to import."
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:512
+msgid "WPForms import failed: WPForms plugin is not installed or not active. Please install/activate WPForms to continue."
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:589
+msgid "WP Forms Imported."
+msgstr ""
+
+#. translators: %s is exception error message.
+#: inc/classes/class-astra-sites-importer.php:601
+#, php-format
+msgid "WPForms import failed: Unexpected error - %s"
+msgstr ""
+
+#. translators: %s: Fatal error message.
+#: inc/classes/class-astra-sites-importer.php:610
+#, php-format
+msgid "WPForms import failed: Fatal Error: %s"
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:633
+msgid "Permission Denied: You don't have permission to import CartFlows flows. Please contact your site administrator."
+msgstr ""
+
+#. translators: %s is the error message.
+#. translators: Sending cartflows import failed.
+#: inc/classes/class-astra-sites-importer.php:654
+#: inc/classes/class-astra-sites-importer.php:693
+#, php-format
+msgid "CartFlows import failed: %s"
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:664
+msgid "No CartFlows data to import."
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:681
+msgid "CartFlows import failed: Importer not found. Please ensure the CartFlows plugin is active and try again."
+msgstr ""
+
+#. translators: %s: Exception error message.
+#: inc/classes/class-astra-sites-importer.php:701
+#, php-format
+msgid "CartFlows import failed: Unexpected error - %s"
+msgstr ""
+
+#. translators: %s: Fatal error message.
+#: inc/classes/class-astra-sites-importer.php:705
+#, php-format
+msgid "CartFlows import failed: Fatal Error - %s"
+msgstr ""
+
+#. translators: %s is the URL.
+#: inc/classes/class-astra-sites-importer.php:710
+#: inc/classes/class-astra-sites-importer.php:869
+#, php-format
+msgid "Imported from %s"
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:730
+msgid "Permission denied: You don't have permission to import Cart Abandonment Recovery data. Please contact your site administrator."
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:753
+msgid "No Cart Abandonment Recovery data to import."
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:771
+msgid "Cart Abandonment Recovery import failed: Importer not found. Please ensure the plugin is active."
+msgstr ""
+
+#. translators: %s is the URL.
+#: inc/classes/class-astra-sites-importer.php:781
+#, php-format
+msgid "Imported Cart Abandonment Recovery data from %s"
+msgstr ""
+
+#. translators: %s: Exception error message.
+#: inc/classes/class-astra-sites-importer.php:785
+#, php-format
+msgid "Cart Abandonment Recovery import failed: Unexpected error - %s"
+msgstr ""
+
+#. translators: %s: Fatal error message.
+#: inc/classes/class-astra-sites-importer.php:788
+#, php-format
+msgid "Cart Abandonment Recovery import failed: Fatal Error - %s"
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:808
+msgid "Permission denied: You don't have permission to import LatePoint data. Please contact your site administrator."
+msgstr ""
+
+#. translators: %s is the error message.
+#. translators: %s is exception error message.
+#: inc/classes/class-astra-sites-importer.php:822
+#: inc/classes/class-astra-sites-importer.php:851
+#, php-format
+msgid "LatePoint import failed: %s"
+msgstr ""
+
+#: inc/classes/class-astra-sites-importer.php:840
+msgid "LatePoint import failed: LatePoint class not found. Please ensure the LatePoint plugin is active."
+msgstr ""
+
+#. translators: %s is exception error message.
+#: inc/classes/class-astra-sites-importer.php:858
+#, php-format
+msgid "LatePoint import failed: Unexpected error - %s"
+msgstr ""
+
+#. translators: %s: Fatal error message.
+#: inc/classes/class-astra-sites-importer.php:863
+#, php-format
+msgid "LatePoint import failed: Fatal Error - %s"
 msgstr ""
 
 #: inc/classes/class-astra-sites-nps-notice.php:81
@@ -405,31 +679,81 @@ msgstr ""
 msgid "We value your input. How can we improve your experience?"
 msgstr ""
 
+#: inc/classes/class-astra-sites-page.php:78
+#: inc/classes/class-astra-sites-page.php:232
+#: inc/classes/class-astra-sites.php:279
+#: inc/classes/class-astra-sites.php:790
+#: inc/classes/class-astra-sites.php:1212
+#: inc/classes/class-astra-sites.php:1307
+#: inc/classes/class-astra-sites.php:1338
+#: inc/classes/class-astra-sites.php:1538
+#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:993
+#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:1013
+#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:1031
+#: inc/lib/ai-builder/inc/ajax/importer.php:145
+#: inc/lib/ai-builder/inc/ajax/importer.php:168
+#: inc/lib/ai-builder/inc/ajax/importer.php:220
+#: inc/lib/ai-builder/inc/ajax/importer.php:241
+#: inc/lib/ai-builder/inc/ajax/importer.php:519
+#: inc/lib/ai-builder/inc/ajax/importer.php:558
+#: inc/lib/ai-builder/inc/ajax/plugin.php:119
+#: inc/lib/ai-builder/inc/ajax/plugin.php:335
+#: inc/lib/ai-builder/inc/ajax/plugin.php:372
+#: inc/lib/ai-builder/inc/ajax/plugin.php:377
+#: inc/lib/ai-builder/inc/traits/helper.php:705
+#: inc/lib/ai-builder/inc/traits/helper.php:743
+#: inc/lib/ai-builder/inc/traits/helper.php:835
+#: inc/lib/ai-builder/inc/traits/helper.php:864
+#: inc/lib/ai-builder/inc/traits/helper.php:895
+#: inc/lib/ai-builder/inc/traits/helper.php:928
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:246
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:313
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:357
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:381
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:481
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:565
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:960
+#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:343
+#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:470
+#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:495
+#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:538
+#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:834
+#: inc/lib/gutenberg-templates/inc/importer/sync-library.php:869
+#: inc/lib/gutenberg-templates/inc/importer/template-kit-importer.php:43
+#: inc/lib/gutenberg-templates/inc/importer/template-kit-importer.php:109
+#: inc/lib/gutenberg-templates/inc/traits/upgrade.php:35
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:69
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:184
+#: inc/lib/zipwp-images/classes/zipwp-images-api.php:261
+msgid "You are not allowed to perform this action"
+msgstr ""
+
 #. translators: %1$s is the admin page URL, %2$s is product name.
-#: inc/classes/class-astra-sites-page.php:128
+#: inc/classes/class-astra-sites-page.php:127
 #, php-format
 msgid "Thank you for choosing %1$s! Check the library of <a class=\"astra-sites-getting-started-btn\" href=\"%2$s\">ready starter templates here »</a>"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:281
+#: inc/classes/class-astra-sites-page.php:248
 msgid "Notice Dismissed!"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:394
-#: inc/classes/class-astra-sites-page.php:396
-#: inc/classes/class-astra-sites-page.php:408
+#: inc/classes/class-astra-sites-page.php:361
+#: inc/classes/class-astra-sites-page.php:363
+#: inc/classes/class-astra-sites-page.php:375
 #: inc/includes/templates.php:28
 #: inc/includes/templates.php:35
 msgid "All"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:413
+#: inc/classes/class-astra-sites-page.php:380
 #: inc/includes/templates.php:29
+#: inc/lib/one-onboarding/build/main.js:25
 msgid "Free"
 msgstr ""
 
 #. translators: %1$s are white label strings.
-#: inc/classes/class-astra-sites-page.php:418
+#: inc/classes/class-astra-sites-page.php:385
 #: inc/includes/templates.php:30
 #: inc/includes/templates.php:200
 #: inc/includes/templates.php:327
@@ -439,40 +763,40 @@ msgstr ""
 msgid "Premium"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:426
+#: inc/classes/class-astra-sites-page.php:393
 #: inc/includes/templates.php:44
 msgid "Search..."
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:500
+#: inc/classes/class-astra-sites-page.php:467
 msgid "Gutenberg"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:502
+#: inc/classes/class-astra-sites-page.php:469
 msgid "The default WordPress editor"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:506
+#: inc/classes/class-astra-sites-page.php:473
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Elementor"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:511
+#: inc/classes/class-astra-sites-page.php:478
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Beaver Builder"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:516
+#: inc/classes/class-astra-sites-page.php:483
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Brizy"
 msgstr ""
 
 #. translators: 1: The number of years in an interval of time.
-#: inc/classes/class-astra-sites-page.php:564
+#: inc/classes/class-astra-sites-page.php:531
 #, php-format
 msgid "%s year"
 msgid_plural "%s years"
@@ -480,7 +804,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: The number of months in an interval of time.
-#: inc/classes/class-astra-sites-page.php:566
+#: inc/classes/class-astra-sites-page.php:533
 #, php-format
 msgid "%s month"
 msgid_plural "%s months"
@@ -488,7 +812,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: The number of weeks in an interval of time.
-#: inc/classes/class-astra-sites-page.php:568
+#: inc/classes/class-astra-sites-page.php:535
 #, php-format
 msgid "%s week"
 msgid_plural "%s weeks"
@@ -496,7 +820,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: The number of days in an interval of time.
-#: inc/classes/class-astra-sites-page.php:570
+#: inc/classes/class-astra-sites-page.php:537
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -504,7 +828,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: The number of hours in an interval of time.
-#: inc/classes/class-astra-sites-page.php:572
+#: inc/classes/class-astra-sites-page.php:539
 #, php-format
 msgid "%s hour"
 msgid_plural "%s hours"
@@ -512,7 +836,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: The number of minutes in an interval of time.
-#: inc/classes/class-astra-sites-page.php:574
+#: inc/classes/class-astra-sites-page.php:541
 #, php-format
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -520,27 +844,27 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: The number of seconds in an interval of time.
-#: inc/classes/class-astra-sites-page.php:576
+#: inc/classes/class-astra-sites-page.php:543
 #, php-format
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/classes/class-astra-sites-page.php:580
+#: inc/classes/class-astra-sites-page.php:547
 msgid "now"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:634
+#: inc/classes/class-astra-sites-page.php:601
 msgid "ERROR! Cron schedules are disabled by setting constant DISABLE_WP_CRON to true.<br/>To start the import process please enable the cron by setting the constant to false. E.g. define( 'DISABLE_WP_CRON', false );"
 msgstr ""
 
-#: inc/classes/class-astra-sites-page.php:638
+#: inc/classes/class-astra-sites-page.php:605
 msgid "ERROR! Cron schedules are disabled by setting constant ALTERNATE_WP_CRON to true.<br/>To start the import process please enable the cron by setting the constant to false. E.g. define( 'ALTERNATE_WP_CRON', false );"
 msgstr ""
 
 #. translators: 1: The HTTP response code.
-#: inc/classes/class-astra-sites-page.php:674
+#: inc/classes/class-astra-sites-page.php:641
 #, php-format
 msgid "Unexpected HTTP response code: %s"
 msgstr ""
@@ -551,556 +875,682 @@ msgstr ""
 msgid "%1$s Branding"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:124
+#: inc/classes/class-astra-sites-wp-cli.php:129
 msgid "No sites found! Try another query."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:160
+#: inc/classes/class-astra-sites-wp-cli.php:165
 msgid "Are you sure you want to import the site?"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:166
-#: inc/classes/class-astra-sites-wp-cli.php:439
+#: inc/classes/class-astra-sites-wp-cli.php:171
+#: inc/classes/class-astra-sites-wp-cli.php:490
 msgid "Invalid Site ID,"
 msgstr ""
 
 #. Translators: %s is the error message.
-#: inc/classes/class-astra-sites-wp-cli.php:176
+#: inc/classes/class-astra-sites-wp-cli.php:187
 #, php-format
 msgid "Site Import failed due to error: %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:188
+#: inc/classes/class-astra-sites-wp-cli.php:199
 msgid "This is Premium site. Please activate the \"Starter Templates\" license!"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:189
+#: inc/classes/class-astra-sites-wp-cli.php:200
 msgid "Use `wp plugin deactivate astra-sites` and then `wp plugin activate astra-pro-sites`"
 msgstr ""
 
 #. translators: %s is the activate plugin license link.
-#: inc/classes/class-astra-sites-wp-cli.php:193
+#: inc/classes/class-astra-sites-wp-cli.php:204
 msgid "Use CLI command `wp brainstormforce license activate astra-pro-sites {YOUR_LICENSE_KEY}`"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:211
-msgid "Installing Plugins.."
+#: inc/classes/class-astra-sites-wp-cli.php:250
+msgid "Skipping CartFlows import - plugin not in required list."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:226
-msgid "Activating Plugins.."
+#: inc/classes/class-astra-sites-wp-cli.php:262
+msgid "Skipping Cart Abandonment Recovery import - plugin not in required list."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:285
+#: inc/classes/class-astra-sites-wp-cli.php:274
+msgid "Skipping WPForms import - plugin not in required list."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:286
+#: inc/classes/class-astra-sites-wp-cli.php:297
+msgid "Skipping LatePoint import - plugin not in required list."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:301
+#: inc/lib/ai-builder/inc/ajax/importer.php:466
+msgid "SureCart import failed: ST_Importer class not found. Please ensure the importer is properly loaded."
+msgstr ""
+
+#. translators: %s: Error message.
+#: inc/classes/class-astra-sites-wp-cli.php:308
+#: inc/lib/ai-builder/inc/ajax/importer.php:475
+#, php-format
+msgid "SureCart import failed: %s"
+msgstr ""
+
+#. translators: %s: Error message.
+#: inc/classes/class-astra-sites-wp-cli.php:308
+msgid "Unknown error"
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:312
+msgid "SureCart Settings imported."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:331
 msgid "Importing Site Options.."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:293
+#: inc/classes/class-astra-sites-wp-cli.php:339
 msgid "Importing Widgets.."
 msgstr ""
 
 #. translators: %s is the site URL.
-#: inc/classes/class-astra-sites-wp-cli.php:303
+#: inc/classes/class-astra-sites-wp-cli.php:354
 #, php-format
 msgid ""
 "Site Imported Successfully!\n"
 "Visit: %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:338
+#: inc/classes/class-astra-sites-wp-cli.php:389
 msgid "Invalid XML URL."
 msgstr ""
 
 #. translators: %s is the XML file URL.
-#: inc/classes/class-astra-sites-wp-cli.php:343
+#: inc/classes/class-astra-sites-wp-cli.php:394
 #, php-format
 msgid "Downloading %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:347
+#: inc/classes/class-astra-sites-wp-cli.php:398
 msgid "Importing WXR.."
 msgstr ""
 
 #. translators: %s is error message.
-#: inc/classes/class-astra-sites-wp-cli.php:351
+#: inc/classes/class-astra-sites-wp-cli.php:402
 #, php-format
 msgid "WXR file Download Failed. Error %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:378
+#: inc/classes/class-astra-sites-wp-cli.php:429
 msgid "Are you sure you want to delete imported site data?"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:386
+#: inc/classes/class-astra-sites-wp-cli.php:437
 msgid "Reseting Posts.."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:393
+#: inc/classes/class-astra-sites-wp-cli.php:444
 msgid "Reseting Terms.."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:400
+#: inc/classes/class-astra-sites-wp-cli.php:451
 msgid "Resting WP Forms..."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:444
+#: inc/classes/class-astra-sites-wp-cli.php:495
 msgid "Importing customizer settings.."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:494
+#: inc/classes/class-astra-sites-wp-cli.php:545
 msgid "Please add valid parameter."
 msgstr ""
 
 #. translators: %s is the current page builder name.
-#: inc/classes/class-astra-sites-wp-cli.php:511
+#: inc/classes/class-astra-sites-wp-cli.php:562
 #, php-format
 msgid "Default page builder is \"%s\"."
 msgstr ""
 
 #. translators: %s is the page builder name.
-#: inc/classes/class-astra-sites-wp-cli.php:519
+#: inc/classes/class-astra-sites-wp-cli.php:570
 #, php-format
 msgid "\"%s\" is set as default page builder."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:522
+#: inc/classes/class-astra-sites-wp-cli.php:573
 msgid ""
 "Invalid page builder slug. \n"
 "Check all page builder slugs with command `wp astra-sites page_builder list`"
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:525
+#: inc/classes/class-astra-sites-wp-cli.php:576
 msgid ""
 "Invalid parameter! \n"
 "Please use `list` or `set` parameter."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:580
+#: inc/classes/class-astra-sites-wp-cli.php:631
 msgid "This page builder plugin is not installed. Please try a different page builder."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:589
+#: inc/classes/class-astra-sites-wp-cli.php:640
 msgid "This site type does not exist. Please try a different site type."
 msgstr ""
 
-#: inc/classes/class-astra-sites-wp-cli.php:598
+#: inc/classes/class-astra-sites-wp-cli.php:649
 msgid "This site category does not exist. Please try a different site category."
 msgstr ""
 
+#: inc/classes/class-astra-sites-wp-cli.php:873
+msgid "Installing Astra Theme.."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:879
+msgid "Failed to install Astra theme."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:882
+msgid "Astra Theme installed successfully."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:886
+msgid "Activating Astra Theme.."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:891
+msgid "Astra Theme activated successfully."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:941
+msgid "Installing Plugins.."
+msgstr ""
+
+#. translators: %s is the plugin name.
+#: inc/classes/class-astra-sites-wp-cli.php:965
+#, php-format
+msgid "Installing plugin: %s"
+msgstr ""
+
+#. translators: %1$s is the plugin name, %2$s is the error message.
+#: inc/classes/class-astra-sites-wp-cli.php:972
+#, php-format
+msgid "Failed to install plugin %1$s. Error: %2$s"
+msgstr ""
+
+#. translators: %s is the plugin name.
+#: inc/classes/class-astra-sites-wp-cli.php:977
+#, php-format
+msgid "Plugin %s installed successfully."
+msgstr ""
+
+#. translators: %s is the plugin name.
+#: inc/classes/class-astra-sites-wp-cli.php:980
+#: inc/classes/class-astra-sites-wp-cli.php:1099
+#, php-format
+msgid "Activating plugin: %s"
+msgstr ""
+
+#. translators: %1$s is the plugin name, %2$s is the error message.
+#: inc/classes/class-astra-sites-wp-cli.php:987
+#, php-format
+msgid "Failed to activate plugin %1$s. Error: %2$s"
+msgstr ""
+
+#. translators: %s is the plugin name.
+#: inc/classes/class-astra-sites-wp-cli.php:996
+#: inc/classes/class-astra-sites-wp-cli.php:1005
+#: inc/classes/class-astra-sites-wp-cli.php:1047
+#, php-format
+msgid "Plugin %s activated successfully."
+msgstr ""
+
+#. translators: %1$s is the plugin name, %2$s is the error message.
+#: inc/classes/class-astra-sites-wp-cli.php:1008
+#: inc/classes/class-astra-sites-wp-cli.php:1059
+#, php-format
+msgid "Failed to activate plugin %1$s: %2$s"
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:1019
+msgid "Activating Plugins.."
+msgstr ""
+
+#. translators: %s is the plugin name.
+#: inc/classes/class-astra-sites-wp-cli.php:1055
+#, php-format
+msgid "Deferring plugin %s due to dependency issues."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:1068
+msgid "Processing deferred plugins..."
+msgstr ""
+
+#: inc/classes/class-astra-sites-wp-cli.php:1073
+msgid "Could not resolve all plugin dependencies. Some plugins may not be activated."
+msgstr ""
+
+#. translators: %s is a list of plugin names.
+#: inc/classes/class-astra-sites-wp-cli.php:1085
+#, php-format
+msgid "The following plugins could not be activated due to dependency issues: %s"
+msgstr ""
+
 #. Translators: %s Plugin Name.
-#: inc/classes/class-astra-sites.php:258
+#: inc/classes/class-astra-sites.php:260
 #, php-format
 msgid "%s: XMLReader extension is missing! To import templates, please get in touch with your hosting provider to enable this extension."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:369
-msgid "An error occurred due to insufficient memory. Please increase the memory limit on the server to resolve this issue"
+#: inc/classes/class-astra-sites.php:371
+msgid "Import failed due to insufficient memory. Please increase the PHP memory_limit on your server and retry. If you're unsure how to do this, contact your hosting provider for assistance."
 msgstr ""
 
 #. translators: %d is the Template ID.
-#: inc/classes/class-astra-sites.php:680
+#: inc/classes/class-astra-sites.php:721
 #, php-format
 msgid "Invalid Template ID - %d"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:764
-#: inc/classes/class-astra-sites.php:1184
+#: inc/classes/class-astra-sites.php:805
+#: inc/classes/class-astra-sites.php:1233
 msgid "Invalid API URL."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:776
+#: inc/classes/class-astra-sites.php:817
 msgid "Invalid Post Meta"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:783
+#: inc/classes/class-astra-sites.php:824
 msgid "Invalid Post ID or Elementor Meta"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:827
+#: inc/classes/class-astra-sites.php:868
 msgid "Provided API URL is empty! Please try again!"
 msgstr ""
 
 #. Translators: %s is API URL.
-#: inc/classes/class-astra-sites.php:846
+#: inc/classes/class-astra-sites.php:895
 #, php-format
 msgid "Invalid API Request URL - %s"
 msgstr ""
 
 #. translators: %s Error Message
-#: inc/classes/class-astra-sites.php:869
-#: inc/classes/class-astra-sites.php:985
+#: inc/classes/class-astra-sites.php:918
+#: inc/classes/class-astra-sites.php:1034
 #, php-format
 msgid "API Request could not be performed - %s"
 msgstr ""
 
 #. translators: %s Error Message
-#: inc/classes/class-astra-sites.php:874
-#: inc/classes/class-astra-sites.php:990
+#: inc/classes/class-astra-sites.php:923
+#: inc/classes/class-astra-sites.php:1039
 #, php-format
 msgid "API Request has failed - %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:904
-#: inc/classes/class-astra-sites.php:1019
+#: inc/classes/class-astra-sites.php:953
+#: inc/classes/class-astra-sites.php:1068
 msgid "Internal Server Error."
 msgstr ""
 
 #. translators: %s IP address.
-#: inc/classes/class-astra-sites.php:910
-#: inc/classes/class-astra-sites.php:1025
+#: inc/classes/class-astra-sites.php:959
+#: inc/classes/class-astra-sites.php:1074
 #, php-format
 msgid "Client IP: %1$s </br> Error code: %2$s"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:943
+#: inc/classes/class-astra-sites.php:992
 msgid "Provided API details are empty! Please try again!"
 msgstr ""
 
 #. Translators: %s is Request URL.
 #. Translators: %s is API URL.
-#: inc/classes/class-astra-sites.php:962
+#: inc/classes/class-astra-sites.php:1011
 #: inc/lib/gutenberg-templates/inc/importer/template-kit-importer.php:56
 #, php-format
 msgid "Invalid Request URL - %s"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1297
+#: inc/classes/class-astra-sites.php:1346
 #: inc/lib/zipwp-images/classes/zipwp-images-api.php:274
 msgid "Need to send URL of the image to be downloaded"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1322
-#: inc/lib/zipwp-images/classes/zipwp-images-api.php:284
-msgid "Could not download the image."
+#: inc/classes/class-astra-sites.php:1371
+msgid "Failed to download the image. Please verify the URL and your network connection, then try again."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1579
+#: inc/classes/class-astra-sites.php:1628
 msgid "Get Started"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1587
+#: inc/classes/class-astra-sites.php:1636
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:147
 msgid "Get Premium Templates"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1781
-#: inc/classes/class-astra-sites.php:2291
+#: inc/classes/class-astra-sites.php:1841
+#: inc/classes/class-astra-sites.php:2361
 #: inc/includes/templates.php:321
 msgid "Get Access!"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1783
+#: inc/classes/class-astra-sites.php:1843
+#: inc/lib/one-onboarding/build/main.js:25
 msgid "Upgrade"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1787
+#: inc/classes/class-astra-sites.php:1847
 msgid "Syncing template library in the background. The process can take anywhere between 2 to 3 minutes. We will notify you once done."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1788
+#: inc/classes/class-astra-sites.php:1848
 msgid "Some of the files required during the import process are missing.<br/><br/>Please try again after some time."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1789
-msgid "<p>WordPress debug mode is currently enabled on your website. This has interrupted the import process..</p><p>Kindly disable debug mode and try importing Starter Template again.</p><p>You can add the following code into the wp-config.php file to disable debug mode.</p><p><code>define('WP_DEBUG', false);</code></p>"
+#: inc/classes/class-astra-sites.php:1849
+msgid "<p>The import process was interrupted as Debug mode is currently enabled on your site.</p><p>Kindly disable debug mode and try importing Starter Template again.</p><p>You can add the following code into the wp-config.php file to disable debug mode.</p><p><code>define('WP_DEBUG', false);</code></p>"
 msgstr ""
 
 #. translators: %s is a documentation link.
-#: inc/classes/class-astra-sites.php:1791
+#: inc/classes/class-astra-sites.php:1851
 #, php-format
-msgid "<p>We are facing a temporary issue in importing this template.</p><p>Read <a href=\"%s\" target=\"_blank\">article</a> to resolve the issue and continue importing template.</p>"
+msgid "<p>Template import was interrupted due to a temporary error.</p><p>Read <a href=\"%s\" target=\"_blank\">article</a> to resolve the issue and continue importing template.</p>"
 msgstr ""
 
 #. translators: %s is a documentation link.
-#: inc/classes/class-astra-sites.php:1793
+#: inc/classes/class-astra-sites.php:1853
 #, php-format
-msgid "<p>We are facing a temporary issue in installing the required plugins for this template.</p><p>Read&nbsp;<a href=\"%s\" target=\"_blank\">article</a>&nbsp;to resolve the issue and continue importing template.</p>"
+msgid "<p>Failed to install one or more required plugins.</p><p>Read&nbsp;<a href=\"%s\" target=\"_blank\">article</a>&nbsp;to resolve the issue and continue importing template.</p>"
 msgstr ""
 
 #. translators: %s are white label strings.
-#: inc/classes/class-astra-sites.php:1797
+#: inc/classes/class-astra-sites.php:1857
 #, php-format
-msgid "Warning! %1$s Import process is not complete. Don't close the window until import process complete. Do you still want to leave the window?"
+msgid "Warning! %1$s Closing this window will cancel the process. Do you still want to leave?"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1798
+#: inc/classes/class-astra-sites.php:1858
 msgid "Done! View Site"
 msgstr ""
 
 #. translators: %s is a template name
-#: inc/classes/class-astra-sites.php:1801
+#: inc/classes/class-astra-sites.php:1861
 #, php-format
 msgid "Import \"%s\" Template"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1804
+#: inc/classes/class-astra-sites.php:1864
 msgid "Installing Required Plugins.."
 msgstr ""
 
 #. translators: %s are white label strings.
-#: inc/classes/class-astra-sites.php:1806
+#: inc/classes/class-astra-sites.php:1866
 #, php-format
 msgid "Installing %1$s Theme.."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1829
+#: inc/classes/class-astra-sites.php:1889
 msgid "Dismiss this notice."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1831
+#: inc/classes/class-astra-sites.php:1891
 msgid "One Last Step.."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1832
+#: inc/classes/class-astra-sites.php:1892
 msgid "Your Selected Website is Being Imported."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1833
+#: inc/classes/class-astra-sites.php:1893
 msgid "Your Selected Template is Being Imported."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1835
+#: inc/classes/class-astra-sites.php:1895
 msgid "We have sent you a surprise gift on your email address! Please check your inbox!"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1837
+#: inc/classes/class-astra-sites.php:1897
 msgid "Looks like the template you are importing is temporarily not available."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1838
-msgid "We could not start the import process and this is the message from WordPress:"
+#: inc/classes/class-astra-sites.php:1898
+msgid "Couldn't start import process. WordPress returned:"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1839
+#: inc/classes/class-astra-sites.php:1899
 msgid "There was an error connecting to the Starter Templates API."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1840
+#: inc/classes/class-astra-sites.php:1900
 msgid "There was an error while importing the content."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1841
+#: inc/classes/class-astra-sites.php:1901
 msgid "To import content, WordPress needs to store XML file in /wp-content/ folder. Please get in touch with your hosting provider."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:1842
+#: inc/classes/class-astra-sites.php:1902
 msgid "Looks like your host probably could not store XML file in /wp-content/ folder."
 msgstr ""
 
 #. translators: %s HTML tags
-#: inc/classes/class-astra-sites.php:1844
+#: inc/classes/class-astra-sites.php:1904
 #, php-format
-msgid "%1$sWe could not start the import process due to failed AJAX request and this is the message from WordPress:%2$s"
+msgid "%1$sAJAX request failed. WordPress returned:%2$s"
 msgstr ""
 
 #. translators: %s URL to document.
-#: inc/classes/class-astra-sites.php:1846
+#: inc/classes/class-astra-sites.php:1906
 #, php-format
 msgid "%1$sRead&nbsp;<a href=\"%2$s\" target=\"_blank\">article</a>&nbsp;to resolve the issue and continue importing template.%3$s"
 msgstr ""
 
 #. translators: %s URL to document.
-#: inc/classes/class-astra-sites.php:1855
+#: inc/classes/class-astra-sites.php:1915
 #, php-format
-msgid "%1$sWe could not complete the import process due to failed AJAX request and this is the message:%2$s"
+msgid "%1$sImport process interrupted due to an AJAX error:%2$s"
 msgstr ""
 
 #. translators: %s URL to document.
-#: inc/classes/class-astra-sites.php:1857
+#: inc/classes/class-astra-sites.php:1917
 #, php-format
 msgid "%1$sPlease report this <a href=\"%2$s\" target=\"_blank\">here</a>.%3$s"
 msgstr ""
 
 #. translators: %s Anchor link to support URL.
-#: inc/classes/class-astra-sites.php:1862
+#: inc/classes/class-astra-sites.php:1922
 #, php-format
 msgid "Please report this error%1$s here %2$s, so we can fix it."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2086
+#: inc/classes/class-astra-sites.php:2156
 msgid "XMLReader Support Missing"
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2088
+#: inc/classes/class-astra-sites.php:2158
 msgid "You're close to importing the template. To complete the process, enable XMLReader support on your website.."
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2088
-#: inc/classes/class-astra-sites.php:2093
-#: inc/classes/class-astra-sites.php:2098
-#: inc/classes/class-astra-sites.php:2116
+#: inc/classes/class-astra-sites.php:2158
+#: inc/classes/class-astra-sites.php:2163
+#: inc/classes/class-astra-sites.php:2168
+#: inc/classes/class-astra-sites.php:2186
 #, php-format
 msgid "Read an article <a href=\"%s\" target=\"_blank\">here</a> to resolve the issue."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2091
+#: inc/classes/class-astra-sites.php:2161
 msgid "cURL Support Missing"
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2093
+#: inc/classes/class-astra-sites.php:2163
 msgid "To run a smooth import, kindly enable cURL support on your website."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2096
+#: inc/classes/class-astra-sites.php:2166
 msgid "Disable Debug Mode"
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2098
+#: inc/classes/class-astra-sites.php:2168
 msgid "WordPress debug mode is currently enabled on your website. With this, any errors from third-party plugins might affect the import process."
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2098
+#: inc/classes/class-astra-sites.php:2168
 msgid "Kindly disable it to continue importing the Starter Template. To do so, you can add the following code into the wp-config.php file."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2101
+#: inc/classes/class-astra-sites.php:2171
 msgid "Update Plugin"
 msgstr ""
 
 #. translators: %s update page link.
-#: inc/classes/class-astra-sites.php:2103
-msgid "Updates are available for plugins used in this starter template."
+#: inc/classes/class-astra-sites.php:2173
+msgid "Updates are available for one or more plugins used by this starter template."
 msgstr ""
 
 #. translators: %s update page link.
-#: inc/classes/class-astra-sites.php:2103
+#: inc/classes/class-astra-sites.php:2173
 #, php-format
 msgid "Kindly <a href=\"%s\" target=\"_blank\">update</a> them for a successful import. Skipping this step might break the template design/feature."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2106
+#: inc/classes/class-astra-sites.php:2176
 #: inc/includes/templates.php:468
 msgid "Required Plugins Missing"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2107
+#: inc/classes/class-astra-sites.php:2177
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "This starter template requires premium plugins. As these are third party premium plugins, you'll need to purchase, install and activate them first."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2110
+#: inc/classes/class-astra-sites.php:2180
 msgid "Dynamic Page"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2111
+#: inc/classes/class-astra-sites.php:2181
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "The page template you are about to import contains a dynamic widget/module. Please note this dynamic data will not be available with the imported page."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2111
+#: inc/classes/class-astra-sites.php:2181
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "You will need to add it manually on the page."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2111
+#: inc/classes/class-astra-sites.php:2181
 msgid "This dynamic content will be available when you import the entire site."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2114
+#: inc/classes/class-astra-sites.php:2184
 msgid "Enable Flexbox Container from Elementor"
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2116
+#: inc/classes/class-astra-sites.php:2186
 msgid "The Flexbox Container widget is disabled on your website. With this disabled, the import process will be affected. Kindly enable it to continue importing the Starter Template."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2119
+#: inc/classes/class-astra-sites.php:2189
 msgid "Missing plugin installation permission"
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2121
+#: inc/classes/class-astra-sites.php:2191
 msgid "You do not have permission to install the required plugin. You must have install permissions to proceed with the required plugin."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2124
+#: inc/classes/class-astra-sites.php:2194
 msgid "Missing plugin activation permission"
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2126
+#: inc/classes/class-astra-sites.php:2196
 msgid "You do not have permission to activate the required plugin. You must have activate permissions to proceed with the required plugin."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2129
+#: inc/classes/class-astra-sites.php:2199
 msgid "Insufficient Memory Limit"
 msgstr ""
 
 #. translators: %s doc link.
-#: inc/classes/class-astra-sites.php:2131
+#: inc/classes/class-astra-sites.php:2201
 msgid "The memory limit of your site is below the recommended 256MB. While you can proceed, increasing the memory limit is advised for a seamless import experience."
 msgstr ""
 
 #. translators: %s are link.
-#: inc/classes/class-astra-sites.php:2258
+#: inc/classes/class-astra-sites.php:2328
 #, php-format
 msgid "This is a premium template available with Essential and Business Toolkits. you can purchase it from <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
 
 #. translators: %s are link.
-#: inc/classes/class-astra-sites.php:2262
+#: inc/classes/class-astra-sites.php:2332
 #, php-format
 msgid "This is a premium template available with Essential and Business Toolkits. <a href=\"%s\" target=\"_blank\">Validate Your License</a> Key to import this template."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2295
+#: inc/classes/class-astra-sites.php:2365
 msgid "Template"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2296
+#: inc/classes/class-astra-sites.php:2366
 msgid "Block"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2297
+#: inc/classes/class-astra-sites.php:2367
 #: inc/includes/templates.php:78
 #: inc/lib/zip-ai/sidebar/build/sidebar-app.js:11
 msgid "Dismiss"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2298
+#: inc/classes/class-astra-sites.php:2368
 msgid "Install Required Plugins"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2302
+#: inc/classes/class-astra-sites.php:2372
 msgid "You can locate <strong>Starter Templates Settings</strong> under the <strong>Page Settings</strong> of the Style Tab."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2304
+#: inc/classes/class-astra-sites.php:2374
 msgid "Read More →"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2586
+#: inc/classes/class-astra-sites.php:2666
 msgid "Template library refreshed!"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2660
+#: inc/classes/class-astra-sites.php:2740
 msgid "Build Your Dream Site in Minutes With AI"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2661
+#: inc/classes/class-astra-sites.php:2741
 msgid "Say goodbye to the days of spending weeks designing and building your website.<br/> You can now create professional-grade websites in minutes."
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2663
+#: inc/classes/class-astra-sites.php:2743
+#: inc/lib/one-onboarding/build/main.js:16
 msgid "Let’s Get Started"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2664
+#: inc/classes/class-astra-sites.php:2744
 msgid "I want to build this website from scratch"
 msgstr ""
 
-#: inc/classes/class-astra-sites.php:2698
+#: inc/classes/class-astra-sites.php:2778
 msgid "Required WP_Filesystem Permissions to import the templates from Starter Templates are missing."
 msgstr ""
 
-#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:1019
-#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:1037
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:780
+#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:1020
+#: inc/importers/batch-processing/class-astra-sites-batch-processing.php:1038
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:929
 msgid "You are not allowed to perform this action."
 msgstr ""
 
@@ -1114,28 +1564,28 @@ msgstr ""
 msgid "Widget area does not exist in theme (using Inactive)"
 msgstr ""
 
-#: inc/importers/class-astra-widget-importer.php:160
-#: inc/lib/starter-templates-importer/importer/st-widget-importer.php:162
+#: inc/importers/class-astra-widget-importer.php:166
+#: inc/lib/starter-templates-importer/importer/st-widget-importer.php:168
 msgid "Site does not support widget"
 msgstr ""
 
-#: inc/importers/class-astra-widget-importer.php:196
-#: inc/lib/starter-templates-importer/importer/st-widget-importer.php:198
+#: inc/importers/class-astra-widget-importer.php:202
+#: inc/lib/starter-templates-importer/importer/st-widget-importer.php:204
 msgid "Widget already exists"
 msgstr ""
 
-#: inc/importers/class-astra-widget-importer.php:265
-#: inc/lib/starter-templates-importer/importer/st-widget-importer.php:267
+#: inc/importers/class-astra-widget-importer.php:271
+#: inc/lib/starter-templates-importer/importer/st-widget-importer.php:273
 msgid "Imported"
-msgstr ""
-
-#: inc/importers/class-astra-widget-importer.php:268
-#: inc/lib/starter-templates-importer/importer/st-widget-importer.php:270
-msgid "Imported to Inactive"
 msgstr ""
 
 #: inc/importers/class-astra-widget-importer.php:274
 #: inc/lib/starter-templates-importer/importer/st-widget-importer.php:276
+msgid "Imported to Inactive"
+msgstr ""
+
+#: inc/importers/class-astra-widget-importer.php:280
+#: inc/lib/starter-templates-importer/importer/st-widget-importer.php:282
 msgid "No Title"
 msgstr ""
 
@@ -1251,6 +1701,7 @@ msgid "Back to Templates"
 msgstr ""
 
 #: inc/includes/templates.php:454
+#: inc/lib/gutenberg-templates/dist/910.js:1
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Insert"
 msgstr ""
@@ -1288,47 +1739,47 @@ msgstr ""
 msgid "Plugin Description:"
 msgstr ""
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:218
 #: inc/lib/ai-builder/ai-builder-plugin-loader.php:219
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:220
 msgid "AI Builder"
 msgstr ""
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:427
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:428
 msgid "Installed! Activating.."
 msgstr ""
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:428
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:429
 msgid "Activating..."
 msgstr ""
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:429
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:430
 msgid "Activated!"
 msgstr ""
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:430
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:431
 msgid "Installing..."
 msgstr ""
 
 #. translators: %1$s: team name, %2$s: plan name
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:447
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:449
 #, php-format
 msgid "Your current active organization is %1$s, which is on the %2$s plan. You have reached the maximum number of sites allowed to be created on %2$s plan."
 msgstr ""
 
 #. translators: %1$s: team name
 #. translators: %s: team name
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:456
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:458
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 #, php-format,js-format
 msgid "Please upgrade the plan for %s in order to create more sites."
 msgstr ""
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:462
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:464
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 msgid "Unlock Full Power"
 msgstr ""
 
-#: inc/lib/ai-builder/ai-builder-plugin-loader.php:465
+#: inc/lib/ai-builder/ai-builder-plugin-loader.php:467
 #: inc/lib/ai-builder/inc/assets/build/main.js:195
 msgid "Contact Support"
 msgstr ""
@@ -1338,34 +1789,92 @@ msgstr ""
 msgid "Sorry, something went wrong."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:348
-#: inc/lib/ai-builder/inc/traits/helper.php:281
-#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:144
-msgid "Permission Denied!"
+#: inc/lib/ai-builder/inc/ajax/importer.php:274
+#: inc/lib/ai-builder/inc/ajax/importer.php:286
+msgid "Image not downloaded!"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:372
-msgid "There was an error importing the Spectra settings."
+#: inc/lib/ai-builder/inc/ajax/importer.php:307
+#: inc/lib/ai-builder/inc/ajax/plugin.php:186
+msgid "Image downloaded successfully!"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:396
-msgid "There was an error cloning the surecart store."
+#: inc/lib/ai-builder/inc/ajax/importer.php:316
+msgid "Required function not found!"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:445
-#: inc/lib/ai-builder/inc/ajax/importer.php:483
+#: inc/lib/ai-builder/inc/ajax/importer.php:352
+msgid "Permission denied: You don't have sufficient permissions to import Spectra settings. Please contact your site administrator."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/importer.php:362
+msgid "Spectra settings import failed: ST_Importer class not found. Please ensure the importer is properly loaded."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/importer.php:376
+msgid "No Spectra settings found for this template."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/importer.php:391
+msgid "Unknown error occurred during Spectra settings import."
+msgstr ""
+
+#. translators: %s is the error message.
+#. translators: %s is the exception message.
+#: inc/lib/ai-builder/inc/ajax/importer.php:395
+#: inc/lib/starter-templates-importer/importer/st-importer.php:138
+#, php-format
+msgid "Spectra settings import failed: %s"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/importer.php:411
+#: inc/lib/starter-templates-importer/importer/st-importer.php:132
+msgid "Spectra settings imported successfully."
+msgstr ""
+
+#. translators: %s is exception error message.
+#: inc/lib/ai-builder/inc/ajax/importer.php:423
+#, php-format
+msgid "Spectra settings import failed: Unexpected error - %s"
+msgstr ""
+
+#. translators: %s is exception error message.
+#: inc/lib/ai-builder/inc/ajax/importer.php:438
+#, php-format
+msgid "Spectra settings import failed: Fatal error - %s"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/importer.php:462
+msgid "Permission denied: You don't have sufficient permissions to import SureCart settings. Please contact your site administrator."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/importer.php:528
+#: inc/lib/ai-builder/inc/ajax/importer.php:564
 #: inc/lib/ai-builder/inc/ajax/plugin.php:129
 msgid "Required function not found"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:524
+#: inc/lib/ai-builder/inc/ajax/importer.php:604
 #: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-fse-importer.php:43
 msgid "You are not authorized to perform this action."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/ajax/importer.php:534
+#: inc/lib/ai-builder/inc/ajax/importer.php:614
 #: inc/lib/ai-builder/inc/classes/importer/class-ai-builder-fse-importer.php:53
 msgid "Received empty parameters."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/plugin.php:146
+#: inc/lib/ai-builder/inc/ajax/plugin.php:205
+msgid "You do not have permission to do this action."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/plugin.php:159
+msgid "No images selected to download!"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/ajax/plugin.php:170
+msgid "No image to download!"
 msgstr ""
 
 #. Translators: %s is URL.
@@ -1382,7 +1891,7 @@ msgstr ""
 msgid "Failed to set the site language."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:84
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:98
 #: inc/lib/getting-started/classes/class-gs-api.php:75
 #: inc/lib/gutenberg-templates/inc/api/blocks.php:70
 #: inc/lib/gutenberg-templates/inc/api/category.php:70
@@ -1405,28 +1914,28 @@ msgstr ""
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:652
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:694
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:786
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:879
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:987
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1078
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1170
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1249
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1320
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1396
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1476
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1557
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1640
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1716
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1781
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1846
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1917
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1983
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:2010
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:666
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:708
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:801
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:894
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1002
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1093
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1185
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1264
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1335
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1411
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1491
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1572
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1655
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1731
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1796
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1861
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1932
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:1998
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:2025
 #: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:2100
 #: inc/lib/getting-started/classes/class-gs-api.php:158
-#: inc/lib/getting-started/classes/class-gs-api.php:368
+#: inc/lib/getting-started/classes/class-gs-api.php:369
 #: inc/lib/gutenberg-templates/inc/api/blocks.php:93
 #: inc/lib/gutenberg-templates/inc/api/category.php:93
 #: inc/lib/gutenberg-templates/inc/api/description.php:112
@@ -1447,42 +1956,51 @@ msgstr ""
 msgid "Nonce verification failed."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:939
-#: inc/lib/starter-templates-importer/importer/st-importer.php:242
+#. translators: %s is the error message
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:762
+#, php-format
+msgid "Failed %s"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:954
+#: inc/lib/starter-templates-importer/importer/st-importer.php:282
 msgid "There was an error downloading the XML file."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:951
-#: inc/lib/ai-builder/inc/traits/helper.php:635
-#: inc/lib/ai-builder/inc/traits/helper.php:671
-#: inc/lib/ai-builder/inc/traits/helper.php:714
-#: inc/lib/ai-builder/inc/traits/helper.php:752
-#: inc/lib/ai-builder/inc/traits/helper.php:787
-#: inc/lib/ai-builder/inc/traits/helper.php:821
-#: inc/lib/ai-builder/inc/traits/helper.php:854
-#: inc/lib/ai-builder/inc/traits/helper.php:897
+#: inc/lib/ai-builder/inc/classes/zipwp/class-ai-builder-zipwp-api.php:966
+#: inc/lib/ai-builder/inc/traits/helper.php:679
+#: inc/lib/ai-builder/inc/traits/helper.php:713
+#: inc/lib/ai-builder/inc/traits/helper.php:754
+#: inc/lib/ai-builder/inc/traits/helper.php:842
+#: inc/lib/ai-builder/inc/traits/helper.php:873
+#: inc/lib/ai-builder/inc/traits/helper.php:903
+#: inc/lib/ai-builder/inc/traits/helper.php:942
 msgid "Required class not found."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:157
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:156
 msgid "To complete your store setup and start selling, you must connect WooPayments now. Without it, your customers won't be able to pay."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:337
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:180
+msgid "Notice ID is required"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:319
 msgid "You’re One Step Away from Accepting Payments with WooPayments — Fast, Easy & Free!"
 msgstr ""
 
 #. translators: %s: WooPayments for WooCommerce text with strong tag
-#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:340
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:322
 #, php-format
 msgid "Your store is ready to sell! Connect %s now to securely accept credit cards, Apple Pay, and more — with zero setup fees and instant integration."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:344
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:326
 msgid "WooPayments"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:347
+#: inc/lib/ai-builder/inc/compatibility/woocommerce-payments/ai-builder-compatibility-woocommerce-payments.php:329
 msgid "Start Accepting Payments"
 msgstr ""
 
@@ -1496,35 +2014,90 @@ msgstr ""
 msgid "Please contact the hosting service provider to help you update the permissions so that you can successfully import a complete template."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/traits/helper.php:475
+#: inc/lib/ai-builder/inc/traits/helper.php:282
+msgid "Permission Denied!"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:505
 msgid "Insufficient Permission. Please contact your Super Admin to allow the install required plugin permissions."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/traits/helper.php:537
-msgid "Error: You don't have the required permissions to install plugins."
+#: inc/lib/ai-builder/inc/traits/helper.php:582
+msgid "Error: You don't have the required permissions to activate plugins."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/traits/helper.php:551
+#: inc/lib/ai-builder/inc/traits/helper.php:596
 msgid "This plugin requires WooCommerce to be installed and activated first."
 msgstr ""
 
-#: inc/lib/ai-builder/inc/traits/helper.php:613
+#. translators: 1: Error message.
+#: inc/lib/ai-builder/inc/traits/helper.php:638
+#, php-format
+msgid "Plugin Activation Error: %s"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:657
 msgid "Plugin Activated"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/traits/helper.php:630
+#: inc/lib/ai-builder/inc/traits/helper.php:674
 msgid "User does not have permission!"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/traits/helper.php:687
+#. translators: %s: Log file path.
+#: inc/lib/ai-builder/inc/traits/helper.php:686
+#, php-format
+msgid "File generated at %s"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:724
 msgid "Site options Imported!"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/traits/helper.php:862
+#: inc/lib/ai-builder/inc/traits/helper.php:765
+msgid "Widget Imported!"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:781
+msgid "Permission denied: You don't have sufficient permissions to import. Please contact your site administrator."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:786
+msgid "Import failed: ST_Importer_File_System class not found. Please ensure the importer is properly loaded."
+msgstr ""
+
+#. translators: %s: Error message.
+#. translators: %s is the exception message.
+#: inc/lib/ai-builder/inc/traits/helper.php:799
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:159
+#, php-format
+msgid "Import failed: Unexpected error - %s"
+msgstr ""
+
+#. translators: %s: Error message.
+#: inc/lib/ai-builder/inc/traits/helper.php:803
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:162
+#, php-format
+msgid "Import failed: Fatal error - %s"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:819
+msgid "Import completed successfully!"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:848
+msgid "Deleted Customizer Settings!"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:879
+msgid "Deleted Site Options!"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/traits/helper.php:909
 msgid "Deleted Widgets!"
 msgstr ""
 
-#: inc/lib/ai-builder/inc/traits/helper.php:893
+#: inc/lib/ai-builder/inc/traits/helper.php:937
 msgid "Customizer data is empty!"
 msgstr ""
 
@@ -1572,7 +2145,7 @@ msgid "Insufficient permissions."
 msgstr ""
 
 #: inc/lib/getting-started/classes/class-gs-admin.php:390
-msgid "You're Website is Almost Ready!"
+msgid "Your Website is Almost Ready!"
 msgstr ""
 
 #: inc/lib/getting-started/classes/class-gs-admin.php:394
@@ -1603,19 +2176,19 @@ msgstr ""
 msgid "Steps data are not in correct format!"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-api.php:340
+#: inc/lib/getting-started/classes/class-gs-api.php:341
 msgid "Step status updated."
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-api.php:349
+#: inc/lib/getting-started/classes/class-gs-api.php:350
 msgid "Action items failed to update!"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-api.php:379
+#: inc/lib/getting-started/classes/class-gs-api.php:380
 msgid " Failed to dismiss and remove the Setup wizard."
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-api.php:388
+#: inc/lib/getting-started/classes/class-gs-api.php:389
 msgid "Successfully dismissed and removed the Setup wizard."
 msgstr ""
 
@@ -1643,6 +2216,7 @@ msgstr ""
 #: inc/lib/getting-started/classes/class-gs-helper.php:135
 #: inc/lib/getting-started/classes/class-gs-helper.php:255
 #: inc/lib/getting-started/classes/class-gs-helper.php:307
+#: inc/lib/getting-started/classes/class-gs-helper.php:331
 msgid "Review"
 msgstr ""
 
@@ -1711,7 +2285,7 @@ msgid "Review Pages"
 msgstr ""
 
 #: inc/lib/getting-started/classes/class-gs-helper.php:266
-msgid "Set Up Email Delivery Using a Reliable Service"
+msgid "Setup Emails"
 msgstr ""
 
 #: inc/lib/getting-started/classes/class-gs-helper.php:267
@@ -1730,7 +2304,7 @@ msgid "Learn More"
 msgstr ""
 
 #: inc/lib/getting-started/classes/class-gs-helper.php:294
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Contact Form"
 msgstr ""
 
@@ -1742,124 +2316,158 @@ msgstr ""
 msgid "Review contact form"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:322
+#: inc/lib/getting-started/classes/class-gs-helper.php:318
+msgid "Optimize Your Site"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:319
+msgid "Make your pages accessible and optimized for users, AI bots and search engines"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:329
+msgid "Review Site Optimization"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:338
+msgid "Connect Search Console"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:340
+#: inc/lib/getting-started/classes/class-gs-helper.php:465
+#: inc/lib/getting-started/build/main.js:1
+msgid "Set Up"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:355
 msgid "Launch Your Store"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:323
+#: inc/lib/getting-started/classes/class-gs-helper.php:356
 msgid "Start selling and generating revenue by setting up an online store seamlessly in minutes."
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:333
+#: inc/lib/getting-started/classes/class-gs-helper.php:366
 msgid "Set up SureCart account"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:341
+#: inc/lib/getting-started/classes/class-gs-helper.php:374
 msgid "Create new product"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:350
+#: inc/lib/getting-started/classes/class-gs-helper.php:383
 msgid "Design Shop Page"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:359
-#: inc/lib/getting-started/classes/class-gs-helper.php:446
+#: inc/lib/getting-started/classes/class-gs-helper.php:392
+#: inc/lib/getting-started/classes/class-gs-helper.php:503
 msgid "Connect payment gateway"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:372
+#: inc/lib/getting-started/classes/class-gs-helper.php:405
 msgid "Create Funnel"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:373
+#: inc/lib/getting-started/classes/class-gs-helper.php:406
 msgid "Guide your visitors step-by-step to buy more, boosting sales without extra ad spend."
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:383
+#: inc/lib/getting-started/classes/class-gs-helper.php:416
 msgid "Create product you're selling"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:391
+#: inc/lib/getting-started/classes/class-gs-helper.php:424
 msgid "Setup Store Checkout"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:399
+#: inc/lib/getting-started/classes/class-gs-helper.php:432
 msgid "Design beautiful Thank-You page"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:407
+#: inc/lib/getting-started/classes/class-gs-helper.php:440
 msgid "Offer a related product to sell"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:419
-msgid "Accept Appointments"
+#: inc/lib/getting-started/classes/class-gs-helper.php:452
+msgid "Customize Your Cart Style"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:420
-msgid "Streamline your booking process so clients can book and pay you with zero hassle."
+#: inc/lib/getting-started/classes/class-gs-helper.php:453
+msgid "Add a sleek, slide-out cart to match your brand style that enhances your WooCommerce store’s shopping experience and boosts conversions"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:430
-msgid "Add Service"
-msgstr ""
-
-#: inc/lib/getting-started/classes/class-gs-helper.php:438
-msgid "Enable notifications"
-msgstr ""
-
-#: inc/lib/getting-started/classes/class-gs-helper.php:458
-msgid "Add Engaging Videos"
-msgstr ""
-
-#: inc/lib/getting-started/classes/class-gs-helper.php:459
-msgid "Showcase your brand personality with videos that inform, inspire, and engage."
-msgstr ""
-
-#: inc/lib/getting-started/classes/class-gs-helper.php:469
-msgid "Upload video to Media Hub"
+#: inc/lib/getting-started/classes/class-gs-helper.php:463
+msgid "Set and Enable Modern Cart"
 msgstr ""
 
 #: inc/lib/getting-started/classes/class-gs-helper.php:476
-msgid "The media hub is a flexible way to add audio or video to your site. It allows you to save media which you can later use in any post or page on your site."
+msgid "Accept Appointments"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:489
-msgid "Add Presto Player block to pages"
+#: inc/lib/getting-started/classes/class-gs-helper.php:477
+msgid "Streamline your booking process so clients can book and pay you with zero hassle."
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:496
-msgid "Embed videos with modern features like chapters, overlays, and custom branding and keep people watching and make your content unforgettable."
+#: inc/lib/getting-started/classes/class-gs-helper.php:487
+msgid "Add Service"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:495
+msgid "Enable notifications"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:515
+msgid "Add Engaging Videos"
 msgstr ""
 
 #: inc/lib/getting-started/classes/class-gs-helper.php:516
+msgid "Showcase your brand personality with videos that inform, inspire, and engage."
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:526
+msgid "Upload video to Media Hub"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:533
+msgid "The media hub is a flexible way to add audio or video to your site. It allows you to save media which you can later use in any post or page on your site."
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:546
+msgid "Add Presto Player block to pages"
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:553
+msgid "Embed videos with modern features like chapters, overlays, and custom branding and keep people watching and make your content unforgettable."
+msgstr ""
+
+#: inc/lib/getting-started/classes/class-gs-helper.php:573
 msgid "Automate Recurring Website Tasks"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:517
+#: inc/lib/getting-started/classes/class-gs-helper.php:574
 msgid "Save hours each week by automating routine website tasks, so you can focus on growing your business."
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:527
+#: inc/lib/getting-started/classes/class-gs-helper.php:584
 msgid "Create OttoKit account"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:535
+#: inc/lib/getting-started/classes/class-gs-helper.php:592
 msgid "Add connections"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:543
+#: inc/lib/getting-started/classes/class-gs-helper.php:600
 msgid "Set up “when this happens, do that” actions"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:580
+#: inc/lib/getting-started/classes/class-gs-helper.php:637
 msgid "Set Up The Basics"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:583
+#: inc/lib/getting-started/classes/class-gs-helper.php:640
 msgid "Start Selling Online"
 msgstr ""
 
-#: inc/lib/getting-started/classes/class-gs-helper.php:586
+#: inc/lib/getting-started/classes/class-gs-helper.php:643
 msgid "Level Up Your Site"
 msgstr ""
 
@@ -1887,19 +2495,23 @@ msgstr ""
 msgid "Resolve file permission issue"
 msgstr ""
 
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:270
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:274
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:445
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:278
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:289
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:465
 #: inc/lib/zip-ai/classes/sidebar-configurations.php:270
 #: inc/lib/ai-builder/inc/assets/build/main.js:184
 msgid "Something went wrong"
 msgstr ""
 
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:823
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:500
+msgid "Empty SureForms URL"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:972
 msgid "Something wrong"
 msgstr ""
 
-#: inc/lib/gutenberg-templates/inc/importer/plugin.php:1010
+#: inc/lib/gutenberg-templates/inc/importer/plugin.php:1173
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Design Library"
 msgstr ""
@@ -1922,271 +2534,353 @@ msgstr ""
 msgid "The Zip AI Middleware encountered an error."
 msgstr ""
 
-#: inc/lib/onboarding/class-onboarding-loader.php:343
+#: inc/lib/onboarding/class-onboarding-loader.php:345
 msgid "Disable Elementor Page Builder Templates in Starter Templates"
 msgstr ""
 
-#: inc/lib/onboarding/class-onboarding-loader.php:350
+#: inc/lib/onboarding/class-onboarding-loader.php:352
 msgid "Disable Beaver Builder Page Builder Templates in Starter Templates"
 msgstr ""
 
 #: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:75
-msgid "Security verification failed. Please refresh the page and try again."
+msgid "Nonce verification failed. Your session may have expired — please refresh the page and try again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:121
+#. translators: %s is the plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:122
 #, php-format
 msgid "%s plugin is already installed."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:154
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:157
 #, php-format
-msgid "Plugin %s was installed but could not locate plugin file."
+msgid "Plugin %s was installed but the main plugin file could not be found. The installation may be incomplete or the plugin structure is invalid."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:164
+#. translators: %s is the plugin slug.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:169
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:179
 #, php-format
 msgid "%s plugin installed successfully."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:182
-msgid "An unexpected error occurred during plugin installation."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:228
-msgid "You do not have permissions to install plugins."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:236
-msgid "You must be logged in to install plugins."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:254
-msgid "Plugin slug is required."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:262
-msgid "Plugin slug contains invalid characters."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:350
-msgid "Plugin slug and name are required for installation."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:375
+#. translators: %s: Error message.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:189
 #, php-format
-msgid "Unexpected error during %s plugin installation: %s"
+msgid "An unexpected error occurred during plugin installation: %s"
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:390
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:237
+msgid "Permission denied: You do not have the required capability to install plugins. Please contact your site administrator."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:245
+msgid "Login required: You must be logged in to install plugins."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:263
+msgid "Plugin installation failed: Missing plugin slug."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:271
+msgid "Plugin installation failed: Invalid plugin slug format. Only alphanumeric, dashes, and underscores are allowed."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:359
+msgid "Plugin installation failed: Missing required slug or name."
+msgstr ""
+
+#. translators: 1: Plugin name, 2: Exception message.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:385
+#, php-format
+msgid "Plugin installation error for \"%1$s\": %2$s"
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:400
 msgid "Please try the installation again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:391
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:401
 msgid "If the problem persists, try installing the plugin manually from the WordPress admin."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:392
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:905
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:402
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:962
 msgid "Contact your hosting provider if you continue to experience issues."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:419
+#. translators: %s is the exception message.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:430
 #, php-format
-msgid "Failed to load required WordPress files: %s"
+msgid "Installation failed: Required WordPress files could not be loaded. Error: %s"
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:471
+#. translators: 1: Plugin name, 2: Max attempts, 3: Exception message.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:484
 #, php-format
-msgid "Plugin API request failed after %d attempts: %s"
+msgid "Installation failed: Plugin API request for %1$s failed after %2$d attempts. Error: %3$s"
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:480
+#. translators: %s is the plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:501
 #, php-format
-msgid "Could not retrieve plugin information for %s"
+msgid "Installation failed: Could not retrieve plugin details for %s from WordPress.org. Please try again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:494
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:518
 #, php-format
-msgid "Could not connect to WordPress.org plugin repository for %s. Please check your internet connection and try again."
+msgid "Installation failed: Plugin %s was not found in the WordPress.org repository. Please verify the plugin name and try again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:500
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:525
 #, php-format
-msgid "Plugin %s was not found in the WordPress.org repository. Please verify the plugin name and try again."
+msgid "Installation failed: Could not retrieve plugin information for %1$s from WordPress.org. Error: %2$s"
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:506
+#. translators: %s is the plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:551
 #, php-format
-msgid "Could not retrieve plugin information for %s from WordPress.org. Error: %s"
+msgid "Installation failed: Received an invalid response from WordPress.org for %s. Please try again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:530
+#. translators: %s is the plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:565
 #, php-format
-msgid "Received invalid response from WordPress.org for plugin %s."
+msgid "Installation failed: Download link not available for %s. The plugin may be premium or removed from WordPress.org."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:540
+#. translators: 1: Plugin name, 2: Exception message.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:627
 #, php-format
-msgid "Could not find download URL for %s. The plugin may not be available in WordPress.org repository or may be a premium plugin."
+msgid "Installation failed: Failed to initialize plugin installer for %1$s: %2$s"
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:598
+#. translators: 1: Plugin name, 2: Exception message.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:648
 #, php-format
-msgid "Failed to initialize plugin installer for %s: %s"
+msgid "Installation failed: Plugin %1$s failed to installed. Error: %2$s"
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:615
+#. translators: %s is the plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:690
 #, php-format
-msgid "Plugin %s installation failed with exception: %s"
+msgid "Installation failed: Plugin %s installation failed: An unknown error occurred. Please try again or install manually."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:652
-#, php-format
-msgid "Plugin %s installation failed: Unknown error occurred during installation. Please try again or install the plugin manually."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:656
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:864
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:696
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:921
 msgid "Try refreshing the page and attempting the installation again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:657
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:697
 msgid "Check if you have sufficient permissions to install plugins."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:658
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:698
 msgid "Verify that your WordPress installation has write permissions to the plugins directory."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:694
-#, php-format
-msgid "Plugin %s requires WordPress version %s or higher. You are currently running version %s. Please update WordPress first."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:708
-#, php-format
-msgid "Plugin %s requires PHP version %s or higher. You are currently running version %s. Please contact your hosting provider to upgrade PHP."
-msgstr ""
-
+#. translators: 1: Plugin name, 2: Required WordPress version, 3: Current WordPress version.
 #: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:736
 #, php-format
-msgid "Insufficient disk space to install %s. At least 50MB of free space is required. Please free up some disk space and try again."
+msgid "Installation failed: Plugin %1$s requires WordPress version %2$s or higher. You are currently running version %3$s. Please update WordPress first."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:761
+#. translators: 1: Plugin name, 2: Required PHP version, 3: Current PHP version.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:751
+#, php-format
+msgid "Installation failed: Plugin %1$s requires PHP version %2$s or higher. You are currently running version %3$s. Please contact your hosting provider to upgrade PHP."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:780
+#, php-format
+msgid "Installation failed: Insufficient disk space to install %1$s. At least %2$dMB of free space is required. Please free up some disk space and try again."
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:807
 #, php-format
 msgid "Plugin %s installation verification failed: Plugin directory not found after installation. The installation may have been incomplete."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:772
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:819
 #, php-format
 msgid "Plugin %s installation verification failed: Could not locate main plugin file after installation."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:783
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:831
 #, php-format
 msgid "Plugin %s installation verification failed: Plugin file exists but is not readable. Please check file permissions."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:803
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:853
 #, php-format
 msgid "Plugin %s installation failed: Plugin folder already exists. This usually means the plugin is already installed. Try refreshing the plugins page to see if it appears."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:810
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:861
 #, php-format
 msgid "Plugin %s installation failed: WordPress does not have permission to write files. Please check that your web server has write permissions to the plugins directory (/wp-content/plugins/), or contact your hosting provider for assistance."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:817
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:869
 #, php-format
 msgid "Plugin %s installation failed: Filesystem is not accessible. This is usually a server configuration issue. Please contact your hosting provider to resolve filesystem access problems."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:824
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:877
 #, php-format
 msgid "Plugin %s installation failed: Could not download plugin file from WordPress.org. Please check your internet connection and try again. If the problem persists, your server may be blocking outbound connections."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:831
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:885
 #, php-format
 msgid "Plugin %s installation failed: The downloaded plugin file appears to be corrupted or invalid. Please try the installation again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:837
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:892
 #, php-format
 msgid "Plugin %s installation failed: Could not create plugin directory. Please check that your web server has write permissions to the plugins directory."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:843
+#. translators: %s: Plugin name.
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:899
 #, php-format
 msgid "Plugin %s installation failed: Could not copy plugin files. This may be due to insufficient disk space or file permission issues."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:849
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:906
 #, php-format
-msgid "Plugin %s installation failed: %s. Please try again or install the plugin manually from the WordPress admin area."
+msgid "Plugin %1$s installation failed: %2$s. Please try again or install the plugin manually from the WordPress admin area."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:865
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:922
 msgid "If the problem persists, try installing the plugin manually from WordPress admin > Plugins > Add New."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:871
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:928
 msgid "Check if the plugin is already installed by going to Plugins > Installed Plugins."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:872
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:929
 msgid "If the plugin appears but is not working, try deactivating and reactivating it."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:882
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:939
 msgid "Contact your hosting provider to check file permissions for the /wp-content/plugins/ directory."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:883
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:940
 msgid "Ensure your web server has write permissions to the WordPress installation directory."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:884
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:941
 msgid "Check if there is sufficient disk space available on your server."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:890
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:947
 msgid "Check your internet connection and try again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:891
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:948
 msgid "Contact your hosting provider if your server is blocking outbound connections to WordPress.org."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:892
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:949
 msgid "Try installing the plugin at a different time when server load might be lower."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:898
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:955
 msgid "The plugin download may have been corrupted. Try the installation again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:899
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:956
 msgid "Clear your browser cache and try again."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:904
+#: inc/lib/onboarding/classes/class-astra-sites-install-plugin.php:961
 msgid "Check the WordPress error logs for more detailed information about the failure."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:75
-msgid "The XMLReader library is not available. This library is required to import the content for the website."
-msgstr ""
-
-#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:114
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:73
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:188
 msgid "Missing required parameter."
 msgstr ""
 
-#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:121
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:91
+msgid "Invalid step."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:128
+msgid "Permission denied: You don't have permission to initiate the import process. Please contact your site administrator."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:135
+msgid "Import failed: The XMLReader PHP extension is missing on your server. Please contact your hosting provider to enable it."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:143
+msgid "Import failed: This template does not include site content (posts, pages, media). You can proceed with design-only import or choose a different template."
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:151
+msgid "Import failed: The required import library is not loaded. This may be due to a plugin conflict. Please deactivate other plugins temporarily and try again, or reinstall the Starter Templates plugin."
+msgstr ""
+
+#. translators: %s: Error message
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:167
+#, php-format
+msgid "Import failed: %s"
+msgstr ""
+
+#: inc/lib/onboarding/classes/class-astra-sites-onboarding-setup.php:195
 msgid "Usage tracking updated successfully."
+msgstr ""
+
+#: inc/lib/one-onboarding/includes/api/api.php:170
+#: inc/lib/one-onboarding/includes/api/api.php:202
+#: inc/lib/one-onboarding/includes/api/api.php:286
+msgid "Plugin slug is required"
+msgstr ""
+
+#: inc/lib/one-onboarding/includes/api/api.php:213
+msgid "Plugin is already installed"
+msgstr ""
+
+#. translators: %s: plugin slug.
+#: inc/lib/one-onboarding/includes/api/api.php:243
+#, php-format
+msgid "Plugin %s not found in repository"
+msgstr ""
+
+#: inc/lib/one-onboarding/includes/api/api.php:266
+msgid "Plugin installed successfully"
+msgstr ""
+
+#: inc/lib/one-onboarding/includes/api/api.php:296
+msgid "Plugin is not installed"
+msgstr ""
+
+#: inc/lib/one-onboarding/includes/api/api.php:305
+msgid "Plugin is already active"
+msgstr ""
+
+#: inc/lib/one-onboarding/includes/api/api.php:333
+msgid "Plugin activated successfully"
+msgstr ""
+
+#: inc/lib/one-onboarding/includes/api/api.php:352
+#: inc/lib/one-onboarding/includes/api/api.php:417
+msgid "Onboarding state is required"
 msgstr ""
 
 #: inc/lib/starter-templates-importer/importer/batch/st-batch-processing-elementor.php:76
@@ -2244,66 +2938,136 @@ msgstr ""
 msgid "Every %d Minutes"
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:61
+#: inc/lib/starter-templates-importer/importer/st-importer.php:62
 msgid "uuid is empty."
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:74
+#: inc/lib/starter-templates-importer/importer/st-importer.php:75
 msgid "Import process start flof set successfully."
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:91
-msgid "Can't import Spectra Settings. Spectra Plugin is not activated."
+#. translators: Spectra plugin installation failed message.
+#: inc/lib/starter-templates-importer/importer/st-importer.php:99
+#, php-format
+msgid "Spectra plugin installation failed: %s"
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:98
+#: inc/lib/starter-templates-importer/importer/st-importer.php:115
+msgid "Spectra plugin installed but class not loaded. Please refresh and try again."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/st-importer.php:123
 msgid "Spectra settings are empty."
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:106
-msgid "Spectra settings imported successfully."
-msgstr ""
-
-#: inc/lib/starter-templates-importer/importer/st-importer.php:124
+#: inc/lib/starter-templates-importer/importer/st-importer.php:156
 msgid "SureCart\\Models\\ProvisionalAccount::create function is not callable."
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:145
+#: inc/lib/starter-templates-importer/importer/st-importer.php:177
 msgid "Id is empty."
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:157
+#: inc/lib/starter-templates-importer/importer/st-importer.php:189
 msgid "Account is already created."
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:180
+#: inc/lib/starter-templates-importer/importer/st-importer.php:212
 msgid "Customizer data is empty."
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:198
+#: inc/lib/starter-templates-importer/importer/st-importer.php:230
 msgid "Customizer data imported successfully."
 msgstr ""
 
 #. Translators: %s is WXR URL.
-#: inc/lib/starter-templates-importer/importer/st-importer.php:217
+#: inc/lib/starter-templates-importer/importer/st-importer.php:249
 #, php-format
 msgid "Invalid WXR Request URL - %s"
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:309
+#. translators: %s is the error message.
+#: inc/lib/starter-templates-importer/importer/st-importer.php:275
+#, php-format
+msgid "Error occurred while inserting XML file: %s"
+msgstr ""
+
+#. translators: %s is the download error message.
+#: inc/lib/starter-templates-importer/importer/st-importer.php:303
+#, php-format
+msgid "File download failed: %s"
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/st-importer.php:354
 msgid "Site options are empty!"
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:360
+#: inc/lib/starter-templates-importer/importer/st-importer.php:410
 msgid "Options imported successfully."
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:393
+#: inc/lib/starter-templates-importer/importer/st-importer.php:443
 msgid "Widget data is empty!"
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/st-importer.php:402
+#: inc/lib/starter-templates-importer/importer/st-importer.php:452
 msgid "Widgets imported successfully."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:34
+msgid "Permission denied: You don't have sufficient permissions to install or activate plugins. Please contact your site administrator."
+msgstr ""
+
+#. translators: %s is the plugin slug.
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:44
+#, php-format
+msgid "%s plugin is already active."
+msgstr ""
+
+#. translators: %s is the plugin slug.
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:55
+#, php-format
+msgid "%s plugin activated successfully."
+msgstr ""
+
+#. translators: %s is the plugin slug.
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:74
+#, php-format
+msgid "%s plugin installed and activated successfully."
+msgstr ""
+
+#. translators: %s is the exception message.
+#. translators: %s is the error message.
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:83
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:165
+#, php-format
+msgid "Plugin installation failed: %s"
+msgstr ""
+
+#. translators: %s is the error message.
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:152
+#, php-format
+msgid "Plugin information not found: %s"
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:172
+msgid "Plugin installation failed for unknown reason."
+msgstr ""
+
+#. translators: %s is the exception message.
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:186
+#, php-format
+msgid "Plugin installation exception: %s"
+msgstr ""
+
+#. translators: %s is the error message.
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:210
+#, php-format
+msgid "Plugin activation failed: %s"
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/st-plugin-installer.php:218
+msgid "Plugin activated successfully."
 msgstr ""
 
 #: inc/lib/starter-templates-importer/importer/wxr-importer.php:238
@@ -2506,7 +3270,57 @@ msgstr ""
 msgid "Could not update comment #%d with mapped data"
 msgstr ""
 
-#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:843
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:144
+msgid "Permission denied: You don't have sufficient permissions to perform this action. Please contact your site administrator."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:180
+msgid "Template content file not found or inaccessible. The import process cannot continue without the content file. Please try importing again."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:193
+msgid "Template content file does not exist on the server. The file may have been deleted or moved. Please try re-importing the template."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:206
+msgid "Template content file cannot be read due to file permission issues. Please contact your hosting provider to fix file permissions."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:283
+msgid "A fatal error occurred during import, likely due to server resource limitations. Try a different template, or contact your hosting provider to increase server resources."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:327
+msgid "Import failed due to server memory limitations. This template may be too large for your current server configuration. Try importing a smaller template, or contact your hosting provider to increase memory limits."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:333
+msgid "Import timed out due to server limitations. The template import process took too long to complete. Try again, or contact your hosting provider to increase execution time limits."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:340
+msgid "Import failed due to database issues. This could be due to database connection problems or insufficient database permissions. Please contact your hosting provider."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:347
+msgid "Import failed due to file permission issues. The server cannot create or write files needed for the import. Please contact your hosting provider to fix file permissions."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:354
+msgid "Import completed but some images or media files could not be downloaded. This could be due to network issues or the original files being unavailable. The template structure has been imported successfully."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:360
+msgid "Import failed due to corrupted template content. The template file appears to be damaged or incomplete. Please try importing again, or select a different template."
+msgstr ""
+
+#. translators: Import encountered error text.
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:366
+#, php-format
+msgid "Import process encountered an error: %s. Please try again, or contact support if the issue persists."
+msgstr ""
+
+#: inc/lib/starter-templates-importer/importer/wxr-importer/st-wxr-importer.php:1001
 msgid "Import complete!"
 msgstr ""
 
@@ -2566,6 +3380,10 @@ msgstr ""
 
 #: inc/lib/zipwp-images/classes/zipwp-images-api.php:270
 msgid "Need to send photo ID"
+msgstr ""
+
+#: inc/lib/zipwp-images/classes/zipwp-images-api.php:284
+msgid "Could not download the image."
 msgstr ""
 
 #: inc/lib/zipwp-images/classes/zipwp-images-script.php:115
@@ -2814,11 +3632,14 @@ msgstr ""
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
 #: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/nps-survey/dist/main.js:1
+#: inc/lib/nps-survey/dist/main.js:4
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:147
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:150
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
+#: inc/lib/one-onboarding/build/main.js:25
+#: inc/lib/one-onboarding/build/main.js:37
 msgid "Back"
 msgstr ""
 
@@ -2841,6 +3662,7 @@ msgid "Select Different Design"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:174
+#: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "here"
 msgstr ""
 
@@ -2883,6 +3705,70 @@ msgid "Retry Import"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:180
+msgid "Multisite Requirements Not Met"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+msgid "In a multisite environment, you need to have all required plugins and themes already installed and activated by your network administrator to import this template."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+msgid "Missing Theme:"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+msgid "Missing Plugins:"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+msgid "Please contact your network administrator to install and activate these plugins and themes."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+msgid "Go To Main Screen"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+msgid "Special BLACK FRIDAY Offer"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+msgid "Small Business Saturday Offer"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Give Back Sunday Offer"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+msgid "Cyber Monday Offer"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+msgid "Unlock this premium template and many powerful tools with an incredible"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+msgid "discount!"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "You'll pay only on the final step before your site is generated."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
+#: inc/lib/ai-builder/inc/assets/build/main.js:188
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Upgrade Now"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:180
 #: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "This is just a sneak peek. The actual website and its content will be created in the next step."
 msgstr ""
@@ -2898,12 +3784,14 @@ msgid "Premium Design"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:180
-msgid "You've chosen a Premium Design. Access this design and all others with our paid plans starting at just $79."
+msgid "You've chosen a Premium Design. Access this design and all others with our paid plans."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:180
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
+#: inc/lib/one-onboarding/build/main.js:25
+#: inc/lib/one-onboarding/build/main.js:40
 msgid "Continue"
 msgstr ""
 
@@ -3039,7 +3927,7 @@ msgstr ""
 #: inc/lib/ai-builder/inc/assets/build/main.js:195
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Exit to Dashboard"
 msgstr ""
 
@@ -3095,11 +3983,6 @@ msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:188
 msgid "Team members"
-msgstr ""
-
-#: inc/lib/ai-builder/inc/assets/build/main.js:188
-#: inc/lib/ai-builder/inc/assets/build/main.js:191
-msgid "Upgrade Now"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:188
@@ -3173,13 +4056,33 @@ msgid "Click here to login."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
-msgid "Block Editor"
+msgid "BLACK FRIDAY SALE"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
-msgid "Elementor (Beta)"
+msgid "Small Business Saturday Sale"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Cyber Monday SALE"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "BLACK FRIDAY SALE!"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Unlock all premium templates and useful design tools with an incredible"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "discount."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
+msgid "Block Editor"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
@@ -3198,6 +4101,10 @@ msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
 msgid "Search"
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:191
+msgid "Search Language"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:191
@@ -3288,20 +4195,11 @@ msgid "LinkedIn"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:192
-msgid "YouTube"
-msgstr ""
-
-#: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "Google My Business"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:192
 msgid "Yelp"
-msgstr ""
-
-#: inc/lib/ai-builder/inc/assets/build/main.js:192
-#: inc/lib/gutenberg-templates/dist/main.js:2
-msgid "Social Media"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:192
@@ -3424,6 +4322,12 @@ msgid "Installing Astra Theme…"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+msgid "Astra Theme Already Installed."
+msgstr ""
+
+#: inc/lib/ai-builder/inc/assets/build/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "Theme installation failed."
 msgstr ""
 
@@ -3699,6 +4603,7 @@ msgid "Please provide the contact information below. These will be used on the w
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:207
+#: inc/lib/one-onboarding/build/main.js:1
 msgid "Email"
 msgstr ""
 
@@ -3844,88 +4749,88 @@ msgid "Select features as you need"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting posts."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting posts failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Taking settings backup."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Taking settings backup failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting customizer."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting customizer failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting site options."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting site options Failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting widgets."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting widgets JSON parse failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting widgets failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting terms and forms."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting terms and forms failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Gathering posts for deletions."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Resetting posts done."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:208
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "Importing Site Content Failed. - Import Process Interrupted"
 msgstr ""
 
 #. translators: Response importMessage
 #: inc/lib/ai-builder/inc/assets/build/main.js:211
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:168
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
 #, js-format
 msgid "Importing - %1$s"
 msgstr ""
@@ -3949,7 +4854,7 @@ msgstr ""
 #: inc/lib/ai-builder/inc/assets/build/main.js:211
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:147
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:168
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
 msgid "Are you sure you want to cancel the site import process?"
 msgstr ""
 
@@ -3978,7 +4883,7 @@ msgid "The website is created successfully!"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:211
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:168
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
 msgid "Starting Import."
 msgstr ""
 
@@ -3987,7 +4892,7 @@ msgid "Resetting site."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:211
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Reset for old website is done."
 msgstr ""
 
@@ -4002,93 +4907,96 @@ msgid "Downloading images failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing forms."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Customizer failed due to parse JSON error."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Customizer Failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Spectra Settings."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Spectra Settings failed due to parse JSON error."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Spectra Settings Failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Surecart Settings failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Surecart Settings Failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Content."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:214
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
 msgid "Installing Required Plugins."
 msgstr ""
 
 #. translators: Plugin Name.
 #: inc/lib/ai-builder/inc/assets/build/main.js:217
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
 #, js-format
 msgid "%1$s plugin installed successfully."
 msgstr ""
 
 #. translators: Plugin Name.
 #: inc/lib/ai-builder/inc/assets/build/main.js:220
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 #, js-format
 msgid "Could not install the plugin - %s"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:220
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Options."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:220
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Options failed due to parse JSON error."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:220
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Options Failed."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:220
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Widgets."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:220
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Widgets failed due to parse JSON error."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:220
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Widgets Failed."
 msgstr ""
 
@@ -4122,21 +5030,21 @@ msgstr ""
 
 #. translators: Plugin Name.
 #: inc/lib/ai-builder/inc/assets/build/main.js:223
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:162
 #, js-format
 msgid "Activating %1$s plugin."
 msgstr ""
 
 #. translators: Plugin Name.
 #: inc/lib/ai-builder/inc/assets/build/main.js:226
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:183
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:168
 #, js-format
 msgid "%1$s activated."
 msgstr ""
 
 #. translators: Plugin name.
 #: inc/lib/ai-builder/inc/assets/build/main.js:229
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:186
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:171
 #, js-format
 msgid "JSON_Error: Could not activate the required plugin - %1$s."
 msgstr ""
@@ -4151,13 +5059,13 @@ msgstr ""
 
 #. translators: Plugin name.
 #: inc/lib/ai-builder/inc/assets/build/main.js:235
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:192
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:177
 #, js-format
 msgid "Could not activate the required plugin - %1$s."
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:238
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "We are building your website…"
 msgstr ""
 
@@ -4167,6 +5075,7 @@ msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:238
 #: inc/lib/ai-builder/inc/assets/build/main.js:239
+#: inc/lib/one-onboarding/build/main.js:43
 msgid "Done"
 msgstr ""
 
@@ -4186,10 +5095,6 @@ msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:239
 msgid "See Your Website"
-msgstr ""
-
-#: inc/lib/ai-builder/inc/assets/build/main.js:239
-msgid "Visit Dashboard"
 msgstr ""
 
 #: inc/lib/ai-builder/inc/assets/build/main.js:239
@@ -4245,10 +5150,6 @@ msgid "Learn how"
 msgstr ""
 
 #: inc/lib/getting-started/build/main.js:1
-msgid "Set Up"
-msgstr ""
-
-#: inc/lib/getting-started/build/main.js:1
 msgid "Play Video"
 msgstr ""
 
@@ -4296,6 +5197,72 @@ msgstr ""
 msgid "Installing WPForms plugin…"
 msgstr ""
 
+#: inc/lib/gutenberg-templates/dist/910.js:1
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Unlock all patterns and design kits with the Essentials or Business Toolkit package."
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/910.js:1
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
+msgid "Get Access"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/910.js:1
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Install Spectra & Insert"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/910.js:1
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Activate Spectra & Insert"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Don't have a license key? Get one here"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
+msgid "Premium Template"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Access this pattern/kit and all others with Essentials & Business Toolkit package"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#, js-format
+msgid "%s License Key:"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Premium Starter Templates"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
+msgid "License key"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#, js-format
+msgid "Already have a license? Access %s."
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
+msgid "Need help?"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Get in touch with our"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "support team"
+msgstr ""
+
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Error Occurred!"
 msgstr ""
@@ -4306,16 +5273,45 @@ msgid "Error: %s"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
-msgid "Import"
-msgstr ""
-
-#: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Installed the required plugin. The page will be saved and refreshed."
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
 #, js-format
 msgid "Error saving the page: %s"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Import"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#, js-format
+msgid "Activating %s plugin…"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Import failed!"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#, js-format
+msgid "%s activation failed!"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#, js-format
+msgid "%1$s Error: %2$s!"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#, js-format
+msgid "Installing %s plugin…"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+#, js-format
+msgid "%s installation failed!"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
@@ -4393,6 +5389,14 @@ msgid "Revoke"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Legacy v2 designs"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Latest v3 designs with new features"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Are you sure you want to cancel the content generation process?"
 msgstr ""
 
@@ -4430,11 +5434,23 @@ msgid "Did you know, you can personalize this design library with content and im
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
-msgid "Install Spectra & Insert"
+msgid "Failed!"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
-msgid "Activate Spectra & Insert"
+msgid "Failed to insert template."
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Template Inserted"
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Template inserted successfully."
+msgstr ""
+
+#: inc/lib/gutenberg-templates/dist/main.js:2
+msgid "Insert Template"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
@@ -4448,20 +5464,6 @@ msgstr ""
 #: inc/lib/gutenberg-templates/dist/main.js:2
 #, js-format
 msgid "Skip & Import \"%s\" Page"
-msgstr ""
-
-#: inc/lib/gutenberg-templates/dist/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
-msgid "Access this template and all others with Essentials & Business Toolkit package starting at just $79."
-msgstr ""
-
-#: inc/lib/gutenberg-templates/dist/main.js:2
-msgid "Please Enter your Licence Key"
-msgstr ""
-
-#: inc/lib/gutenberg-templates/dist/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
-msgid "License key"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
@@ -4480,11 +5482,6 @@ msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Live Preview"
-msgstr ""
-
-#: inc/lib/gutenberg-templates/dist/main.js:2
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
-msgid "Get Access"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
@@ -4529,6 +5526,8 @@ msgid "Let’s Go (%s Credits)"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
+#: inc/lib/one-onboarding/build/main.js:25
+#: inc/lib/one-onboarding/build/main.js:37
 msgid "Skip"
 msgstr ""
 
@@ -4550,10 +5549,6 @@ msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
 msgid "Please wait a moment"
-msgstr ""
-
-#: inc/lib/gutenberg-templates/dist/main.js:2
-msgid "support team"
 msgstr ""
 
 #: inc/lib/gutenberg-templates/dist/main.js:2
@@ -4701,11 +5696,17 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
-#: inc/lib/nps-survey/dist/main.js:1
+#. translators: %s: `Privacy Policy` text with link
+#: inc/lib/nps-survey/dist/main.js:4
+#, js-format
+msgid "By submitting, you agree to our %s"
+msgstr ""
+
+#: inc/lib/nps-survey/dist/main.js:4
 msgid "I already did!"
 msgstr ""
 
-#: inc/lib/nps-survey/dist/main.js:1
+#: inc/lib/nps-survey/dist/main.js:4
 msgid "Rate the Plugin"
 msgstr ""
 
@@ -4735,6 +5736,22 @@ msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
 msgid "Other suggested Starter Templates"
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+msgid "v2"
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+msgid "v3"
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+msgid "Spectra Blocks Version"
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:123
+msgid "Select Spectra Blocks Version"
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:123
@@ -4825,6 +5842,10 @@ msgid "Recommended"
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:126
+msgid "Access this template and all others with Essentials & Business Toolkit package."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:126
 msgid "Please enter your licence key."
 msgstr ""
 
@@ -4845,19 +5866,11 @@ msgid "Need help? feel free to get in touch with our %1$ssupport team%2$s."
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:132
-msgid "Premium Template"
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "You are currently using the Free version."
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:132
 msgid "Get your key here"
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:132
-msgid "Need help?"
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:132
@@ -5039,7 +6052,7 @@ msgid "Skip this step"
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
-msgid "How would you like to build your website?"
+msgid "Custom Templates"
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
@@ -5047,6 +6060,11 @@ msgid "Experience the future of website building. We offer AI features powered b
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
+msgid "Go to Templates"
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
+#: inc/lib/one-onboarding/build/main.js:2
 msgid "Classic Starter Templates"
 msgstr ""
 
@@ -5055,7 +6073,12 @@ msgid "Begin the website-building process with our extensive library of professi
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
+#: inc/lib/one-onboarding/build/main.js:2
 msgid "Build with Templates"
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:146
+msgid "How would you like to build your website?"
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:146
@@ -5127,6 +6150,18 @@ msgid "The Starter Template you are trying to import requires a few plugins to b
 msgstr ""
 
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+msgid "Missing Required Plugins or Theme"
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+msgid "Please contact your network administrator to install and activate these plugins."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
+msgid "Continue Anyway"
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:150
 msgid "You're close to importing the template. To complete the process, please clear the following conditions."
 msgstr ""
 
@@ -5162,203 +6197,445 @@ msgstr ""
 msgid "Okay, just one last step…"
 msgstr ""
 
-#. translators: Installing Failed Plugin Name.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:156
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
-#, js-format
-msgid "Failed to install plugin: %s"
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
-msgid "Invalid response from server during plugin installation."
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
-msgid "JSON parse error"
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
-msgid "Please try again. If the problem persists, check server logs for more details."
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:153
-msgid "Plugin installation failed"
-msgstr ""
-
-#. translators: Resolution html
-#. translators: Support article URL.
 #: inc/lib/onboarding/assets/dist/onboarding/main.js:159
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:162
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:189
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
-#, js-format
-msgid "<a href=\"%1$s\">Read article</a> to resolve the issue and continue importing template."
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
-msgid "Unknown installation error"
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:162
-msgid "Network error occurred during plugin installation."
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:162
-msgid "Please check your internet connection and try again."
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:168
-msgid "Preparing plugin installation…"
-msgstr ""
-
-#. translators: Installing Plugin Name.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:171
-#, js-format
-msgid "Installing plugin %1$s"
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
-msgid "Error occurred during plugin installation process."
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
 msgid "Reseting site."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing CartFlows flows."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing CartFlows flows failed due to parse JSON error."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing CartFlows flows Failed."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Cart Abandonment Recovery data."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Cart Abandonment Recovery data failed due to parse JSON error."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Cart Abandonment Recovery data Failed."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing LatePoint data."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing LatePoint data failed due to parse JSON error."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing LatePoint data Failed."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing forms failed due to parse JSON error."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing forms Failed."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "Unknown error occurred."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "Parse error occurred."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "Network error occurred."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "The XML URL for the site content is empty."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Content Failed"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "The server returned an invalid response. This may be due to server configuration issues or plugin conflicts."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Content failed due to parse JSON error."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "Unable to connect to the server. This could be due to internet connectivity issues."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "Please check your internet connection and try again."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "Connection failed: Failed to connect to the import server. This could be due to network issues or server problems."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "Request timeout: The import request took too long to complete. This could be due to server load or network issues."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
+msgid "Please try again. If the problem persists, try a different template."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Importing Site Content Failed."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Final finishings."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Final finishings failed due to parse JSON error."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:159
 msgid "Final finishings Failed."
 msgstr ""
 
 #. translators: Plugin Name.
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:165
 #, js-format
 msgid "%1$s deferred (requires WooCommerce)."
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#. translators: Support article URL.
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:174
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
+#, js-format
+msgid "<a href=\"%1$s\">Read article</a> to resolve the issue and continue importing template."
+msgstr ""
+
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Congratulations"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Page Builder"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Design pages with visual website builder"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Allow your visitors to get in touch with you"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "eCommerce"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Sell your products online"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "SEO & Search Visibility"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Optimize your website for search engines"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
-msgid "Appointment & Bookings"
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
-msgid "Easily manage bookings for your services"
-msgstr ""
-
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Website Emails & SMTP"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Get emails from your website (forms, etc)"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Free Live Chat"
 msgstr ""
 
-#: inc/lib/onboarding/assets/dist/onboarding/main.js:195
+#: inc/lib/onboarding/assets/dist/onboarding/main.js:180
 msgid "Connect with your website visitors for free"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "WordPress Plugins Directory"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "I'm just getting started"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "I build websites regularly"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "First Name"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:1
+msgid "Last Name"
+msgstr ""
+
+#. translators: %s: upload plugins page link
+#: inc/lib/one-onboarding/build/main.js:2
+#, js-format
+msgid "If you completed the purchase, please update the pro plugin zip manually from the %s."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "upload plugins page"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Once uploaded, refresh the page to reflect the changes."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Pro addon is found but inactive. Click continue to activate it and unlock premium features."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Pro addon is active. You can use all premium features."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Heads up! You've selected premium features. To use them, you'll need to upgrade."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "AI Starter Templates"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Let AI generate a website tailored to your business, no design skills needed."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Generate with AI"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Pick from 300+ hand-crafted designs for different niches and styles."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Active"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "Activating…"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+msgid "Inactive"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:2
+#: inc/lib/one-onboarding/build/main.js:34
+msgid "Installing…"
+msgstr ""
+
+#. translators: %s is the addon title
+#. translators: %s is the product name
+#: inc/lib/one-onboarding/build/main.js:5
+#: inc/lib/one-onboarding/build/main.js:8
+#: inc/lib/one-onboarding/build/main.js:10
+#, js-format
+msgid "%s logo"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:10
+msgid "Exit Guided Setup"
+msgstr ""
+
+#. translators: %s is the product name
+#: inc/lib/one-onboarding/build/main.js:13
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#. translators: %s is the product name
+#: inc/lib/one-onboarding/build/main.js:16
+#, js-format
+msgid "%s Welcome Banner"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:16
+msgid "Welcome Video"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:16
+msgid "Play Welcome Onboarding Video"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:16
+msgid "Starter Templates Banner"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:16
+msgid "First name is required"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:16
+msgid "Email is required"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:16
+msgid "Please enter a valid email address"
+msgstr ""
+
+#. translators: %s is the product name
+#: inc/lib/one-onboarding/build/main.js:19
+#, js-format
+msgid "Get the Best Start with %s"
+msgstr ""
+
+#. translators: %s is the product name
+#: inc/lib/one-onboarding/build/main.js:22
+#, js-format
+msgid "Get helpful updates, new features, and tips to make your website better, while helping us improve %s."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:22
+msgid "Select an option"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:22
+msgid "How did you hear about us?"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:22
+msgid "Is this your first WordPress website?"
+msgstr ""
+
+#. translators: %s is the product name
+#: inc/lib/one-onboarding/build/main.js:25
+#, js-format
+msgid "What benefit matters to you most while choosing %s?"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "Please specify other benefits"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "Pro"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "Select Your Features"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "Feature is available by default in Free version"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "Pro Activated"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "The pro addon has been successfully activated…"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "Activation Failed!"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:25
+msgid "Failed to activate the pro addon. Please try again or activate it manually from the plugins page."
+msgstr ""
+
+#. translators: %s is the plugin name
+#: inc/lib/one-onboarding/build/main.js:28
+#, js-format
+msgid "Activating %s…"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:28
+#: inc/lib/one-onboarding/build/main.js:31
+msgid "Redirecting…"
+msgstr ""
+
+#. translators: %s is the plugin name
+#: inc/lib/one-onboarding/build/main.js:31
+#: inc/lib/one-onboarding/build/main.js:34
+#, js-format
+msgid "Redirecting to %s…"
+msgstr ""
+
+#. translators: %s is the plugin name
+#: inc/lib/one-onboarding/build/main.js:37
+#, js-format
+msgid "Installing %s…"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:37
+#: inc/lib/one-onboarding/build/main.js:40
+msgid "Error!"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:37
+msgid "Failed to setup Starter Templates"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:37
+msgid "Build Your Site in Minutes Using Pre-Built Templates"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:37
+msgid "Launch your site in minutes by importing a complete website, including pages, headers, footers, and global styles. Customize everything visually using Astra."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:37
+msgid "Recommended Essentials"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:37
+msgid "These free plugins add essential features to your website and help speed up your workflow. The selected plugins below will be installed on this site."
+msgstr ""
+
+#. translators: %s is the addon title
+#: inc/lib/one-onboarding/build/main.js:40
+#, js-format
+msgid "Failed to set up %s."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:40
+msgid "Failed to setup addons"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:40
+msgid "Setting up…"
+msgstr ""
+
+#. translators: %s is the product name
+#: inc/lib/one-onboarding/build/main.js:43
+#, js-format
+msgid "You’re Ready to Build with %s!"
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:43
+msgid "You're all set to create a website that looks great, loads fast, and reflects your vision, without hassle."
+msgstr ""
+
+#: inc/lib/one-onboarding/build/main.js:43
+msgid "What You Can Do Next:"
 msgstr ""
 
 #: inc/lib/zip-ai/admin/dashboard-app/build/dashboard-app.js:1

@@ -62,6 +62,7 @@ if ( ! class_exists( '\STImporter\ST_Importer_Loader' ) ) {
 			$class_to_load = $class;
 
 			$filename = strtolower(
+				// phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- /e modifier not used, safe in autoloader
 				(string) preg_replace(
 					[ '/^' . __NAMESPACE__ . '\\\/', '/([a-z])([A-Z])/', '/_/', '/\\\/' ],
 					[ '', '$1-$2', '-', DIRECTORY_SEPARATOR ],
@@ -147,7 +148,7 @@ if ( ! class_exists( '\STImporter\ST_Importer_Loader' ) ) {
 			define( 'ST_IMPORTER_FILE', __FILE__ );
 			define( 'ST_IMPORTER_DIR', plugin_dir_path( ST_IMPORTER_FILE ) );
 			define( 'ST_IMPORTER_URL', plugins_url( '/', ST_IMPORTER_FILE ) );
-			define( 'ST_IMPORTER_VER', '1.1.20' );
+			define( 'ST_IMPORTER_VER', '1.1.22' );
 		}
 
 		/**

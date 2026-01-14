@@ -20,7 +20,7 @@ import {
 	CalendarIcon,
 	ArrowTrendingUpIcon,
 } from '@heroicons/react/24/outline';
-import { classNames } from '../../utils/functions';
+import { classNames, trackOnboardingStep } from '../../utils/functions';
 import {
 	checkRequiredPlugins,
 	getFeaturePluginList,
@@ -247,6 +247,11 @@ const ClassicFeatures = () => {
 		templateRequiredPluginsList,
 	] );
 
+	useEffect( () => {
+		// Track features step when component mounts
+		trackOnboardingStep( 'features' );
+	}, [] );
+
 	const handleToggleFeature = ( featureId ) => () => {
 		const updatedFeatures = siteFeatures.map( ( feature ) => {
 			if ( feature.compulsory ) {
@@ -265,24 +270,19 @@ const ClassicFeatures = () => {
 	};
 
 	const setNextStep = async () => {
-		dispatch( {
-			type: 'set',
-			currentIndex: currentIndex + 1,
-		} );
-
 		const enabledFeatureIds = siteFeatures
 			.filter( ( component ) => component.enabled )
 			.map( ( component ) => component.id );
-
-		dispatch( {
-			type: 'set',
-			enabledFeatureIds,
-		} );
 
 		storedState[ 0 ].enabledFeatureIds = enabledFeatureIds;
 		storedState[ 0 ].selectedEcommercePlugin = selectedEcom;
 
 		await checkRequiredPlugins( storedState );
+		await dispatch( {
+			type: 'set',
+			enabledFeatureIds,
+			currentIndex: currentIndex + 1,
+		} );
 	};
 	const skipStep = () => {
 		dispatch( {

@@ -95,6 +95,7 @@ class Ai_Builder_Plugin_Loader {
 		$class_to_load = $class;
 
 		$filename = strtolower(
+			// phpcs:ignore Generic.PHP.ForbiddenFunctions.FoundWithAlternative -- /e modifier not used, safe in autoloader
 			(string) preg_replace(
 				[ '/^' . __NAMESPACE__ . '\\\/', '/([a-z])([A-Z])/', '/_/', '/\\\/' ],
 				[ '', '$1-$2', '-', DIRECTORY_SEPARATOR ],
@@ -433,6 +434,7 @@ class Ai_Builder_Plugin_Loader {
 			'zip_plans'                => $plans && isset( $plans['data'] ) ? $plans['data'] : array(),
 			'dashboard_url'            => admin_url(),
 			'migrateSvg'               => apply_filters( 'ai_builder_migrate_svg', AI_BUILDER_URL . 'inc/assets/images/build-with-ai/migrate.svg' ),
+			'sale_infobar_bg'          => apply_filters( 'ai_builder_sale_infobar_bg', AI_BUILDER_URL . 'inc/assets/images/infobar-bg.png' ),
 			'business_details'         => Ai_Builder_ZipWP_Integration::get_business_details(),
 			'skipFeatures'             => 'yes' === apply_filters( 'ai_builder_skip_features', 'no' ),
 			'show_premium_badge'       => 'yes' === apply_filters( 'ai_builder_show_premium_badge', 'yes' ),
@@ -460,7 +462,7 @@ class Ai_Builder_Plugin_Loader {
 						$team_name,
 					),
 					'upgrade_text'      => __( 'Unlock Full Power', 'astra-sites' ),
-					'upgrade_url'       => 'https://app.zipwp.com/founders-deal?source=starter-templates',
+					'upgrade_url'       => 'https://app.zipwp.com/st-pricing?source=starter-templates',
 					'contact_url'       => $support_link,
 					'contact_text'      => __( 'Contact Support', 'astra-sites' ),
 				)
@@ -475,6 +477,11 @@ class Ai_Builder_Plugin_Loader {
 			'isBeaverBuilderDisabled'  => get_option( 'st-beaver-builder-flag' ) || ! self::is_legacy_beaver_builder_enabled(),
 			'supportedPageBuilders'    => apply_filters( 'ai_builder_supported_page_builders', array( 'block-editor', 'elementor' ) ),
 			'hideCreditsWarningModal'  => apply_filters( 'ai_builder_hide_credits_warning_modal', false ), // Added for white label AI Builder.
+			'imagesEngine'             => Helper::get_images_engine(),
+			// Multisite capability data.
+			'isMultisite'              => is_multisite(),
+			'canInstallPlugins'        => current_user_can( 'install_plugins' ),
+			'canActivatePlugins'       => current_user_can( 'activate_plugins' ),
 		);
 	}
 
