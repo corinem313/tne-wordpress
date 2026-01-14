@@ -303,14 +303,14 @@ const SiteList = () => {
 
 	const fetchSitesAndCategories = async () => {
 		try {
-			const syncUptoDate = await isSyncUptoDate();
-
 			dispatch( {
 				type: 'set',
 				syncPageInProgress: 0,
 				syncPageCount: 0,
+				bgSyncInProgress: !! astraSitesVars?.bgSyncInProgress,
 			} );
 
+			const syncUptoDate = await isSyncUptoDate();
 			if ( syncUptoDate ) {
 				dispatch( {
 					type: 'set',
@@ -509,7 +509,7 @@ const SiteList = () => {
 						{ /* Back to the top */ }
 						<div
 							ref={ backToTopBtn }
-							className="hidden absolute right-20 bottom-28 ml-auto"
+							className="hidden absolute right-20 bottom-40 ml-auto"
 						>
 							<button
 								type="button"
