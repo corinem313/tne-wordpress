@@ -270,6 +270,40 @@ add_action( 'acf/include_fields', function() {
 			),
 		),
 		array(
+			'key' => 'field_equipment_routine',
+			'label' => 'Equipment',
+			'name' => 'equipment',
+			'aria-label' => '',
+			'type' => 'select',
+			'instructions' => '',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'choices' => array(
+				'bodyweight' => 'Bodyweight',
+				'dumbbells' => 'Dumbbells',
+				'barbell' => 'Barbell',
+				'machine' => 'Machine',
+				'cable' => 'Cable',
+				'paraller_bars' => 'Paraller Bars',
+				'pull_up_bar' => 'Pull Up Bar',
+				'resistance_band' => 'Resistance Band',
+				'other' => 'Other',
+			),
+			'default_value' => '',
+			'allow_null' => 1,
+			'multiple' => 0,
+			'ui' => 0,
+			'return_format' => 'value',
+			'ajax' => 0,
+			'placeholder' => '',
+			'allow_in_bindings' => 0,
+		),
+		array(
 			'key' => 'field_67cf96bfcb1ff',
 			'label' => 'Description',
 			'name' => 'description',
@@ -445,7 +479,9 @@ function crnm_add_routine_columns($columns) {
 	$new_columns['image'] = ''; // Empty label for image column
 	// Remove the title column by not including it
 	$new_columns['routine_details'] = __('Routine Details'); // Column for title and video URL
+	$new_columns['spanish'] = __('Spanish');
 	$new_columns['muscle'] = __('Muscle');
+	$new_columns['equipment'] = __('Equipment');
 	$new_columns['date'] = __('Date');
 
 	return $new_columns;
@@ -545,6 +581,33 @@ function crnm_render_routine_columns($column, $post_id) {
 			} else {
 					echo '—';
 			}
+	} elseif ($column === 'spanish') {
+			$spanish = get_field('spanish', $post_id);
+			if ($spanish) {
+					echo esc_html($spanish);
+			} else {
+					echo '—';
+			}
+	} elseif ($column === 'equipment') {
+			$equipment = get_field('equipment', $post_id);
+			if ($equipment) {
+					// Get the label from the choices array
+					$equipment_labels = array(
+							'bodyweight' => 'Bodyweight',
+							'dumbbells' => 'Dumbbells',
+							'barbell' => 'Barbell',
+							'machine' => 'Machine',
+							'cable' => 'Cable',
+							'paraller_bars' => 'Paraller Bars',
+							'pull_up_bar' => 'Pull Up Bar',
+							'resistance_band' => 'Resistance Band',
+							'other' => 'Other',
+					);
+					$label = isset($equipment_labels[$equipment]) ? $equipment_labels[$equipment] : $equipment;
+					echo esc_html($label);
+			} else {
+					echo '—';
+			}
 	} elseif ($column === 'date') {
 			$raw_date = get_field('date', $post_id);
 			if ($raw_date) {
@@ -606,6 +669,10 @@ add_action('rest_after_insert_routine', function ($post, $request, $creating) {
 			update_field('description', $fields['description'], $post->ID);
 		}
 
+		if (isset($fields['equipment'])) {
+			update_field('equipment', $fields['equipment'], $post->ID);
+		}
+
 		if (isset($fields['spanish'])) {
 			update_field('spanish', $fields['spanish'], $post->ID);
 		}
@@ -641,6 +708,12 @@ add_filter('rest_prepare_routine', function($response, $post, $request) {
 		$description = get_field('description', $post->ID);
 		if (isset($description)) {
 				$filtered_acf['description'] = $description;
+		}
+		
+		// Add equipment if it exists
+		$equipment = get_field('equipment', $post->ID);
+		if (isset($equipment)) {
+				$filtered_acf['equipment'] = $equipment;
 		}
 		
 		// Add image URL if it exists
