@@ -39,6 +39,7 @@ function crnm_process_workout_post($post_id, $includeExerciseId) {
                     $exercise_id = $routine_item['exercise'];
                     $exercise_post = get_post($exercise_id);
                     $exercise_title = $exercise_post ? $exercise_post->post_title : '';
+                    $has_video = $exercise_post ? !!get_field('video_url', $exercise_id) : false;
                     $exercise_description = $exercise_post ? get_field('description', $exercise_id) : '';
                     
                     // Skip exercises with empty/null descriptions
@@ -51,6 +52,7 @@ function crnm_process_workout_post($post_id, $includeExerciseId) {
                     $muscle_id = !empty($muscle_terms) ? $muscle_terms[0]->term_id : 0;
                     $routine_data = [
                         'exercise'    => $exercise_title,
+                        'hasVideo'    => $has_video,
                         'description' => $exercise_description,
                         'muscle'      => $muscle,
                         'muscleId'    => $muscle_id,
@@ -60,6 +62,18 @@ function crnm_process_workout_post($post_id, $includeExerciseId) {
                     ];
                     if ($includeExerciseId) {
                         $routine_data['exerciseId'] = $exercise_id;
+                        // Add alternative exercise IDs for workout context
+                        $alt_ids = get_field('alternative_exercises', $exercise_id);
+                        $alternative_ids = [];
+                        if (is_array($alt_ids)) {
+                            foreach ($alt_ids as $a) {
+                                $id = is_object($a) ? $a->ID : $a;
+                                if (get_post_status($id) === 'publish') {
+                                    $alternative_ids[] = (int) $id;
+                                }
+                            }
+                        }
+                        $routine_data['alternative_ids'] = $alternative_ids;
                     }
                     $expanded_routines[] = $routine_data;
                 }

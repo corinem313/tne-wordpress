@@ -438,6 +438,38 @@ add_action( 'acf/include_fields', function() {
 			'allow_in_bindings' => 0,
 			'placeholder' => '',
 		),
+		array(
+			'key' => 'field_alternative_exercises',
+			'label' => 'Alternative Exercises',
+			'name' => 'alternative_exercises',
+			'aria-label' => '',
+			'type' => 'relationship',
+			'instructions' => 'Select one or more alternative exercises that target the same muscle. Use when a client doesn\'t have access to the required equipment (e.g., machine, cable). Only routines with the same muscle will appear in the selector.',
+			'required' => 0,
+			'conditional_logic' => 0,
+			'wrapper' => array(
+				'width' => '',
+				'class' => '',
+				'id' => '',
+			),
+			'post_type' => array(
+				0 => 'routine',
+			),
+			'post_status' => array(
+				0 => 'publish',
+			),
+			'taxonomy' => '',
+			'filters' => array(
+				0 => 'search',
+				1 => 'post_type',
+			),
+			'return_format' => 'object',
+			'min' => 0,
+			'max' => 0,
+			'elements' => '',
+			'bidirectional' => 0,
+			'bidirectional_target' => array(),
+		),
 	),
 	'location' => array(
 		array(
@@ -465,6 +497,41 @@ add_action( 'acf/include_fields', function() {
 	'acfe_note' => '',
 ) );
 } );
+
+/**
+ * Restrict Alternative Exercises relationship field to only show routines
+ * with the same muscle as the current routine.
+ */
+add_filter('acf/fields/relationship/query/name=alternative_exercises', 'crnm_filter_alternatives_by_same_muscle', 10, 3);
+function crnm_filter_alternatives_by_same_muscle($args, $field, $post_id) {
+	// Ensure we have a valid post ID (skip for new posts)
+	if ( ! $post_id || ! is_numeric($post_id) ) {
+		return $args;
+	}
+	// Get the current routine's muscle term
+	$muscle_terms = wp_get_post_terms($post_id, 'muscle');
+	if ( empty($muscle_terms) || is_wp_error($muscle_terms) ) {
+		return $args;
+	}
+	$muscle_term_id = $muscle_terms[0]->term_id;
+
+	// Only show routines with the same muscle
+	$args['tax_query'] = array(
+		array(
+			'taxonomy' => 'muscle',
+			'field'    => 'term_id',
+			'terms'    => $muscle_term_id,
+		),
+	);
+
+	// Exclude the current post so you can't select the same exercise as its own alternative
+	$args['post__not_in'] = array_merge(
+		isset($args['post__not_in']) ? (array) $args['post__not_in'] : array(),
+		array( (int) $post_id )
+	);
+
+	return $args;
+}
 
 // Add custom columns to the 'routine' CPT
 function crnm_add_routine_columns($columns) {

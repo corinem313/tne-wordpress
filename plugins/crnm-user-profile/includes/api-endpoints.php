@@ -67,6 +67,13 @@ function crnm_register_api_endpoints() {
         'permission_callback' => '__return_true' // Allow all access for testing
     ]);
 
+    // Lightweight endpoint for routines (fewer fields)
+    register_rest_route('crnm/v2', '/routines', [
+        'methods' => 'GET',
+        'callback' => 'crnm_get_all_routines_v2',
+        'permission_callback' => '__return_true'
+    ]);
+
     // Endpoint for getting workouts by client
     register_rest_route('crnm/v2', '/workouts', [
         'methods' => 'GET',
@@ -280,6 +287,18 @@ function crnm_get_all_routines() {
             // Get muscle term
             $muscle_terms = wp_get_post_terms($post_id, 'muscle');
             $muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
+
+            // Get alternative exercise IDs
+            $alt_ids = get_field('alternative_exercises', $post_id);
+            $alternative_ids = [];
+            if (is_array($alt_ids)) {
+                foreach ($alt_ids as $a) {
+                    $id = is_object($a) ? $a->ID : $a;
+                    if (get_post_status($id) === 'publish') {
+                        $alternative_ids[] = (int) $id;
+                    }
+                }
+            }
             
             // Create routine array with specific fields
             $routines[] = [
@@ -289,13 +308,51 @@ function crnm_get_all_routines() {
                 'type' => get_post_type(),
                 'title' => get_the_title(),
                 'spanish' => $acf_fields['spanish'] ?: '',
+                'equipment' => $acf_fields['equipment'] ?: '',
                 'muscle' => $muscle ? [
                     'id' => $muscle->term_id,
                     'name' => $muscle->name,
                     'slug' => $muscle->slug,
                     'priority' => intval(get_field('priority', 'muscle_' . $muscle->term_id)),
                 ] : null,
-                'acf' => $filtered_acf
+                'acf' => $filtered_acf,
+                'alternative_ids' => $alternative_ids,
+            ];
+        }
+    }
+
+    wp_reset_postdata();
+    return $routines;
+}
+
+function crnm_get_all_routines_v2() {
+    $args = [
+        'post_type' => 'routine',
+        'posts_per_page' => -1,
+        'post_status' => 'publish',
+        'orderby' => 'title',
+        'order' => 'ASC'
+    ];
+
+    $query = new WP_Query($args);
+    $routines = [];
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+
+            $spanish = get_field('spanish', $post_id) ?: '';
+
+            $muscle_terms = wp_get_post_terms($post_id, 'muscle');
+            $muscle = !empty($muscle_terms) ? $muscle_terms[0] : null;
+
+            $routines[] = [
+                'id' => $post_id,
+                'title' => get_the_title(),
+                'spanish' => $spanish,
+                'muscle' => $muscle ? $muscle->name : null,
+                'muscle_id' => $muscle ? $muscle->term_id : null,
             ];
         }
     }
@@ -358,6 +415,7 @@ function crnm_get_routine_by_id($request) {
         'type' => get_post_type($post_id),
         'title' => get_the_title($post_id),
         'spanish' => $acf_fields['spanish'] ?: '',
+        'equipment' => $acf_fields['equipment'] ?: '',
         'muscle' => $muscle ? [
             'id' => $muscle->term_id,
             'name' => $muscle->name,
@@ -366,6 +424,38 @@ function crnm_get_routine_by_id($request) {
         ] : null,
         'acf' => $filtered_acf
     ];
+
+    // Add alternative exercises
+    $alternative_ids = get_field('alternative_exercises', $post_id);
+    $alternatives = [];
+
+    if (is_array($alternative_ids)) {
+        foreach ($alternative_ids as $alt_post) {
+            $alt_id = is_object($alt_post) ? $alt_post->ID : $alt_post;
+            $alt_post_obj = get_post($alt_id);
+            if ($alt_post_obj && $alt_post_obj->post_type === 'routine' && $alt_post_obj->post_status === 'publish') {
+                $alt_acf = get_fields($alt_id);
+                $alt_muscle_terms = wp_get_post_terms($alt_id, 'muscle');
+                $alt_muscle = !empty($alt_muscle_terms) ? $alt_muscle_terms[0] : null;
+                $alt_image = is_array($alt_acf['image'] ?? null) && isset($alt_acf['image']['url']) ? $alt_acf['image']['url'] : ($alt_acf['image'] ?? '');
+                $alt_video = $alt_acf['video'] ?? $alt_acf['video_url'] ?? '';
+                $alternatives[] = [
+                    'id' => $alt_id,
+                    'title' => get_the_title($alt_id),
+                    'spanish' => $alt_acf['spanish'] ?? '',
+                    'equipment' => $alt_acf['equipment'] ?? '',
+                    'muscle' => $alt_muscle ? ['id' => $alt_muscle->term_id, 'name' => $alt_muscle->name, 'slug' => $alt_muscle->slug] : null,
+                    'acf' => [
+                        'description' => $alt_acf['description'] ?? '',
+                        'image' => $alt_image,
+                        'video_url' => $alt_video,
+                        'alt_video_url' => $alt_acf['alt_video_url'] ?? '',
+                    ],
+                ];
+            }
+        }
+    }
+    $routine['alternatives'] = $alternatives;
 
     return $routine;
 }
