@@ -890,7 +890,14 @@ function trigger_workout_notification($post_id) {
 		}
 	}
 	$workout_date = get_field('date', $post_id);
+	$workout_time = get_field('time', $post_id);
 	
+	// Build notification message with date and optional time
+	$notification_message = "Your trainer has scheduled a workout for $workout_date";
+	if ($workout_time) {
+		$notification_message .= " at $workout_time";
+	}
+
 	// Get client's device token
 	$device_token = get_user_meta($client_wp_user_id, 'device_token', true);
 	
@@ -898,7 +905,7 @@ function trigger_workout_notification($post_id) {
 			// Send notification to client via CloudFlare Worker
 			$payload = array(
 					'clientId' => (string) $client_wp_user_id,
-					'message' => "Your trainer has created a new workout for $workout_date",
+					'message' => $notification_message,
 					'badge' => 1,
 					'notificationType' => 'new_workout',
 					'postId' => (string) $post_id

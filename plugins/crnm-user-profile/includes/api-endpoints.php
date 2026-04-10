@@ -95,11 +95,18 @@ function crnm_register_api_endpoints() {
         'permission_callback' => '__return_true' // Allow all access for testing
     ]);
 
-    // Endpoint for getting all trainers
+    // Endpoint for getting schedules for a single day
     register_rest_route('crnm/v1', '/schedules', [
         'methods' => 'POST',
-        'callback' => 'crnm_get_all_schedules',
-        'permission_callback' => '__return_true' // Allow all access for testing
+        'callback' => 'crnm_get_all_schedules_single_day',
+        'permission_callback' => '__return_true'
+    ]);
+
+    // Endpoint for getting schedules for a week range (calendar view)
+    register_rest_route('crnm/v1', '/schedules/week', [
+        'methods' => 'POST',
+        'callback' => 'crnm_get_weekly_schedules',
+        'permission_callback' => '__return_true'
     ]);
 
     // Register device token endpoint
@@ -567,7 +574,7 @@ function crnm_get_workout_by_id($request) {
     return $workout;
 }
 
-function crnm_get_all_schedules($request) {
+function crnm_get_all_schedules_single_day($request) {
     $params = $request->get_params();
     $trainer_id = $params['trainer_id'];
     $date = $params['date'];
@@ -621,6 +628,70 @@ function crnm_get_all_schedules($request) {
     return $workouts;
 }
 
+function crnm_get_weekly_schedules($request) {
+    $params = $request->get_params();
+    $trainer_id = $params['trainer_id'] ?? null;
+    $start_date = $params['start_date'] ?? null;
+    $end_date = $params['end_date'] ?? null;
+
+    if (!$trainer_id) {
+        return new WP_Error('missing_trainer_id', 'Trainer ID is required', ['status' => 400]);
+    }
+    if (!$start_date || !$end_date) {
+        return new WP_Error('missing_dates', 'start_date and end_date are required', ['status' => 400]);
+    }
+
+    // ACF stores date fields as yyyyMMdd in wp_postmeta
+    $acf_start = str_replace('-', '', $start_date);
+    $acf_end = str_replace('-', '', $end_date);
+
+    $args = [
+        'post_type' => 'workout',
+        'author' => $trainer_id,
+        'posts_per_page' => -1,
+        'post_status' => ['publish', 'future'],
+        'meta_query' => [
+            [
+                'key' => 'date',
+                'value' => [$acf_start, $acf_end],
+                'compare' => 'BETWEEN',
+                'type' => 'DATE'
+            ]
+        ],
+        'orderby' => 'meta_value',
+        'meta_key' => 'date',
+        'order' => 'ASC'
+    ];
+
+    $query = new WP_Query($args);
+    $schedules = [];
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $post_id = get_the_ID();
+            $date = get_field('date', $post_id);
+            $time = get_field('time', $post_id);
+            $client_id = get_field('client', $post_id);
+            $client_name = $client_id ? get_the_title($client_id) : '';
+            $in_person = get_field('in_person', $post_id);
+            $completed = get_field('completed', $post_id);
+
+            $schedules[] = [
+                'date' => $date,
+                'time' => $time ?? '',
+                'client' => $client_name,
+                'client_id' => intval($client_id),
+                'workout_id' => $post_id,
+                'in_person' => (bool) $in_person,
+                'completed' => (bool) $completed,
+            ];
+        }
+    }
+
+    wp_reset_postdata();
+    return $schedules;
+}
 
 function crnm_get_all_trainers() {
     $args = [
