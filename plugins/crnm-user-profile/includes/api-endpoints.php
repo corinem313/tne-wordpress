@@ -39,6 +39,15 @@ function crnm_register_api_endpoints() {
         'permission_callback' => '__return_true' // Allow all access for testing
     ]);
 
+    // Endpoint for archiving a client (soft-delete to draft)
+    register_rest_route('crnm/v1', '/clients/(?P<id>\d+)/archive', [
+        'methods' => 'POST',
+        'callback' => 'crnm_archive_client',
+        'permission_callback' => function() {
+            return is_user_logged_in();
+        }
+    ]);
+
     // Endpoint for getting all muscles
     register_rest_route('crnm/v1', '/muscles', [
         'methods' => 'GET',
@@ -202,6 +211,70 @@ function crnm_get_all_clients($request) {
 
     wp_reset_postdata();
     return $clients;
+}
+
+function crnm_archive_client($request) {
+    $client_id = intval($request['id']);
+
+    if (!$client_id) {
+        return new WP_Error('invalid_id', 'Client ID is required', ['status' => 400]);
+    }
+
+    $post = get_post($client_id);
+    if (!$post || $post->post_type !== 'crnm_user_profile') {
+        return new WP_Error('not_found', 'Client not found', ['status' => 404]);
+    }
+
+    $current_user_id = get_current_user_id();
+    $assigned_trainer_post_id = intval(get_field('trainer', $client_id));
+    $assigned_trainer_wp_user_id = intval(get_field('wp_user_id', $assigned_trainer_post_id));
+    $is_admin = current_user_can('administrator');
+
+    // Fallback if wp_user_id is missing on the trainer profile.
+    if (!$assigned_trainer_wp_user_id && $assigned_trainer_post_id) {
+        $trainer_email = get_field('email', $assigned_trainer_post_id);
+        if ($trainer_email) {
+            $trainer_user = get_user_by('email', $trainer_email);
+            $assigned_trainer_wp_user_id = $trainer_user ? intval($trainer_user->ID) : 0;
+        }
+    }
+
+    if (!$is_admin && $current_user_id !== $assigned_trainer_wp_user_id) {
+        return new WP_Error(
+            'forbidden',
+            'You are not authorized to archive this client',
+            ['status' => 403]
+        );
+    }
+
+    if ($post->post_status === 'draft') {
+        return [
+            'success' => true,
+            'id' => $client_id,
+            'status' => 'draft',
+            'already_archived' => true,
+        ];
+    }
+
+    $result = wp_update_post([
+        'ID' => $client_id,
+        'post_status' => 'draft',
+    ], true);
+
+    if (is_wp_error($result)) {
+        return new WP_Error(
+            'update_failed',
+            'Failed to archive client: ' . $result->get_error_message(),
+            ['status' => 500]
+        );
+    }
+
+    return [
+        'success' => true,
+        'id' => $client_id,
+        'status' => 'draft',
+        'already_archived' => false,
+    ];
 }
 
 function crnm_get_all_muscles() {
