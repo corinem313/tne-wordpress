@@ -341,3 +341,52 @@
   'notificationType' => 'workout_completed',
   'postId' => '2640',
 )
+[2026-04-12 12:11:02] Payload Workout Completion Notification: array (
+  'clientId' => '13',
+  'message' => 'Test Client has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2252',
+)
+[2026-04-13 16:49:38] Payload Workout Completion Notification: array (
+  'clientId' => '2',
+  'message' => 'Cory Zayas has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2648',
+)
+[2026-04-14 17:43:43] Payload Workout Completion Notification: array (
+  'clientId' => '2',
+  'message' => 'Cory Zayas has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2650',
+)
+[2026-04-21 11:48:41] Payload Workout Completion Notification: array (
+  'clientId' => '2',
+  'message' => 'Cory Zayas has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2652',
+)
+[2026-04-22 11:56:53] Payload Workout Completion Notification: array (
+  'clientId' => '2',
+  'message' => 'Cory Zayas has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2654',
+)
+[2026-04-27 10:28:50] Payload Workout Completion Notification: array (
+  'clientId' => '2',
+  'message' => 'Maylin Rodriguez has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2688',
+)
+[2026-04-27 16:18:23] Payload Workout Completion Notification: array (
+  'clientId' => '2',
+  'message' => 'Cory Zayas has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2723',
+)
