@@ -390,3 +390,17 @@
   'notificationType' => 'workout_completed',
   'postId' => '2723',
 )
+[2026-04-29 11:55:02] Payload Workout Completion Notification: array (
+  'clientId' => '2',
+  'message' => 'Cory Zayas has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2656',
+)
+[2026-05-04 17:43:19] Payload Workout Completion Notification: array (
+  'clientId' => '2',
+  'message' => 'Cory Zayas has completed their workout',
+  'badge' => 1,
+  'notificationType' => 'workout_completed',
+  'postId' => '2728',
+)
