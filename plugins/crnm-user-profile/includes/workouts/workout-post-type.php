@@ -71,7 +71,7 @@ add_action( 'acf/include_fields', function() {
 			'label' => 'Time',
 			'name' => 'time',
 			'aria-label' => '',
-			'type' => 'select',
+			'type' => 'text',
 			'instructions' => '',
 			'required' => 0,
 			'conditional_logic' => 0,
@@ -80,61 +80,15 @@ add_action( 'acf/include_fields', function() {
 				'class' => '',
 				'id' => '',
 			),
-			'choices' => array(
-				'4:00AM' => '4:00AM',
-				'4:30AM' => '4:30AM',
-				'5:00AM' => '5:00AM',
-				'5:30AM' => '5:30AM',
-				'6:00AM' => '6:00AM',
-				'6:30AM' => '6:30AM',
-				'7:00 AM' => '7:00 AM',
-				'7:30 AM' => '7:30 AM',
-				'8:00 AM' => '8:00 AM',
-				'8:30 AM' => '8:30 AM',
-				'9:00 AM' => '9:00 AM',
-				'9:30 AM' => '9:30 AM',
-				'10:00 AM' => '10:00 AM',
-				'10:30 AM' => '10:30 AM',
-				'11:00 AM' => '11:00 AM',
-				'11:30 AM' => '11:30 AM',
-				'12:00 PM' => '12:00 PM',
-				'12:30 PM' => '12:30 PM',
-				'1:00 PM' => '1:00 PM',
-				'1:30 PM' => '1:30 PM',
-				'2:00 PM' => '2:00 PM',
-				'2:30 PM' => '2:30 PM',
-				'3:00 PM' => '3:00 PM',
-				'3:30 PM' => '3:30 PM',
-				'4:00 PM' => '4:00 PM',
-				'4:30 PM' => '4:30 PM',
-				'5:00 PM' => '5:00 PM',
-				'5:30 PM' => '5:30 PM',
-				'6:00 PM' => '6:00 PM',
-				'6:30 PM' => '6:30 PM',
-				'7:00 PM' => '7:00 PM',
-				'7:30 PM' => '7:30 PM',
-				'8:00 PM' => '8:00 PM',
-				'8:30 PM' => '8:30 PM',
-				'9:00 PM' => '9:00 PM',
-				'9:30 PM' => '9:30 PM',
-				'10:00 PM' => '10:00 PM',
-				'10:30 PM' => '10:30 PM',
-				'11:00 PM' => '11:00 PM',
-				'11:30 PM' => '11:30 PM',
-			),
 			'default_value' => '',
-			'return_format' => 'value',
-			'multiple' => 0,
 			'acfe_settings' => '',
 			'acfe_validate' => '',
-			'allow_null' => 1,
 			'acfe_permissions' => '',
 			'allow_in_bindings' => 0,
-			'ui' => 0,
-			'ajax' => 0,
+			'maxlength' => '',
 			'placeholder' => '',
-			'allow_custom' => 0,
-			'search_placeholder' => '',
+			'prepend' => '',
+			'append' => '',
 		),
 		array(
 			'key' => 'field_6806653e66a13',
@@ -670,26 +624,44 @@ function crnm_render_workout_columns($column, $post_id) {
 }
 add_action('manage_workout_posts_custom_column', 'crnm_render_workout_columns', 10, 2);
 
-// Handle REST API insert for workout post type
+// Handle REST API insert/update for workout post type
 add_action('rest_after_insert_workout', function ($post, $request, $creating) {
-    if (!$creating) return;
-
     $fields = $request->get_param('fields');
+    if (empty($fields)) {
+        $fields = $request->get_param('acf');
+    }
 
     if (!empty($fields)) {
         if (isset($fields['date'])) {
             update_field('date', $fields['date'], $post->ID);
+            crnm_update_workout_post_date($post->ID);
             
             // Update post date based on ACF date field
             $workout_date = $fields['date'];
             if ($workout_date) {
                 // Convert the date to proper format for WordPress
                 // ACF date field returns format: m/d/Y (e.g., "12/25/2024")
-                $date_parts = explode('/', $workout_date);
-                if (count($date_parts) === 3) {
-                    $month = $date_parts[0];
-                    $day = $date_parts[1];
-                    $year = $date_parts[2];
+                if (strpos($workout_date, '/') !== false) {
+                    $date_parts = explode('/', $workout_date);
+                    if (count($date_parts) === 3) {
+                        $month = $date_parts[0];
+                        $day = $date_parts[1];
+                        $year = $date_parts[2];
+                    }
+                } elseif (strpos($workout_date, '-') !== false) {
+                    $date_parts = explode('-', $workout_date);
+                    if (count($date_parts) === 3) {
+                        $year = $date_parts[0];
+                        $month = $date_parts[1];
+                        $day = $date_parts[2];
+                    }
+                } elseif (preg_match('/^\d{8}$/', $workout_date)) {
+                    $year = substr($workout_date, 0, 4);
+                    $month = substr($workout_date, 4, 2);
+                    $day = substr($workout_date, 6, 2);
+                }
+
+                if (isset($year, $month, $day)) {
                     
                     // Create MySQL datetime format
                     $post_date = sprintf('%04d-%02d-%02d 00:00:00', $year, $month, $day);
@@ -760,9 +732,11 @@ add_action('rest_after_insert_workout', function ($post, $request, $creating) {
         }
     }
     
-    // Trigger notification after all fields are saved
-    error_log("REST API: Triggering notification for post ID: " . $post->ID);
-    trigger_workout_notification($post->ID);
+    // Trigger notification after all fields are saved for newly created workouts only.
+    if ($creating) {
+        error_log("REST API: Triggering notification for post ID: " . $post->ID);
+        trigger_workout_notification($post->ID);
+    }
 }, 10, 3);
 
 
